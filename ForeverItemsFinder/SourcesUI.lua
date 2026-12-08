@@ -276,6 +276,7 @@ local function registerUI()
       key = "track", icon = "Interface\\Icons\\INV_Misc_Map_01",
       tooltip = function(id) return ns.IsTracked(id) and "Stop tracking" or "Track this item (like a quest)" end,
       onClick = function(id) ns.Tracker.Toggle(id) end,
+      isActive = function(id) return ns.IsTracked(id) end,
     })
     UI.AddRowButton({
       key = "map", icon = "Interface\\Icons\\INV_Misc_Spyglass_02",
