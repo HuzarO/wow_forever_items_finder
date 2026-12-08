@@ -1,0 +1,76 @@
+-- Run: lua5.1 tests/test_addon.lua   (from the repo root)
+local ns = {}
+for _, f in ipairs({ "Core.lua", "Data/Items.lua", "Classes.lua", "Search.lua" }) do
+  assert(loadfile("ForeverItemsFinder/" .. f))("ForeverItemsFinder", ns)
+end
+
+local failures, count = 0, 0
+local function check(name, cond)
+  count = count + 1
+  if not cond then failures = failures + 1; print("FAIL: " .. name) end
+end
+local function ids(results)
+  local t = {}
+  for i, r in ipairs(results) do t[i] = r.id end
+  return table.concat(t, ",")
+end
+
+-- name search
+check("name", ids(ns.Search("hood")) == "90001")
+check("name multi-word", ids(ns.Search("SASH whispers")) == "90002")
+
+-- shadow damage includes generic spell damage, sorted by value
+local r = ns.Search("shadow>=25")
+check("shadow>=25 " .. ids(r), ids(r) == "90003,90002,90008,90001")
+r = ns.Search("+shadow slot:head")
+check("+shadow slot:head " .. ids(r), ids(r) == "90003,90008,90001")
+check("shadow>30 " .. ids(ns.Search("shadow>30")), ids(ns.Search("shadow>30")) == "90003,90002,90008")
+
+-- numeric filters
+check("q:legendary", ids(ns.Search("q:legendary")) == "90006")
+check("q>=epic lvl<=40 none", #ns.Search("q>=epic lvl<=40") == 0)
+check("lvl<=10", ids(ns.Search("lvl<=10")) == "90011,90007")
+check("type:plate", ids(ns.Search("type:plate")) == "90004")
+check("fx:lightning", ids(ns.Search("fx:lightning")) == "90006")
+check("hit>=1 " .. ids(ns.Search("hit>=1")), ids(ns.Search("hit>=1")) == "90012")
+check("mp5", ids(ns.Search("+mp5")) == "90010")
+
+-- errors reported
+local _, q = ns.Search("bogus>=3 slot:nowhere")
+check("errors", #q.errors == 2)
+
+-- usability
+local I = ns.Items
+check("mage cloth", ns.CanUse(I[90001], 8, 60))
+check("mage no plate", not ns.CanUse(I[90004], 8, 60))
+check("warrior plate at 40", ns.CanUse(I[90004], 1, 60))
+check("warrior no plate at 39 (level gate)", not ns.CanUse({ c = 4, sc = 4, sl = "HEAD", rl = 1 }, 1, 39))
+check("required level", not ns.CanUse(I[90001], 5, 50))
+check("class restricted item", ns.CanUse(I[90008], 9, 60) and not ns.CanUse(I[90008], 8, 60))
+check("rogue no shield", not ns.CanUse(I[90009], 4, 60))
+check("priest no 2h axe", not ns.CanUse(I[90012], 5, 60))
+check("ring for everyone", ns.CanUse(I[90005], 5, 60))
+check("hunter mail at 45", ns.CanUse(I[90013], 3, 45) and not ns.CanUse(I[90013], 3, 39))
+check("class: filter", ids(ns.Search("class:rogue slot:head")) == "90003,90001")
+
+-- best gear
+local function groupOf(res, name)
+  for _, g in ipairs(res) do if g.group == name then return g end end
+end
+local shadow = ns.BestGear(5, 3, 60, 3) -- Shadow priest
+local head = groupOf(shadow, "Head")
+check("shadow priest head top = circlet", head and head.items[1].id == 90003)
+check("shadow priest no warlock-only item", head and #head.items == 2)
+check("shadow priest no plate", head and head.items[2].id == 90001)
+local warr = ns.BestGear(1, 2, 60, 3) -- Fury warrior
+check("fury 2h", groupOf(warr, "Two-Hand") and groupOf(warr, "Two-Hand").items[1].id == 90012)
+check("fury head = plate helm", groupOf(warr, "Head").items[1].id == 90004)
+local low = ns.BestGear(8, 2, 10, 3) -- level 10 fire mage
+check("low level: only robe", #low == 1 and low[1].group == "Chest" and low[1].items[1].id == 90011)
+check("spec count", #ns.Specs[11] == 4 and #ns.Specs[1] == 3)
+for _, classId in ipairs(ns.CLASS_ORDER) do
+  check("class has specs " .. classId, ns.Specs[classId] and #ns.Specs[classId] >= 3)
+end
+
+print(string.format("%d/%d checks passed", count - failures, count))
+os.exit(failures == 0 and 0 or 1)

@@ -1,0 +1,1095 @@
+[
+ {
+  "id": 90001,
+  "name": {
+   "en_US": "Shadowweave Hood",
+   "de_DE": "Shadowweave Hood (de)"
+  },
+  "quality": {
+   "type": "RARE"
+  },
+  "level": 58,
+  "required_level": 53,
+  "item_class": {
+   "id": 4
+  },
+  "item_subclass": {
+   "id": 1
+  },
+  "inventory_type": {
+   "type": "HEAD"
+  },
+  "preview_item": {
+   "item": {
+    "id": 90001
+   },
+   "name": {
+    "en_US": "Shadowweave Hood",
+    "de_DE": "Shadowweave Hood (de)"
+   },
+   "quality": {
+    "type": "RARE"
+   },
+   "item_class": {
+    "id": 4
+   },
+   "item_subclass": {
+    "id": 1
+   },
+   "inventory_type": {
+    "type": "HEAD"
+   },
+   "binding": {
+    "type": "ON_ACQUIRE"
+   },
+   "stats": [
+    {
+     "type": {
+      "type": "STAMINA",
+      "name": {
+       "en_US": "Stamina",
+       "de_DE": "Stamina (de)"
+      }
+     },
+     "value": 10
+    },
+    {
+     "type": {
+      "type": "INTELLECT",
+      "name": {
+       "en_US": "Intellect",
+       "de_DE": "Intellect (de)"
+      }
+     },
+     "value": 14
+    }
+   ],
+   "spells": [
+    {
+     "spell": {
+      "id": 1000
+     },
+     "description": {
+      "en_US": "Equip: Increases damage done by Shadow spells and effects by up to 25.",
+      "de_DE": "Equip: Increases damage done by Shadow spells and effects by up to 25. (de)"
+     }
+    }
+   ],
+   "armor": {
+    "value": 70
+   }
+  }
+ },
+ {
+  "id": 90002,
+  "name": {
+   "en_US": "Sash of Whispers",
+   "de_DE": "Sash of Whispers (de)"
+  },
+  "quality": {
+   "type": "EPIC"
+  },
+  "level": 63,
+  "required_level": 60,
+  "item_class": {
+   "id": 4
+  },
+  "item_subclass": {
+   "id": 1
+  },
+  "inventory_type": {
+   "type": "WAIST"
+  },
+  "preview_item": {
+   "item": {
+    "id": 90002
+   },
+   "name": {
+    "en_US": "Sash of Whispers",
+    "de_DE": "Sash of Whispers (de)"
+   },
+   "quality": {
+    "type": "EPIC"
+   },
+   "item_class": {
+    "id": 4
+   },
+   "item_subclass": {
+    "id": 1
+   },
+   "inventory_type": {
+    "type": "WAIST"
+   },
+   "binding": {
+    "type": "ON_ACQUIRE"
+   },
+   "stats": [
+    {
+     "type": {
+      "type": "STAMINA",
+      "name": {
+       "en_US": "Stamina",
+       "de_DE": "Stamina (de)"
+      }
+     },
+     "value": 9
+    }
+   ],
+   "spells": [
+    {
+     "spell": {
+      "id": 1000
+     },
+     "description": {
+      "en_US": "Equip: Increases damage done by Shadow spells and effects by up to 33.",
+      "de_DE": "Equip: Increases damage done by Shadow spells and effects by up to 33. (de)"
+     }
+    }
+   ],
+   "armor": {
+    "value": 60
+   }
+  }
+ },
+ {
+  "id": 90003,
+  "name": {
+   "en_US": "Circlet of the Mind",
+   "de_DE": "Circlet of the Mind (de)"
+  },
+  "quality": {
+   "type": "EPIC"
+  },
+  "level": 76,
+  "required_level": 60,
+  "item_class": {
+   "id": 4
+  },
+  "item_subclass": {
+   "id": 1
+  },
+  "inventory_type": {
+   "type": "HEAD"
+  },
+  "preview_item": {
+   "item": {
+    "id": 90003
+   },
+   "name": {
+    "en_US": "Circlet of the Mind",
+    "de_DE": "Circlet of the Mind (de)"
+   },
+   "quality": {
+    "type": "EPIC"
+   },
+   "item_class": {
+    "id": 4
+   },
+   "item_subclass": {
+    "id": 1
+   },
+   "inventory_type": {
+    "type": "HEAD"
+   },
+   "binding": {
+    "type": "ON_ACQUIRE"
+   },
+   "stats": [
+    {
+     "type": {
+      "type": "STAMINA",
+      "name": {
+       "en_US": "Stamina",
+       "de_DE": "Stamina (de)"
+      }
+     },
+     "value": 15
+    },
+    {
+     "type": {
+      "type": "INTELLECT",
+      "name": {
+       "en_US": "Intellect",
+       "de_DE": "Intellect (de)"
+      }
+     },
+     "value": 24
+    },
+    {
+     "type": {
+      "type": "SPIRIT",
+      "name": {
+       "en_US": "Spirit",
+       "de_DE": "Spirit (de)"
+      }
+     },
+     "value": 9
+    }
+   ],
+   "spells": [
+    {
+     "spell": {
+      "id": 1000
+     },
+     "description": {
+      "en_US": "Equip: Improves your chance to get a critical strike with spells by 2%.",
+      "de_DE": "Equip: Improves your chance to get a critical strike with spells by 2%. (de)"
+     }
+    },
+    {
+     "spell": {
+      "id": 1001
+     },
+     "description": {
+      "en_US": "Equip: Increases damage and healing done by magical spells and effects by up to 35.",
+      "de_DE": "Equip: Increases damage and healing done by magical spells and effects by up to 35. (de)"
+     }
+    }
+   ],
+   "armor": {
+    "value": 100
+   }
+  }
+ },
+ {
+  "id": 90004,
+  "name": {
+   "en_US": "Helm of Fury",
+   "de_DE": "Helm of Fury (de)"
+  },
+  "quality": {
+   "type": "EPIC"
+  },
+  "level": 66,
+  "required_level": 60,
+  "item_class": {
+   "id": 4
+  },
+  "item_subclass": {
+   "id": 4
+  },
+  "inventory_type": {
+   "type": "HEAD"
+  },
+  "preview_item": {
+   "item": {
+    "id": 90004
+   },
+   "name": {
+    "en_US": "Helm of Fury",
+    "de_DE": "Helm of Fury (de)"
+   },
+   "quality": {
+    "type": "EPIC"
+   },
+   "item_class": {
+    "id": 4
+   },
+   "item_subclass": {
+    "id": 4
+   },
+   "inventory_type": {
+    "type": "HEAD"
+   },
+   "binding": {
+    "type": "ON_ACQUIRE"
+   },
+   "stats": [
+    {
+     "type": {
+      "type": "STRENGTH",
+      "name": {
+       "en_US": "Strength",
+       "de_DE": "Strength (de)"
+      }
+     },
+     "value": 17
+    },
+    {
+     "type": {
+      "type": "STAMINA",
+      "name": {
+       "en_US": "Stamina",
+       "de_DE": "Stamina (de)"
+      }
+     },
+     "value": 40
+    }
+   ],
+   "spells": [
+    {
+     "spell": {
+      "id": 1000
+     },
+     "description": {
+      "en_US": "Equip: Increased Defense +11.",
+      "de_DE": "Equip: Increased Defense +11. (de)"
+     }
+    },
+    {
+     "spell": {
+      "id": 1001
+     },
+     "description": {
+      "en_US": "Equip: Increases your chance to block attacks with a shield by 1%.",
+      "de_DE": "Equip: Increases your chance to block attacks with a shield by 1%. (de)"
+     }
+    }
+   ],
+   "armor": {
+    "value": 700
+   }
+  }
+ },
+ {
+  "id": 90005,
+  "name": {
+   "en_US": "Quick Strike Band",
+   "de_DE": "Quick Strike Band (de)"
+  },
+  "quality": {
+   "type": "EPIC"
+  },
+  "level": 67,
+  "required_level": 60,
+  "item_class": {
+   "id": 4
+  },
+  "item_subclass": {
+   "id": 0
+  },
+  "inventory_type": {
+   "type": "FINGER"
+  },
+  "preview_item": {
+   "item": {
+    "id": 90005
+   },
+   "name": {
+    "en_US": "Quick Strike Band",
+    "de_DE": "Quick Strike Band (de)"
+   },
+   "quality": {
+    "type": "EPIC"
+   },
+   "item_class": {
+    "id": 4
+   },
+   "item_subclass": {
+    "id": 0
+   },
+   "inventory_type": {
+    "type": "FINGER"
+   },
+   "binding": {
+    "type": "ON_ACQUIRE"
+   },
+   "stats": [
+    {
+     "type": {
+      "type": "STRENGTH",
+      "name": {
+       "en_US": "Strength",
+       "de_DE": "Strength (de)"
+      }
+     },
+     "value": 8
+    },
+    {
+     "type": {
+      "type": "STAMINA",
+      "name": {
+       "en_US": "Stamina",
+       "de_DE": "Stamina (de)"
+      }
+     },
+     "value": 5
+    }
+   ],
+   "spells": [
+    {
+     "spell": {
+      "id": 1000
+     },
+     "description": {
+      "en_US": "Equip: +30 Attack Power.",
+      "de_DE": "Equip: +30 Attack Power. (de)"
+     }
+    },
+    {
+     "spell": {
+      "id": 1001
+     },
+     "description": {
+      "en_US": "Equip: Improves your chance to get a critical strike by 1%.",
+      "de_DE": "Equip: Improves your chance to get a critical strike by 1%. (de)"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": 90006,
+  "name": {
+   "en_US": "Stormcaller Blade",
+   "de_DE": "Stormcaller Blade (de)"
+  },
+  "quality": {
+   "type": "LEGENDARY"
+  },
+  "level": 80,
+  "required_level": 60,
+  "item_class": {
+   "id": 2
+  },
+  "item_subclass": {
+   "id": 7
+  },
+  "inventory_type": {
+   "type": "WEAPON"
+  },
+  "preview_item": {
+   "item": {
+    "id": 90006
+   },
+   "name": {
+    "en_US": "Stormcaller Blade",
+    "de_DE": "Stormcaller Blade (de)"
+   },
+   "quality": {
+    "type": "LEGENDARY"
+   },
+   "item_class": {
+    "id": 2
+   },
+   "item_subclass": {
+    "id": 7
+   },
+   "inventory_type": {
+    "type": "WEAPON"
+   },
+   "binding": {
+    "type": "ON_ACQUIRE"
+   },
+   "stats": [
+    {
+     "type": {
+      "type": "AGILITY",
+      "name": {
+       "en_US": "Agility",
+       "de_DE": "Agility (de)"
+      }
+     },
+     "value": 5
+    },
+    {
+     "type": {
+      "type": "STAMINA",
+      "name": {
+       "en_US": "Stamina",
+       "de_DE": "Stamina (de)"
+      }
+     },
+     "value": 8
+    }
+   ],
+   "spells": [
+    {
+     "spell": {
+      "id": 1000
+     },
+     "description": {
+      "en_US": "Chance on hit: Blasts your enemy with lightning.",
+      "de_DE": "Chance on hit: Blasts your enemy with lightning. (de)"
+     }
+    }
+   ],
+   "weapon": {
+    "damage": {
+     "min_value": 44,
+     "max_value": 115
+    },
+    "attack_speed": {
+     "value": 1900
+    },
+    "dps": {
+     "value": 41.8421052631579
+    }
+   }
+  }
+ },
+ {
+  "id": 90007,
+  "name": {
+   "en_US": "Novice Shortbow",
+   "de_DE": "Novice Shortbow (de)"
+  },
+  "quality": {
+   "type": "COMMON"
+  },
+  "level": 5,
+  "required_level": 1,
+  "item_class": {
+   "id": 2
+  },
+  "item_subclass": {
+   "id": 2
+  },
+  "inventory_type": {
+   "type": "RANGED"
+  },
+  "preview_item": {
+   "item": {
+    "id": 90007
+   },
+   "name": {
+    "en_US": "Novice Shortbow",
+    "de_DE": "Novice Shortbow (de)"
+   },
+   "quality": {
+    "type": "COMMON"
+   },
+   "item_class": {
+    "id": 2
+   },
+   "item_subclass": {
+    "id": 2
+   },
+   "inventory_type": {
+    "type": "RANGED"
+   },
+   "binding": {
+    "type": "ON_ACQUIRE"
+   },
+   "stats": [],
+   "spells": [],
+   "weapon": {
+    "damage": {
+     "min_value": 3,
+     "max_value": 6
+    },
+    "attack_speed": {
+     "value": 2300
+    },
+    "dps": {
+     "value": 1.956521739130435
+    }
+   }
+  }
+ },
+ {
+  "id": 90008,
+  "name": {
+   "en_US": "Skullcap of the Damned",
+   "de_DE": "Skullcap of the Damned (de)"
+  },
+  "quality": {
+   "type": "EPIC"
+  },
+  "level": 66,
+  "required_level": 60,
+  "item_class": {
+   "id": 4
+  },
+  "item_subclass": {
+   "id": 1
+  },
+  "inventory_type": {
+   "type": "HEAD"
+  },
+  "preview_item": {
+   "item": {
+    "id": 90008
+   },
+   "name": {
+    "en_US": "Skullcap of the Damned",
+    "de_DE": "Skullcap of the Damned (de)"
+   },
+   "quality": {
+    "type": "EPIC"
+   },
+   "item_class": {
+    "id": 4
+   },
+   "item_subclass": {
+    "id": 1
+   },
+   "inventory_type": {
+    "type": "HEAD"
+   },
+   "binding": {
+    "type": "ON_ACQUIRE"
+   },
+   "stats": [
+    {
+     "type": {
+      "type": "STAMINA",
+      "name": {
+       "en_US": "Stamina",
+       "de_DE": "Stamina (de)"
+      }
+     },
+     "value": 20
+    },
+    {
+     "type": {
+      "type": "INTELLECT",
+      "name": {
+       "en_US": "Intellect",
+       "de_DE": "Intellect (de)"
+      }
+     },
+     "value": 16
+    }
+   ],
+   "spells": [
+    {
+     "spell": {
+      "id": 1000
+     },
+     "description": {
+      "en_US": "Equip: Increases damage and healing done by magical spells and effects by up to 32.",
+      "de_DE": "Equip: Increases damage and healing done by magical spells and effects by up to 32. (de)"
+     }
+    }
+   ],
+   "armor": {
+    "value": 80
+   },
+   "requirements": {
+    "playable_classes": {
+     "links": [
+      {
+       "id": 9
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": 90009,
+  "name": {
+   "en_US": "Bulwark of Embers",
+   "de_DE": "Bulwark of Embers (de)"
+  },
+  "quality": {
+   "type": "EPIC"
+  },
+  "level": 75,
+  "required_level": 60,
+  "item_class": {
+   "id": 4
+  },
+  "item_subclass": {
+   "id": 6
+  },
+  "inventory_type": {
+   "type": "SHIELD"
+  },
+  "preview_item": {
+   "item": {
+    "id": 90009
+   },
+   "name": {
+    "en_US": "Bulwark of Embers",
+    "de_DE": "Bulwark of Embers (de)"
+   },
+   "quality": {
+    "type": "EPIC"
+   },
+   "item_class": {
+    "id": 4
+   },
+   "item_subclass": {
+    "id": 6
+   },
+   "inventory_type": {
+    "type": "SHIELD"
+   },
+   "binding": {
+    "type": "ON_ACQUIRE"
+   },
+   "stats": [
+    {
+     "type": {
+      "type": "STAMINA",
+      "name": {
+       "en_US": "Stamina",
+       "de_DE": "Stamina (de)"
+      }
+     },
+     "value": 18
+    }
+   ],
+   "spells": [
+    {
+     "spell": {
+      "id": 1000
+     },
+     "description": {
+      "en_US": "Equip: Increases the block value of your shield by 30.",
+      "de_DE": "Equip: Increases the block value of your shield by 30. (de)"
+     }
+    }
+   ],
+   "armor": {
+    "value": 3000
+   }
+  }
+ },
+ {
+  "id": 90010,
+  "name": {
+   "en_US": "Lightforged Mace",
+   "de_DE": "Lightforged Mace (de)"
+  },
+  "quality": {
+   "type": "RARE"
+  },
+  "level": 45,
+  "required_level": 40,
+  "item_class": {
+   "id": 2
+  },
+  "item_subclass": {
+   "id": 4
+  },
+  "inventory_type": {
+   "type": "WEAPONMAINHAND"
+  },
+  "preview_item": {
+   "item": {
+    "id": 90010
+   },
+   "name": {
+    "en_US": "Lightforged Mace",
+    "de_DE": "Lightforged Mace (de)"
+   },
+   "quality": {
+    "type": "RARE"
+   },
+   "item_class": {
+    "id": 2
+   },
+   "item_subclass": {
+    "id": 4
+   },
+   "inventory_type": {
+    "type": "WEAPONMAINHAND"
+   },
+   "binding": {
+    "type": "ON_ACQUIRE"
+   },
+   "stats": [
+    {
+     "type": {
+      "type": "INTELLECT",
+      "name": {
+       "en_US": "Intellect",
+       "de_DE": "Intellect (de)"
+      }
+     },
+     "value": 8
+    },
+    {
+     "type": {
+      "type": "SPELL_POWER",
+      "name": {
+       "en_US": "Spell_Power",
+       "de_DE": "Spell_Power (de)"
+      }
+     },
+     "value": 22
+    }
+   ],
+   "spells": [
+    {
+     "spell": {
+      "id": 1000
+     },
+     "description": {
+      "en_US": "Equip: Restores 4 mana per 5 sec.",
+      "de_DE": "Equip: Restores 4 mana per 5 sec. (de)"
+     }
+    }
+   ],
+   "weapon": {
+    "damage": {
+     "min_value": 30,
+     "max_value": 60
+    },
+    "attack_speed": {
+     "value": 2400
+    },
+    "dps": {
+     "value": 18.75
+    }
+   }
+  }
+ },
+ {
+  "id": 90011,
+  "name": {
+   "en_US": "Initiate Robe",
+   "de_DE": "Initiate Robe (de)"
+  },
+  "quality": {
+   "type": "UNCOMMON"
+  },
+  "level": 12,
+  "required_level": 7,
+  "item_class": {
+   "id": 4
+  },
+  "item_subclass": {
+   "id": 1
+  },
+  "inventory_type": {
+   "type": "ROBE"
+  },
+  "preview_item": {
+   "item": {
+    "id": 90011
+   },
+   "name": {
+    "en_US": "Initiate Robe",
+    "de_DE": "Initiate Robe (de)"
+   },
+   "quality": {
+    "type": "UNCOMMON"
+   },
+   "item_class": {
+    "id": 4
+   },
+   "item_subclass": {
+    "id": 1
+   },
+   "inventory_type": {
+    "type": "ROBE"
+   },
+   "binding": {
+    "type": "ON_ACQUIRE"
+   },
+   "stats": [
+    {
+     "type": {
+      "type": "INTELLECT",
+      "name": {
+       "en_US": "Intellect",
+       "de_DE": "Intellect (de)"
+      }
+     },
+     "value": 3
+    },
+    {
+     "type": {
+      "type": "SPIRIT",
+      "name": {
+       "en_US": "Spirit",
+       "de_DE": "Spirit (de)"
+      }
+     },
+     "value": 2
+    }
+   ],
+   "spells": [],
+   "armor": {
+    "value": 20
+   }
+  }
+ },
+ {
+  "id": 90012,
+  "name": {
+   "en_US": "Ravager Axe",
+   "de_DE": "Ravager Axe (de)"
+  },
+  "quality": {
+   "type": "EPIC"
+  },
+  "level": 70,
+  "required_level": 60,
+  "item_class": {
+   "id": 2
+  },
+  "item_subclass": {
+   "id": 1
+  },
+  "inventory_type": {
+   "type": "TWOHWEAPON"
+  },
+  "preview_item": {
+   "item": {
+    "id": 90012
+   },
+   "name": {
+    "en_US": "Ravager Axe",
+    "de_DE": "Ravager Axe (de)"
+   },
+   "quality": {
+    "type": "EPIC"
+   },
+   "item_class": {
+    "id": 2
+   },
+   "item_subclass": {
+    "id": 1
+   },
+   "inventory_type": {
+    "type": "TWOHWEAPON"
+   },
+   "binding": {
+    "type": "ON_ACQUIRE"
+   },
+   "stats": [
+    {
+     "type": {
+      "type": "STRENGTH",
+      "name": {
+       "en_US": "Strength",
+       "de_DE": "Strength (de)"
+      }
+     },
+     "value": 25
+    },
+    {
+     "type": {
+      "type": "STAMINA",
+      "name": {
+       "en_US": "Stamina",
+       "de_DE": "Stamina (de)"
+      }
+     },
+     "value": 15
+    }
+   ],
+   "spells": [
+    {
+     "spell": {
+      "id": 1000
+     },
+     "description": {
+      "en_US": "Equip: Improves your chance to hit by 1%.",
+      "de_DE": "Equip: Improves your chance to hit by 1%. (de)"
+     }
+    }
+   ],
+   "weapon": {
+    "damage": {
+     "min_value": 150,
+     "max_value": 250
+    },
+    "attack_speed": {
+     "value": 3600
+    },
+    "dps": {
+     "value": 55.55555555555556
+    }
+   }
+  }
+ },
+ {
+  "id": 90013,
+  "name": {
+   "en_US": "Mail of the Hunt",
+   "de_DE": "Mail of the Hunt (de)"
+  },
+  "quality": {
+   "type": "RARE"
+  },
+  "level": 50,
+  "required_level": 45,
+  "item_class": {
+   "id": 4
+  },
+  "item_subclass": {
+   "id": 3
+  },
+  "inventory_type": {
+   "type": "CHEST"
+  },
+  "preview_item": {
+   "item": {
+    "id": 90013
+   },
+   "name": {
+    "en_US": "Mail of the Hunt",
+    "de_DE": "Mail of the Hunt (de)"
+   },
+   "quality": {
+    "type": "RARE"
+   },
+   "item_class": {
+    "id": 4
+   },
+   "item_subclass": {
+    "id": 3
+   },
+   "inventory_type": {
+    "type": "CHEST"
+   },
+   "binding": {
+    "type": "ON_ACQUIRE"
+   },
+   "stats": [
+    {
+     "type": {
+      "type": "AGILITY",
+      "name": {
+       "en_US": "Agility",
+       "de_DE": "Agility (de)"
+      }
+     },
+     "value": 20
+    },
+    {
+     "type": {
+      "type": "STAMINA",
+      "name": {
+       "en_US": "Stamina",
+       "de_DE": "Stamina (de)"
+      }
+     },
+     "value": 10
+    }
+   ],
+   "spells": [
+    {
+     "spell": {
+      "id": 1000
+     },
+     "description": {
+      "en_US": "Equip: +24 ranged Attack Power.",
+      "de_DE": "Equip: +24 ranged Attack Power. (de)"
+     }
+    }
+   ],
+   "armor": {
+    "value": 400
+   }
+  }
+ },
+ {
+  "id": 90014,
+  "name": {
+   "en_US": "Healing Potion",
+   "de_DE": "Healing Potion (de)"
+  },
+  "quality": {
+   "type": "COMMON"
+  },
+  "level": 25,
+  "required_level": 15,
+  "item_class": {
+   "id": 0
+  },
+  "item_subclass": {
+   "id": 1
+  },
+  "inventory_type": {
+   "type": "NON_EQUIP"
+  },
+  "preview_item": {}
+ }
+]
