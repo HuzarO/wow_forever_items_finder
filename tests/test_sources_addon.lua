@@ -1,0 +1,225 @@
+-- Sources, map pins, tracker and learning against a stub WoW API.
+-- Run: lua5.1 tests/test_sources_addon.lua   (from the repo root)
+local failures, count = 0, 0
+local function check(name, cond)
+  count = count + 1
+  if not cond then failures = failures + 1; io.write("FAIL: " .. name .. "\n") end
+end
+
+-------------------------------------------------------------------------------
+-- stub WoW API
+-------------------------------------------------------------------------------
+local printed = {}
+print_ = print
+print = function(s) printed[#printed + 1] = s end
+
+local function newObject(kind)
+  local o = { kind = kind, shown = true, scripts = {}, events = {} }
+  return setmetatable(o, { __index = function(t, k)
+    if k == "SetScript" then return function(self, ev, fn) self.scripts[ev] = fn end end
+    if k == "HookScript" then return function(self, ev, fn) self.scripts[ev] = fn end end
+    if k == "RegisterEvent" then return function(self, ev) self.events[ev] = true end end
+    if k == "SetText" then return function(self, v) self.text = v end end
+    if k == "GetText" then return function(self) return rawget(self, "text") end end
+    if k == "Show" then return function(self) self.shown = true end end
+    if k == "Hide" then return function(self) self.shown = false end end
+    if k == "SetShown" then return function(self, v) self.shown = v and true or false end end
+    if k == "IsShown" then return function(self) return self.shown end end
+    if k == "GetName" then return function(self) return rawget(self, "name") end end
+    if k == "GetWidth" or k == "GetHeight" then return function() return 1000 end end
+    if k == "GetStringHeight" then return function() return 12 end end
+    if k == "CreateFontString" or k == "CreateTexture" then return function() return newObject(k) end end
+    if k == "Click" then return function(self) if self.scripts.OnClick then self.scripts.OnClick(self) end end end
+    return function() end
+  end })
+end
+local frames = {}
+CreateFrame = function(kind, name, parent)
+  local f = newObject(kind); f.name = name; f.parent = parent
+  frames[#frames + 1] = f
+  if name then _G[name] = f end
+  return f
+end
+UIParent, GameTooltip, ItemRefTooltip, UISpecialFrames, SlashCmdList = newObject("UIParent"), newObject("Tooltip"), newObject("Tooltip"), {}, {}
+IsShiftKeyDown, IsControlKeyDown, IsAltKeyDown = function() return false end, function() return false end, function() return false end
+strsplit = function(sep, s)
+  local t = {}
+  for part in string.gmatch(s, "([^" .. sep .. "]+)") do t[#t + 1] = part end
+  return unpack(t)
+end
+hooksecurefunc = function(a, b, c)
+  if type(a) == "string" then
+    local orig = _G[a]
+    _G[a] = function(...) orig(...); b(...) end
+  end
+end
+HandleModifiedItemClick = function() end
+CreateVector2D = function(x, y) return { x = x, y = y, GetXY = function(self) return self.x, self.y end } end
+Enum = { UIMapType = { Cosmic = 0, World = 1, Continent = 2, Zone = 3 } }
+local waypoint
+C_Map = {
+  -- Fake projection: continent 0 world (x,y) -> zone 1429, normalised by 10000.
+  GetMapPosFromWorldPos = function(cont, v, override)
+    return override or 1429, CreateVector2D(math.abs(v.y) / 10000, math.abs(v.x) / 10000)
+  end,
+  GetMapInfo = function(id) return { mapID = id, mapType = 3, name = id == 1429 and "Elwynn Forest" or "Zone " .. id } end,
+  GetBestMapForUnit = function() return 1429 end,
+  GetPlayerMapPosition = function() return CreateVector2D(0.5, 0.5) end,
+  GetMapRectOnMap = function() return nil end,
+  SetUserWaypoint = function(p) waypoint = p end,
+  CanSetUserWaypointOnMap = function() return true end,
+}
+UiMapPoint = { CreateFromCoordinates = function(m, x, y) return { m = m, x = x, y = y } end }
+C_SuperTrack = { SetSuperTrackedUserWaypoint = function() end }
+local bag = {}
+C_Item = {
+  GetItemCount = function(id) return bag[id] or 0 end,
+  GetItemIconByID = function() return 1 end,
+  GetItemNameByID = function(id) return "Cached item " .. id end,
+  GetItemInfo = function(id) return "x", "|Hitem:" .. id .. "|h[x]|h" end,
+}
+WorldMapFrame = newObject("WorldMapFrame")
+WorldMapFrame.shown = false
+WorldMapFrame.GetCanvas = function() return WorldMapFrame.canvas end
+WorldMapFrame.canvas = newObject("Canvas")
+WorldMapFrame.GetMapID = function(self) return self.mapId end
+WorldMapFrame.SetMapID = function(self, m) self.mapId = m end
+WorldMapFrame.OnMapChanged = function() end
+WorldMapFrame.ScrollContainer = { GetCanvasScale = function() return 2 end }
+ToggleWorldMap = function() WorldMapFrame.shown = true end
+
+-------------------------------------------------------------------------------
+-- load addon files with fixtures
+-------------------------------------------------------------------------------
+local ns = {}
+for _, f in ipairs({ "ForeverItemsFinder/Core.lua", "tests/fixtures/Items.lua", "tests/fixtures/Sources.lua",
+                     "ForeverItemsFinder/Classes.lua", "ForeverItemsFinder/Search.lua",
+                     "ForeverItemsFinder/Sources.lua", "ForeverItemsFinder/MapPins.lua",
+                     "ForeverItemsFinder/Tracker.lua", "ForeverItemsFinder/Learn.lua",
+                     "ForeverItemsFinder/SourcesUI.lua" }) do
+  assert(loadfile(f))("ForeverItemsFinder", ns)
+end
+-- a stand-in for the main window's slash handler and the UI registry
+local searched
+SlashCmdList.FOREVERITEMSFINDER = function(msg) searched = msg end
+local reg = { rows = {}, menu = {}, detail = {} }
+ns.UI = {
+  AddRowButton = function(b) reg.rows[b.key] = b end,
+  AddMenuAction = function(a) reg.menu[a.key] = a end,
+  AddDetailSection = function(d) reg.detail[d.key] = d end,
+  Refresh = function() reg.refreshed = (reg.refreshed or 0) + 1 end,
+}
+ForeverItemsFinderDB = {}
+for _, f in ipairs(frames) do
+  if f.events.PLAYER_LOGIN and f.scripts.OnEvent then f.scripts.OnEvent(f, "PLAYER_LOGIN") end
+end
+
+-------------------------------------------------------------------------------
+-- GetSources
+-------------------------------------------------------------------------------
+local s = ns.GetSources(90001)
+check("drop first", s[1].kind == "drop" and s[1].text == "Drop: Hogger (lvl 11 Elite)" and s[1].chance == 12.5)
+check("vendor", s[2].kind == "vendor" and s[2].text:find("<Cloth Vendor>", 1, true))
+check("quest", s[3].kind == "quest" and s[3].text == "Quest: Hood Quest (lvl 20, Alliance, reward choice)")
+local craft = ns.GetSources(90002)[1]
+check("craft text " .. craft.text, craft.text == "Crafted: Tailoring (150) - Sash Pattern")
+check("craft reagents", craft.detail[1] == "Reagents: 4x Bolt of Silk, 1x Cached item 301")
+check("craft recipe source", craft.detail[2] == "Recipe: Pattern: Sash" and craft.detail[3]:find("Drop: Hogger", 1, true))
+check("craft points at recipe drop", craft.loc and craft.loc.world)
+local boss = ns.GetSources(90003)[1]
+check("boss in instance", boss.kind == "boss" and boss.where == "Barrow Deeps" and boss.loc == nil)
+local dm = ns.GetSources(90004)[1]
+check("instance drop has entrance", dm.where == "The Deadmines" and dm.loc.instance == 36)
+check("world drop", ns.GetSources(90005)[1].kind == "world")
+check("no sources", #ns.GetSources(90006) == 0 and not ns.HasSources(90006))
+local lines = ns.SourceSummary(90001, 2)
+check("summary " .. lines[1], lines[1] == "Drop: Hogger (lvl 11 Elite)  13%" and lines[3]:find("1 more", 1, true))
+
+-------------------------------------------------------------------------------
+-- map
+-------------------------------------------------------------------------------
+local pts = ns.Map.SourcePoints(s[1])
+check("two points", #pts == 2 and pts[1].map == 1429)
+check("where from map", ns.Map.SourceWhere(s[1]) == "Elwynn Forest")
+local entrance = ns.Map.SourcePoints(dm)
+check("entrance point", #entrance == 1 and entrance[1].kind == "instance" and entrance[1].label:find("The Deadmines", 1, true))
+check("show item opens map", ns.Map.ShowItem(90001) and WorldMapFrame.shown and WorldMapFrame.mapId == 1429)
+check("no location", not ns.Map.ShowItem(90006))
+ns.Map.SetWaypoint(pts[1], "x")
+check("waypoint set", waypoint and waypoint.m == 1429)
+
+-------------------------------------------------------------------------------
+-- tracker + slash commands + registry
+-------------------------------------------------------------------------------
+SlashCmdList.FOREVERITEMSFINDER("track Shadowweave Hood")
+check("tracked by name", ns.IsTracked(90001))
+SlashCmdList.FOREVERITEMSFINDER("track item:90002")
+check("tracked by link", ns.IsTracked(90002) and #ns.Tracker.List() == 2)
+check("tracker visible", ForeverItemsFinderTracker.shown)
+SlashCmdList.FOREVERITEMSFINDER("untrack 90002")
+check("untracked", not ns.IsTracked(90002))
+SlashCmdList.FOREVERITEMSFINDER("where hood")
+check("sources window", ForeverItemsFinderSources and ForeverItemsFinderSources.shown)
+SlashCmdList.FOREVERITEMSFINDER("shadow>=10")
+check("other text still searches", searched == "shadow>=10")
+check("registry used", reg.rows.track and reg.rows.map and reg.menu.sources and reg.detail.sources)
+reg.rows.track.onClick(90003)
+check("row button tracks + refreshes UI", ns.IsTracked(90003) and reg.refreshed >= 1)
+check("map button hidden w/o sources", reg.rows.map.isShown(90006) == false)
+local sec = reg.detail.sources
+local h = sec.update(sec.create(newObject("Parent")), 90001)
+check("detail section height", type(h) == "number" and h > 0)
+
+-------------------------------------------------------------------------------
+-- learning on Forever
+-------------------------------------------------------------------------------
+local learnFrame
+for _, f in ipairs(frames) do if f.events.LOOT_OPENED then learnFrame = f end end
+GetNumLootItems = function() return 1 end
+GetLootSlotLink = function() return "|cffffffff|Hitem:90006::::|h[Stormcaller Blade]|h|r" end
+GetLootSourceInfo = function() return "Creature-0-1-2-3-4242-0000AAAA", 1 end
+UnitGUID = function() return nil end
+learnFrame.scripts.OnEvent(learnFrame, "LOOT_OPENED")
+learnFrame.scripts.OnEvent(learnFrame, "LOOT_OPENED") -- same corpse again: not counted twice as a loot
+GetLootSourceInfo = function() return "Creature-0-1-2-3-4242-0000BBBB", 1 end
+GetLootSlotLink = function() return "|Hitem:1234|h[Junk]|h" end
+learnFrame.scripts.OnEvent(learnFrame, "LOOT_OPENED")
+local learned = ns.GetSources(90006)
+check("learned drop", #learned == 1 and learned[1].learned and learned[1].kind == "drop")
+check("learned chance " .. tostring(learned[1].chance), learned[1].chance == 100 * 2 / 2)
+check("learned has location", learned[1].loc and learned[1].loc.ui and learned[1].loc.ui[1][1] == 1429)
+
+UnitGUID = function() return "Creature-0-1-2-3-11-0000CCCC" end
+UnitName = function() return "Merchant Mo" end
+GetMerchantNumItems = function() return 2 end
+GetMerchantItemID = function(i) return i == 1 and 90001 or 5 end
+GetMerchantItemCostInfo = function() return 0 end
+learnFrame.scripts.OnEvent(learnFrame, "MERCHANT_SHOW")
+local hood = ns.GetSources(90001)
+check("learned vendor replaces static one", hood[1].learned and hood[1].kind == "vendor")
+local vendors = 0
+for _, x in ipairs(hood) do if x.kind == "vendor" then vendors = vendors + 1 end end
+check("vendor not duplicated", vendors == 1)
+
+GetQuestID = function() return 77 end
+GetTitleText = function() return "New Forever Quest" end
+GetNumQuestRewards, GetNumQuestChoices = function() return 0 end, function() return 1 end
+GetQuestItemLink = function() return "|Hitem:90006|h[x]|h" end
+learnFrame.scripts.OnEvent(learnFrame, "QUEST_DETAIL")
+local q
+for _, x in ipairs(ns.GetSources(90006)) do if x.kind == "quest" then q = x end end
+check("learned quest", q and q.text == "Quest: New Forever Quest (choice)")
+
+-- obtaining a tracked item announces it
+local trackerEv
+for _, f in ipairs(frames) do if f.events.BAG_UPDATE_DELAYED then trackerEv = f end end
+bag[90001] = 1
+printed = {}
+trackerEv.scripts.OnEvent(trackerEv, "BAG_UPDATE_DELAYED")
+local announced = false
+for _, p in ipairs(printed) do if tostring(p):find("obtained tracked item", 1, true) then announced = true end end
+check("obtained announced", announced)
+
+print = print_
+print(string.format("%d/%d checks passed", count - failures, count))
+if failures > 0 then os.exit(1) end

@@ -70,6 +70,45 @@ typy zbroi (np. plate dla wojownika/paladyna od 40, mail dla huntera/szamana od 
 dual wield i przedmioty tylko dla jednej klasy. Wagi są w `ForeverItemsFinder/Classes.lua`,
 to punkt startowy do dostrojenia.
 
+## 4. Skąd zdobyć przedmiot, mapa i śledzenie
+
+* **Tooltip** każdego przedmiotu (wyniki, torby, czat) ma sekcję *Where to get it*: mob/boss z szansą na drop,
+  instancja, vendor, quest (poziom, frakcja, czy to nagroda do wyboru), crafting (profesja, wymagany skill,
+  składniki, skąd wziąć recepturę), skrzynia albo „world drop”.
+* **Alt-klik** na linku przedmiotu (torba, czat) albo `/fif where <nazwa|link|id>` otwiera okno ze wszystkimi źródłami.
+  Przycisk **Map** przy źródle otwiera mapę świata z pinezkami (mob: miejsca spawnu, instancja: wejście)
+  i stawia waypoint (Blizzardowy pin na mapie + TomTom, jeśli jest zainstalowany).
+* **Śledzenie jak quest:** przycisk *Track* w oknie źródeł albo `/fif track <nazwa|link|id>`. Śledzone przedmioty
+  są w małej liście na ekranie (przesuwalnej), ich źródła mają stałe pinezki na mapie. Klik na pozycji: waypoint
+  do najbliższego źródła, Alt-klik: wszystkie źródła, prawy klik: przestań śledzić. Addon ogłasza zdobycie przedmiotu.
+  `/fif tracker` pokazuje listę z powrotem, `/fif untrack <...>` usuwa, `/fif tooltip` wyłącza linie w tooltipach.
+* **Uczenie się w grze:** addon zapisuje (tylko lokalnie, w SavedVariables), co wypada z mobów i skrzyń
+  (z liczoną szansą: ile razy wypadło na ile lootów), co sprzedają vendorzy i co dają questy na Forever.
+  To jedyne pewne źródło dla nowych przedmiotów Forever. `/fif learned` pokazuje, ile już zebrał.
+
+### Skąd są dane o źródłach i czego nie da się wiarygodnie ustalić
+
+| Dane | Źródło | Uwagi |
+|---|---|---|
+| Dropy z mobów i bossów + szansa, skrzynie, vendorzy, questy, crafting, spawny | [CMaNGOS Classic-DB](https://github.com/cmangos/classic-db) (GPL-3.0) | Dane vanilla 1.12. Forever używa tych samych ID przedmiotów, ale Blizzard mógł zmienić dropy i szanse. Przedmioty o tym samym ID, ale innej nazwie na Forever są pomijane. |
+| Bossowie dungeonów/rajdów i ich loot, receptury profesji | Blizzard Game Data API (`static-forever-eu`): `tools/fetch_sources.py` | Bez szans na drop i bez współrzędnych. Działa tylko, jeśli API Forever udostępnia Encounter Journal i profesje. |
+| Nowe przedmioty Forever (nowe moby, vendorzy, questy) | Zapis w grze (`Learn.lua`) | Pojawią się, gdy je spotkasz. |
+| Szanse na drop dla nowej zawartości Forever | brak | Nie ma legalnego, otwartego źródła. Wowhead ma takie dane, ale jego regulamin zabrania scrapowania. |
+| Wejścia do nowych instancji Forever | brak | Znane są tylko wejścia instancji vanilla. |
+
+Odświeżenie danych:
+
+```bash
+git clone --depth 1 https://github.com/cmangos/classic-db ../classic-db
+python3 tools/fetch_sources.py --probe                     # co API Forever udostępnia
+python3 tools/fetch_sources.py                             # -> data/sources_api.json
+python3 tools/build_sources.py --classicdb ../classic-db/Full_DB/ClassicDB_1_12_1_z2815.sql.gz \
+    --api data/sources_api.json                            # -> ForeverItemsFinder/Data/Sources.lua
+```
+
+`Data/Sources.lua` zawiera dane pochodne z Classic-DB, więc jest objęty licencją GPL-3.0
+(`ForeverItemsFinder/Data/LICENSE-classic-db.txt`).
+
 ## Struktura
 
 ```
@@ -78,12 +117,20 @@ ForeverItemsFinder/      addon (Lua 5.1)
   Classes.lua            proficiencje klas i wagi statystyk per spec
   Search.lua             parser zapytań, filtrowanie, ocena gearu (bez API WoW, testowalne)
   UI.lua                 okno, zakładki, lista wyników
+  Sources.lua            źródła przedmiotu (dane + to, czego addon nauczył się w grze)
+  MapPins.lua            pinezki na mapie świata, waypointy (Blizzard + TomTom)
+  Tracker.lua            śledzenie przedmiotów jak questów
+  Learn.lua              zapisywanie dropów, vendorów i nagród z questów na Forever
+  SourcesUI.lua          okno źródeł, tooltipy, Alt-klik, komendy /fif where|track
   Data/Items.lua         generowana baza przedmiotów
+  Data/Sources.lua       generowana baza źródeł
 tools/
   fetch_items.py         pobieranie z Blizzard API (OAuth client credentials)
   normalize.py, stats.py zamiana odpowiedzi API na płaskie statystyki (też z opisów "Equip: ...")
   build_lua.py           data/items.json -> Data/Items.lua
+  fetch_sources.py       bossowie (Encounter Journal) i receptury z Blizzard API
+  classicdb.py, build_sources.py  Classic-DB + API -> Data/Sources.lua
 tests/                   testy Pythona (w tym fałszywe API) i Lua
 ```
 
-Testy: `python3 -m unittest discover -s tests`, `lua5.1 tests/test_addon.lua`, `lua5.1 tests/test_ui_smoke.lua`.
+Testy: `python3 -m unittest discover -s tests`, `lua5.1 tests/test_addon.lua`, `lua5.1 tests/test_ui_smoke.lua`, `lua5.1 tests/test_sources_addon.lua`.

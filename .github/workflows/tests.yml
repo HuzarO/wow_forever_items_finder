@@ -13,3 +13,4 @@ jobs:
       - run: luac5.1 -p ForeverItemsFinder/*.lua ForeverItemsFinder/Data/*.lua
       - run: lua5.1 tests/test_addon.lua
       - run: lua5.1 tests/test_ui_smoke.lua
+      - run: lua5.1 tests/test_sources_addon.lua
