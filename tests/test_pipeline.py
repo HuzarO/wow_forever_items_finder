@@ -59,6 +59,37 @@ class NormalizeTest(unittest.TestCase):
         self.assertEqual(self.items[90008]["classes"], [9])
         self.assertEqual(self.items[90010]["stats"]["spell_power"], 22)
 
+    def test_untyped_all_resistance_stat(self):
+        raw = {
+            "id": 12414, "item_class": {"id": 4}, "inventory_type": {"type": "LEGS"},
+            "preview_item": {"stats": [
+                {"type": {"type": "STAMINA"}, "value": 5},
+                {"display": {"display_string": {"en_US": "+10 to All Resistances"}}},
+            ]},
+        }
+        stats = normalize_item(raw)["stats"]
+        self.assertEqual(stats["all_resistance"], 10)
+        self.assertEqual(stats["stamina"], 5)
+
+    def test_skips_internal_items(self):
+        def raw(name):
+            return {"id": 1, "name": {"en_US": name}, "item_class": {"id": 4},
+                    "inventory_type": {"type": "FINGER"}, "preview_item": {}}
+        for name in ("Monster - Sword, Short Rusty", "QATest +1000 Spell Dmg Ring",
+                     "Test Fire Sword", "Ring of Uber Resists (TEST)", "[PH] Robe of the Rising Dawn"):
+            self.assertIsNone(normalize_item(raw(name)), name)
+        for name in ("Old Greatsword", "Testament of Hope", "Monster Slayer's Kit"):
+            self.assertIsNotNone(normalize_item(raw(name)), name)
+
+    def test_forever_stat_type_names(self):
+        from stats import stat_key
+        self.assertEqual(stat_key("SPELL_DAMAGE_DONE"), "spell_damage")
+        self.assertEqual(stat_key("SPELL_HEALING_DONE"), "healing")
+        self.assertEqual(stat_key("EXTRA_ARMOR"), "bonus_armor")
+        self.assertEqual(stat_key("HEALTH_REGEN"), "hp5")
+        self.assertEqual(stat_key("BONUS_STAT_SHADOW_DAMAGE_DONE"), "spell_damage_shadow")
+        self.assertEqual(stat_key("BONUS_STAT_FISHING_SKILL,"), "bonus_stat_fishing_skill")
+
     def test_locale(self):
         self.assertEqual(normalize_item(RAW[0], "de_DE")["name"], "Shadowweave Hood (de)")
 
@@ -66,6 +97,10 @@ class NormalizeTest(unittest.TestCase):
 class BuildLuaTest(unittest.TestCase):
     def test_escaping(self):
         self.assertEqual(build_lua.lua_str('a"b\\c\nd'), '"a\\"b\\\\c\\nd"')
+
+    def test_non_identifier_keys_are_bracketed(self):
+        self.assertEqual(build_lua.lua_val({"ok_key": 1, "bad,key": 2, "end": 3}),
+                         '{ok_key=1,["bad,key"]=2,["end"]=3}')
 
     def test_build(self):
         items = [x for x in (normalize_item(r) for r in RAW) if x]

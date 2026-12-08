@@ -53,6 +53,9 @@ STAT_LABELS: dict[str, str] = {
     "mp5": "Mana per 5 sec",
     "hp5": "Health per 5 sec",
     "haste": "Haste",
+    "expertise": "Expertise",
+    "health": "Health",
+    "mana": "Mana",
     "mastery": "Mastery",
     "versatility": "Versatility",
     "crit_rating": "Crit Rating",
@@ -77,6 +80,13 @@ _API_STAT_ALIASES = {
     "VERSATILITY": "versatility",
     "BONUS_ARMOR": "bonus_armor",
     "SPELL_PENETRATION": "spell_penetration",
+    # Names used by the WoW: Forever namespace.
+    "SPELL_DAMAGE_DONE": "spell_damage",
+    "SPELL_HEALING_DONE": "healing",
+    "EXTRA_ARMOR": "bonus_armor",
+    "HEALTH_REGEN": "hp5",
+    "MANA_REGEN": "mp5",
+    "EXPERTISE_RATING": "expertise",
 }
 
 _SCHOOLS = ("arcane", "fire", "frost", "holy", "nature", "shadow")
@@ -184,6 +194,11 @@ def _hp5(m):
     return {"hp5": _n(m.group(1))}
 
 
+@_pat(r"^\+" + _NUM + r" (?:to )?all resistances")
+def _all_res(m):
+    return {"all_resistance": _n(m.group(1))}
+
+
 @_pat(r"decreases the magical resistances of your spell targets by " + _NUM)
 def _spen(m):
     return {"spell_penetration": _n(m.group(1))}
@@ -194,8 +209,18 @@ def _n(s: str):
     return int(f) if f.is_integer() else f
 
 
+_SCHOOL_DAMAGE_DONE = re.compile(r"BONUS_STAT_(ARCANE|FIRE|FROST|HOLY|NATURE|SHADOW)_DAMAGE_DONE")
+
+
 def stat_key(api_type: str) -> str:
-    return _API_STAT_ALIASES.get(api_type, api_type.lower())
+    # The Forever API sends some types with a trailing comma ("..._SKILL,").
+    api_type = re.sub(r"[^A-Z0-9_]", "", api_type.upper())
+    if api_type in _API_STAT_ALIASES:
+        return _API_STAT_ALIASES[api_type]
+    m = _SCHOOL_DAMAGE_DONE.fullmatch(api_type)
+    if m:
+        return "spell_damage_" + m.group(1).lower()
+    return api_type.lower()
 
 
 def parse_effect(text: str) -> dict:

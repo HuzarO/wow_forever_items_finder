@@ -28,8 +28,10 @@ IsShiftKeyDown, IsControlKeyDown = function() return false end, function() retur
 C_Timer = { After = function(_, fn) fn() end }
 
 local ns = {}
-for _, f in ipairs({ "Core.lua", "Data/Items.lua", "Classes.lua", "Search.lua" }) do
-  assert(loadfile("ForeverItemsFinder/" .. f))("ForeverItemsFinder", ns)
+-- Item data comes from a small fixed fixture, not the generated real database.
+for _, f in ipairs({ "ForeverItemsFinder/Core.lua", "tests/fixtures/Items.lua",
+                     "ForeverItemsFinder/Classes.lua", "ForeverItemsFinder/Search.lua" }) do
+  assert(loadfile(f))("ForeverItemsFinder", ns)
 end
 -- Capture the ADDON_LOADED loader frame (the last frame UI.lua creates at load time).
 local loader

@@ -1,7 +1,9 @@
 -- Run: lua5.1 tests/test_addon.lua   (from the repo root)
 local ns = {}
-for _, f in ipairs({ "Core.lua", "Data/Items.lua", "Classes.lua", "Search.lua" }) do
-  assert(loadfile("ForeverItemsFinder/" .. f))("ForeverItemsFinder", ns)
+-- Item data comes from a small fixed fixture, not the generated real database.
+for _, f in ipairs({ "ForeverItemsFinder/Core.lua", "tests/fixtures/Items.lua",
+                     "ForeverItemsFinder/Classes.lua", "ForeverItemsFinder/Search.lua" }) do
+  assert(loadfile(f))("ForeverItemsFinder", ns)
 end
 
 local failures, count = 0, 0

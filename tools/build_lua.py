@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -31,6 +32,19 @@ def lua_str(s: str) -> str:
     return "".join(out)
 
 
+_LUA_IDENT = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
+_LUA_KEYWORDS = frozenset(
+    "and break do else elseif end false for function goto if in local nil not or "
+    "repeat return then true until while".split())
+
+
+def lua_key(k) -> str:
+    """Bare identifier when Lua allows it, else a bracketed key."""
+    if isinstance(k, str) and _LUA_IDENT.fullmatch(k) and k not in _LUA_KEYWORDS:
+        return k
+    return f"[{lua_val(k)}]"
+
+
 def lua_val(v) -> str:
     if isinstance(v, bool):
         return "true" if v else "false"
@@ -41,7 +55,7 @@ def lua_val(v) -> str:
     if isinstance(v, list):
         return "{" + ",".join(lua_val(x) for x in v) + "}"
     if isinstance(v, dict):
-        return "{" + ",".join(f"{k}={lua_val(x)}" for k, x in v.items()) + "}"
+        return "{" + ",".join(f"{lua_key(k)}={lua_val(x)}" for k, x in v.items()) + "}"
     raise TypeError(type(v))
 
 

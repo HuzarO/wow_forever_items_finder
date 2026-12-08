@@ -1,11 +1,17 @@
 """Turn a raw ``/data/wow/item/{id}`` response into the compact record the addon uses."""
 from __future__ import annotations
 
+import re
+
 from stats import add, parse_effect, stat_key
 
 QUALITY = {"POOR": 0, "COMMON": 1, "UNCOMMON": 2, "RARE": 3, "EPIC": 4,
            "LEGENDARY": 5, "ARTIFACT": 6, "HEIRLOOM": 7}
 EQUIP_CLASSES = (2, 4)  # Weapon, Armor
+# Blizzard's internal NPC-weapon models, test and placeholder items: never obtainable.
+INTERNAL_NAME = re.compile(
+    r"^(Monster - |Deprecated\b|Test |QA|zz|\[PH\])|\((?:test|old|deprecated|ph)\)"
+    r"|\bQATest\b|\bDEPRECATED\b", re.I)
 
 
 def _loc(v, locale: str):
@@ -23,12 +29,21 @@ def normalize_item(raw: dict, locale: str = "en_US") -> dict | None:
     inv = (raw.get("inventory_type") or prev.get("inventory_type") or {}).get("type", "")
     if inv in ("", "NON_EQUIP"):
         return None
+    if INTERNAL_NAME.search(_loc(raw.get("name") or prev.get("name"), "en_US")):
+        return None
 
     stats: dict = {}
     for s in prev.get("stats") or []:
         if s.get("is_negated"):
             continue
-        add(stats, {stat_key(s["type"]["type"]): s.get("value", 0)})
+        api_type = (s.get("type") or {}).get("type")
+        if api_type:
+            add(stats, {stat_key(api_type): s.get("value", 0)})
+        else:
+            # Some stats (e.g. "+10 to All Resistances") come without a type;
+            # fall back to parsing their English display text.
+            text = _loc((s.get("display") or {}).get("display_string"), "en_US")
+            add(stats, parse_effect(text))
     for r in prev.get("resistances") or []:
         add(stats, {r["type"]["type"].lower() + "_resistance": r.get("value", 0)})
 
