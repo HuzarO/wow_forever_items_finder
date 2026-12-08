@@ -74,5 +74,26 @@ for _, classId in ipairs(ns.CLASS_ORDER) do
   check("class has specs " .. classId, ns.Specs[classId] and #ns.Specs[classId] >= 3)
 end
 
+-- structured filters (filter panel)
+local F = ns.FilterSearch
+check("filter slot Head", ids(F({ slots = { Head = true } })) == "90003,90004,90008,90001")
+check("filter slot + armor cloth", ids(F({ slots = { Head = true }, armor = { cloth = true } })) == "90003,90008,90001")
+check("filter armor/weapon types OR", ids(F({ armor = { plate = true }, weapon = { axe2h = true } })) == "90012,90004")
+check("filter quality set", ids(F({ quality = { [5] = true, [1] = true } })) == "90006,90007")
+check("filter level range", ids(F({ lvlMin = 7, lvlMax = 45 })) == "90013,90010,90011")
+check("filter ilvl range", ids(F({ ilvlMin = 70, ilvlMax = 76 })) == "90003,90009,90012")
+check("filter stat min", ids(F({ stats = { { key = "spell_damage_shadow", min = 34 } } })) == "90003")
+check("filter stat any", ids(F({ stats = { { key = "mp5" } } })) == "90010")
+check("filter + text", ids(F({ text = "shadow>=25", slots = { Waist = true } })) == "90002")
+check("filter sort name asc", ids(F({ slots = { Head = true }, sort = "name" })) == "90003,90004,90001,90008")
+check("filter sort ilvl asc", ids(F({ slots = { Head = true }, sort = "ilvl", asc = true })) == "90001,90004,90008,90003")
+check("filter sort quality", F({ sort = "quality" })[1].id == 90006)
+local sr, sq = F({ slots = { Head = true }, classId = 5, specIndex = 3, usableLevel = 60 })
+check("filter class+spec score sort " .. ids(sr), ids(sr) == "90003,90001" and sq.sortUsed == "score" and sr[1].score > 0)
+check("filter class without level", ids(F({ classId = 1, slots = { Head = true }, sort = "ilvl" })) == "90003,90004,90001")
+local lr, _, total = F({ limit = 2 })
+check("filter limit + total", #lr == 2 and total == 13)
+check("filter shirt group", ns.SlotSetForGroups({ Shirt = true }).BODY == true)
+
 print(string.format("%d/%d checks passed", count - failures, count))
 os.exit(failures == 0 and 0 or 1)
