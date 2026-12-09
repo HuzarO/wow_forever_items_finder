@@ -101,6 +101,24 @@ function ns.GetSources(itemId, depth)
   local learnedNpc = {}
   for _, o in ipairs(out) do if o.npc then learnedNpc[o.kind .. o.npc] = o end end
 
+  -- Bosses from the game's own Encounter Journal (Journal.lua). Matched to Classic-DB
+  -- drops by boss name, so a vanilla boss is listed once, with its chance.
+  local J = ForeverItemsFinderDB and ForeverItemsFinderDB.journal
+  local jBoss = {}
+  if J and J.items and J.items[itemId] then
+    for _, encId in ipairs(J.items[itemId]) do
+      local enc = J.encounters and J.encounters[encId]
+      local inst = enc and J.instances and J.instances[enc.i]
+      if enc then
+        local entrance = J.entrances and J.entrances[enc.i]
+        jBoss[string.lower(enc.n or "")] = { inst = inst, entrance = entrance }
+        out[#out + 1] = { kind = "boss", journal = true, encounter = encId,
+          text = "Boss: " .. (enc.n or "?") .. " (" .. ((inst and inst.n) or "?") .. ((inst and inst.raid) and ", raid" or "") .. ")",
+          where = inst and inst.n, loc = entrance and { ui = { entrance } } or nil, bossName = string.lower(enc.n or "") }
+      end
+    end
+  end
+
   local list = ns.Sources and ns.Sources[itemId]
   if list then
     for _, s in ipairs(list) do
@@ -181,10 +199,31 @@ function ns.GetSources(itemId, depth)
       end
     end
   end
+  if next(jBoss) then
+    local keep = {}
+    local matched = {}
+    for _, o in ipairs(out) do
+      if o.kind == "drop" and not o.learned and o.npc then
+        local npc = ns.SourceNpcs and ns.SourceNpcs[o.npc]
+        local jb = npc and jBoss[string.lower(npc.n or "")]
+        if jb then
+          matched[string.lower(npc.n)] = true
+          o.where = o.where or (jb.inst and jb.inst.n)
+          if not o.loc and jb.entrance then o.loc = { ui = { jb.entrance } } end
+        end
+      end
+    end
+    for _, o in ipairs(out) do
+      if not (o.journal and matched[o.bossName]) then keep[#keep + 1] = o end
+    end
+    out = keep
+  end
   return out
 end
 
 function ns.HasSources(itemId)
+  local J = ForeverItemsFinderDB and ForeverItemsFinderDB.journal
+  if J and J.items and J.items[itemId] then return true end
   if ns.Sources and ns.Sources[itemId] then return true end
   local L = learnedDB()
   return L and L.items and L.items[itemId] and true or false
