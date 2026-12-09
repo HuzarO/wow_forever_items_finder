@@ -1,0 +1,614 @@
+-- Profession recipes: lookup, categories, how to learn each one, filters, and what the
+-- addon learns in game (known recipes, profession skill, trainers, recipe items of Forever).
+-- Data comes from Data/Recipes.lua. WoW API calls are guarded, so the logic is testable.
+local _, ns = ...
+
+local R = {}
+ns.RecipeDB = R
+
+R.PROF_ORDER = { 171, 164, 333, 202, 165, 197, 185, 129, 186, 182, 393, 356 }
+local PROF_NAMES = {
+  [164] = "Blacksmithing", [165] = "Leatherworking", [171] = "Alchemy", [197] = "Tailoring",
+  [202] = "Engineering", [333] = "Enchanting", [185] = "Cooking", [129] = "First Aid",
+  [186] = "Mining", [356] = "Fishing", [393] = "Skinning", [182] = "Herbalism",
+}
+R.PROF_ICONS = {
+  [171] = "Interface\\Icons\\Trade_Alchemy", [164] = "Interface\\Icons\\Trade_BlackSmithing",
+  [333] = "Interface\\Icons\\Trade_Engraving", [202] = "Interface\\Icons\\Trade_Engineering",
+  [165] = "Interface\\Icons\\Trade_LeatherWorking", [197] = "Interface\\Icons\\Trade_Tailoring",
+  [185] = "Interface\\Icons\\INV_Misc_Food_15", [129] = "Interface\\Icons\\Spell_Holy_SealOfSacrifice",
+  [186] = "Interface\\Icons\\Trade_Mining", [182] = "Interface\\Icons\\Trade_Herbalism",
+  [393] = "Interface\\Icons\\INV_Misc_Pelt_Wolf_01", [356] = "Interface\\Icons\\Trade_Fishing",
+}
+
+function R.ProfName(p) return PROF_NAMES[p] or (ns.Professions and ns.Professions[p]) or ("Profession " .. tostring(p)) end
+
+local function norm(s) return (string.gsub(string.lower(s or ""), "[^%w]", "")) end
+R.Norm = norm
+
+local function stripPrefix(name)
+  local lower = string.lower(name or "")
+  for _, p in ipairs({ "recipe", "pattern", "plans", "formula", "schematic", "manual", "design", "technique", "guide" }) do
+    local rest = string.match(lower, "^" .. p .. "%s*:%s*(.+)$")
+    if rest then return rest end
+  end
+end
+R.StripPrefix = stripPrefix
+
+-------------------------------------------------------------------------------
+-- saved data
+-------------------------------------------------------------------------------
+local function charKey()
+  local name = UnitName and UnitName("player") or "?"
+  local realm = GetRealmName and GetRealmName() or "?"
+  return tostring(name) .. "-" .. tostring(realm)
+end
+
+local function store()
+  ForeverItemsFinderDB = ForeverItemsFinderDB or {}
+  local S = ForeverItemsFinderDB.recipes
+  if not S then
+    S = {}
+    ForeverItemsFinderDB.recipes = S
+  end
+  S.known = S.known or {}       -- [char] = { [recipeKey] = true }
+  S.skill = S.skill or {}       -- [char] = { [profession] = {rank, max} }
+  S.trainers = S.trainers or {} -- [recipeKey] = { [npcId] = { cost=, s= } } seen on Forever
+  S.ui = S.ui or {}
+  return S
+end
+R.Store = store
+
+-------------------------------------------------------------------------------
+-- indexes
+-------------------------------------------------------------------------------
+local byItem, byName, count
+local function index()
+  if byItem then return end
+  byItem, byName, count = {}, {}, 0
+  for key, r in pairs(ns.Recipes or {}) do
+    count = count + 1
+    if r.c then byItem[r.c] = byItem[r.c] or key end
+    local n = norm(r.n)
+    byName[n] = byName[n] or key
+  end
+end
+function R.ResetIndex() byItem, byName = nil, nil end
+function R.Count() index(); return count end
+
+function R.Get(key) return ns.Recipes and ns.Recipes[key] end
+
+--- Recipe key for a crafted item id, a recipe/spell name or a spell id.
+function R.Find(itemId, name, spellId)
+  index()
+  if spellId and ns.Recipes and ns.Recipes[spellId] then return spellId end
+  if itemId and byItem[itemId] then return byItem[itemId] end
+  if name then return byName[norm(name)] end
+end
+
+-------------------------------------------------------------------------------
+-- categories
+-------------------------------------------------------------------------------
+local ARMOR = { [0] = "Jewelry and other armor", [1] = "Cloth armor", [2] = "Leather armor", [3] = "Mail armor",
+  [4] = "Plate armor", [6] = "Shields" }
+local CONSUMABLE = { [1] = "Potions", [2] = "Elixirs", [3] = "Flasks", [4] = "Scrolls", [5] = "Food and drink",
+  [6] = "Item enhancements", [7] = "Bandages" }
+local TRADE = { [1] = "Parts", [2] = "Explosives", [3] = "Devices", [5] = "Cloth", [6] = "Leather",
+  [7] = "Metal and stone", [10] = "Elemental", [12] = "Enchanting materials" }
+
+local function itemClass(r)
+  if r.c and C_Item and C_Item.GetItemInfoInstant then
+    local ok, _, _, _, _, _, classID, subID = pcall(C_Item.GetItemInfoInstant, r.c)
+    if ok and classID then return classID, subID end
+  elseif r.c and GetItemInfoInstant then
+    local ok, _, _, _, _, _, classID, subID = pcall(GetItemInfoInstant, r.c)
+    if ok and classID then return classID, subID end
+  end
+  if r.ic then return r.ic[1], r.ic[2] end
+end
+
+-- Consumable sub classes are not reliable across client versions, the names are.
+local CONSUMABLE_WORDS = { { "potion", "Potions" }, { "elixir", "Elixirs" }, { "flask", "Flasks" },
+  { "bandage", "Bandages" }, { "oil", "Item enhancements" }, { "sharpening stone", "Item enhancements" },
+  { "weightstone", "Item enhancements" }, { "scroll", "Scrolls" } }
+
+local function consumableCategory(r, sub)
+  local lower = string.lower(r.n or "")
+  for _, w in ipairs(CONSUMABLE_WORDS) do
+    if string.find(lower, w[1], 1, true) then return w[2] end
+  end
+  if r.p == 185 then return "Food and drink" end
+  if r.p == 129 then return "Bandages" end
+  return CONSUMABLE[sub] or "Consumables"
+end
+
+local catCache = {}
+function R.Category(key)
+  local c = catCache[key]
+  if c then return c end
+  local r = R.Get(key)
+  if not r then return "Other" end
+  if not r.c then
+    local slot = string.match(r.n or "", "^Enchant%s+(.-)%s+%-%s")
+    c = slot and ("Enchant " .. string.lower(slot)) or "Other"
+  else
+    local cls, sub = itemClass(r)
+    if cls == 4 then c = ARMOR[sub] or "Jewelry and other armor"
+    elseif cls == 2 then c = "Weapons"
+    elseif cls == 0 then c = consumableCategory(r, sub)
+    elseif cls == 7 then c = TRADE[sub] or "Trade goods"
+    elseif cls == 1 then c = "Bags"
+    elseif cls == 6 then c = "Ammunition"
+    elseif cls == 11 then c = "Quivers and ammo pouches"
+    elseif cls == 15 then c = "Miscellaneous"
+    elseif cls == 12 then c = "Quest items"
+    elseif cls then c = "Other"
+    else c = "Other" end
+  end
+  catCache[key] = c
+  return c
+end
+
+-------------------------------------------------------------------------------
+-- player state: profession skill and known recipes
+-------------------------------------------------------------------------------
+local nameToProf
+local function profByName(name)
+  if not nameToProf then
+    nameToProf = {}
+    for id, n in pairs(PROF_NAMES) do nameToProf[string.lower(n)] = id end
+  end
+  return name and nameToProf[string.lower(name)]
+end
+R.ProfByName = profByName
+
+--- Read the character's profession skills from the game (if the API is there).
+function R.ScanSkills()
+  local S = store()
+  local mine = S.skill[charKey()] or {}
+  local found = false
+  if GetProfessions and GetProfessionInfo then
+    local list = { GetProfessions() }
+    for i = 1, 6 do
+      local idx = list[i]
+      if idx then
+        local ok, name, _, rank, max, _, _, skillLine = pcall(GetProfessionInfo, idx)
+        local p = ok and (PROF_NAMES[skillLine] and skillLine or profByName(name))
+        if p then mine[p] = { rank, max }; found = true end
+      end
+    end
+  end
+  if not found and GetNumSkillLines and GetSkillLineInfo then
+    for i = 1, GetNumSkillLines() do
+      local name, header, _, rank, _, _, max = GetSkillLineInfo(i)
+      local p = not header and profByName(name)
+      if p then mine[p] = { rank, max } end
+    end
+  end
+  S.skill[charKey()] = mine
+  return mine
+end
+
+function R.MySkill(p)
+  local mine = store().skill[charKey()]
+  local s = mine and mine[p]
+  return s and s[1], s and s[2]
+end
+
+function R.MyProfessions()
+  local out = {}
+  for p, s in pairs(store().skill[charKey()] or {}) do out[#out + 1] = { p = p, rank = s[1], max = s[2] } end
+  table.sort(out, function(a, b) return a.p < b.p end)
+  return out
+end
+
+function R.IsKnown(key)
+  local k = store().known[charKey()]
+  return k and k[key] and true or false
+end
+
+local function markKnown(key)
+  if not key then return end
+  local S = store()
+  local k = S.known[charKey()]
+  if not k then k = {}; S.known[charKey()] = k end
+  k[key] = true
+end
+
+local function idFromLink(link)
+  if type(link) ~= "string" then return nil end
+  return tonumber(string.match(link, "item:(%d+)")), tonumber(string.match(link, "enchant:(%d+)") or string.match(link, "spell:(%d+)"))
+end
+
+--- Called when the profession window is open: remember known recipes and the skill.
+function R.ScanTradeSkill()
+  local n = 0
+  if C_TradeSkillUI and C_TradeSkillUI.GetAllRecipeIDs then
+    local ok, ids = pcall(C_TradeSkillUI.GetAllRecipeIDs)
+    for _, rid in ipairs(ok and ids or {}) do
+      local info = C_TradeSkillUI.GetRecipeInfo and C_TradeSkillUI.GetRecipeInfo(rid)
+      if info and info.learned then
+        local itemId
+        if C_TradeSkillUI.GetRecipeItemLink then itemId = idFromLink(C_TradeSkillUI.GetRecipeItemLink(rid)) end
+        local key = R.Find(itemId, info.name, rid)
+        if key then markKnown(key); n = n + 1 end
+      end
+    end
+  end
+  if n == 0 and GetNumTradeSkills and GetTradeSkillInfo then
+    for i = 1, GetNumTradeSkills() do
+      local name, kind = GetTradeSkillInfo(i)
+      if name and kind ~= "header" and kind ~= "subheader" then
+        local itemId, spellId = idFromLink(GetTradeSkillItemLink and GetTradeSkillItemLink(i))
+        local key = R.Find(itemId, name, spellId)
+        if key then markKnown(key); n = n + 1 end
+      end
+    end
+  end
+  if GetTradeSkillLine then
+    local name, rank, max = GetTradeSkillLine()
+    local p = profByName(name)
+    if p and rank then
+      local S = store()
+      S.skill[charKey()] = S.skill[charKey()] or {}
+      S.skill[charKey()][p] = { rank, max }
+    end
+  end
+  return n
+end
+
+--- Called at a trainer: remember which recipes this NPC teaches on Forever, for how much.
+function R.ScanTrainer()
+  if not (GetNumTrainerServices and GetTrainerServiceInfo) then return 0 end
+  local npc = ns.LearnNpcFromUnit and ns.LearnNpcFromUnit()
+  if not npc then return 0 end
+  local S, n = store(), 0
+  for i = 1, GetNumTrainerServices() do
+    local name, _, kind = GetTrainerServiceInfo(i)
+    if name and kind ~= "header" then
+      local itemId, spellId = idFromLink(GetTrainerServiceItemLink and GetTrainerServiceItemLink(i))
+      local key = R.Find(itemId, name, spellId)
+      if key then
+        local _, rank = nil, nil
+        if GetTrainerServiceSkillReq then _, rank = GetTrainerServiceSkillReq(i) end
+        local cost = GetTrainerServiceCost and GetTrainerServiceCost(i)
+        S.trainers[key] = S.trainers[key] or {}
+        S.trainers[key][npc] = { cost = cost, s = rank }
+        if kind == "used" then markKnown(key) end
+        n = n + 1
+      end
+    end
+  end
+  return n
+end
+
+--- Required skill: from the database, else from a trainer seen on Forever, else nil.
+function R.SkillOf(key)
+  local r = R.Get(key)
+  if r and r.s then return r.s end
+  local best
+  for _, t in pairs(store().trainers[key] or {}) do
+    if t.s and t.s > 0 and (not best or t.s < best) then best = t.s end
+  end
+  return best
+end
+
+-------------------------------------------------------------------------------
+-- how to learn a recipe
+-------------------------------------------------------------------------------
+function R.Money(c)
+  c = tonumber(c) or 0
+  local g, s, cu = math.floor(c / 10000), math.floor(c / 100) % 100, c % 100
+  local out = {}
+  if g > 0 then out[#out + 1] = g .. "g" end
+  if s > 0 then out[#out + 1] = s .. "s" end
+  if cu > 0 or #out == 0 then out[#out + 1] = cu .. "c" end
+  return table.concat(out, " ")
+end
+
+local function staticLoc(rec)
+  if not rec or not rec.m then return nil end
+  if rec.p then return { world = { m = rec.m, p = rec.p } } end
+  return { instance = rec.m }
+end
+
+local function myFaction()
+  local f = UnitFactionGroup and UnitFactionGroup("player")
+  return (f == "Alliance" and "A") or (f == "Horde" and "H") or nil
+end
+
+-- UnitPosition's first two values are the server X and Y the static data uses
+-- (the wiki calls them posY, posX). Nil inside instances.
+local function playerWorld()
+  if not UnitPosition then return nil end
+  local ok, sx, sy, _, inst = pcall(UnitPosition, "player")
+  if ok and sx and sy and inst then return inst, sx, sy end
+end
+
+-- Distance from the player to a static NPC (huge when on another continent / unknown).
+local function npcDistance(npc, pm, px, py)
+  if not (npc and npc.p and pm) then return 1e12 end
+  if npc.m ~= pm then return 1e11 end
+  local best = 1e10
+  for i = 1, #npc.p, 2 do
+    local d = (npc.p[i] - px) ^ 2 + (npc.p[i + 1] - py) ^ 2
+    if d < best then best = d end
+  end
+  return best
+end
+
+local function learnedNpc(id)
+  local L = ForeverItemsFinderDB and ForeverItemsFinderDB.learned
+  return L and L.npcs and L.npcs[id]
+end
+
+local MAX_TRAINERS = 4
+
+--- Trainers who teach the recipe, the closest of your faction first.
+function R.Trainers(key)
+  local r = R.Get(key)
+  local out = {}
+  local seen = {}
+  -- seen on Forever
+  local learned = store().trainers[key]
+  if learned then
+    for npc, t in pairs(learned) do
+      local rec = learnedNpc(npc) or {}
+      local static = ns.SourceNpcs and ns.SourceNpcs[npc]
+      seen[npc] = true
+      out[#out + 1] = { npc = npc, name = rec.n or (static and static.n) or ("NPC " .. npc), title = static and static.t,
+        cost = t.cost, s = t.s, learned = true,
+        loc = (rec.pts and #rec.pts > 0) and { ui = rec.pts } or staticLoc(static), dist = 0 }
+    end
+  end
+  local group = r and r.t and ns.RecipeTrainers and ns.RecipeTrainers[r.t]
+  if group then
+    local fac = myFaction()
+    local pm, px, py = playerWorld()
+    for _, npc in ipairs(group) do
+      local st = ns.SourceNpcs and ns.SourceNpcs[npc]
+      if st and not seen[npc] and not (fac and st.f and st.f ~= fac) then
+        out[#out + 1] = { npc = npc, name = st.n, title = st.t, cost = r.tc, side = st.f,
+          loc = staticLoc(st), dist = npcDistance(st, pm, px, py) }
+      end
+    end
+  end
+  table.sort(out, function(a, b)
+    if a.learned ~= b.learned then return a.learned and true or false end
+    if a.dist ~= b.dist then return a.dist < b.dist end
+    return a.name < b.name
+  end)
+  return out
+end
+
+-- Learned recipe items (seen at vendors or in loot) whose name teaches this recipe.
+local function learnedRecipeItems(r)
+  local L = ForeverItemsFinderDB and ForeverItemsFinderDB.learned
+  if not (L and L.names) then return {} end
+  local out, want = {}, norm(r.n)
+  for id, name in pairs(L.names) do
+    local rest = stripPrefix(name)
+    if rest and norm(rest) == want then out[#out + 1] = id end
+  end
+  table.sort(out)
+  return out
+end
+
+local function questSource(qid)
+  local q = ns.SourceQuests and ns.SourceQuests[qid] or {}
+  local giver = q.g and ns.SourceNpcs and ns.SourceNpcs[q.g[1]]
+  local bits = {}
+  if q.l and q.l > 0 then bits[#bits + 1] = "lvl " .. q.l end
+  if q.f == "A" then bits[#bits + 1] = "Alliance" elseif q.f == "H" then bits[#bits + 1] = "Horde" end
+  return { kind = "quest", quest = qid,
+    text = "Quest: " .. (q.n or ("quest " .. qid)) .. (#bits > 0 and (" (" .. table.concat(bits, ", ") .. ")") or ""),
+    detail = giver and { "Quest giver: " .. giver.n } or nil, loc = staticLoc(giver) }
+end
+
+--- Short label of how a recipe is learned, for the list ("Trainer", "Vendor", ...).
+function R.LearnTags(key)
+  local r = R.Get(key)
+  if not r then return {} end
+  local tags, have = {}, {}
+  local function add(t) if not have[t] then have[t] = true; tags[#tags + 1] = t end end
+  if r.st then add("starter") end
+  if r.t or store().trainers[key] then add("trainer") end
+  local items = r.ri or {}
+  if r.new and #items == 0 then items = learnedRecipeItems(r) end
+  for _, ri in ipairs(items) do
+    add("item")
+    for _, s in ipairs(ns.Sources and ns.Sources[ri] or {}) do
+      local k = s[1]
+      if k == "v" then add("vendor")
+      elseif k == "d" or k == "w" or k == "b" or k == "o" or k == "i" then add("drop")
+      elseif k == "q" then add("quest") end
+    end
+    local L = ForeverItemsFinderDB and ForeverItemsFinderDB.learned
+    for _, s in ipairs(L and L.items and L.items[ri] or {}) do
+      if s.k == "v" then add("vendor") elseif s.k == "q" then add("quest") else add("drop") end
+    end
+  end
+  if r.q then add("quest") end
+  if #tags == 0 then add("unknown") end
+  return tags
+end
+
+R.TAG_TEXT = { starter = "Starter", trainer = "Trainer", vendor = "Vendor", drop = "Drop", quest = "Quest",
+  item = "Recipe item", unknown = "Unknown" }
+R.TAG_COLOR = { starter = "bbbbbb", trainer = "40ff80", vendor = "40c0ff", drop = "ffd100", quest = "ffff40",
+  item = "ffffff", unknown = "999999" }
+
+function R.LearnSummary(key)
+  local tags, parts = R.LearnTags(key), {}
+  for _, t in ipairs(tags) do
+    if t ~= "item" or #tags == 1 then
+      parts[#parts + 1] = "|cff" .. R.TAG_COLOR[t] .. R.TAG_TEXT[t] .. "|r"
+    end
+  end
+  return table.concat(parts, ", ")
+end
+
+--- Everything about how to learn the recipe, as source entries like ns.GetSources returns
+--- (kind, text, detail, loc, chance, item), ready for the sources UI and map pins.
+function R.HowToLearn(key)
+  local r = R.Get(key)
+  local out = {}
+  if not r then return out end
+  local prof = R.ProfName(r.p)
+  if r.st then
+    out[#out + 1] = { kind = "starter", text = "Known as soon as you learn " .. prof }
+  end
+  local trainers = R.Trainers(key)
+  for i = 1, math.min(MAX_TRAINERS, #trainers) do
+    local t = trainers[i]
+    local bits = {}
+    if t.cost and t.cost > 0 then bits[#bits + 1] = R.Money(t.cost) end
+    if t.s and t.s > 0 then bits[#bits + 1] = "skill " .. t.s end
+    out[#out + 1] = { kind = "trainer", npc = t.npc, learned = t.learned,
+      text = "Trainer: " .. t.name .. (t.title and (" <" .. t.title .. ">") or "") ..
+        (#bits > 0 and ("  " .. table.concat(bits, ", ")) or ""),
+      loc = t.loc }
+  end
+  if #trainers > MAX_TRAINERS then
+    out[#out].detail = { string.format("%d more trainers teach it (closest shown first)", #trainers - MAX_TRAINERS) }
+  end
+  local items = r.ri or {}
+  if #items == 0 then items = learnedRecipeItems(r) end
+  for _, ri in ipairs(items) do
+    local price = ns.RecipeItemPrices and ns.RecipeItemPrices[ri]
+    out[#out + 1] = { kind = "recipe", item = ri,
+      text = "Recipe item: " .. ns.SourceItemName(ri) .. (price and ("  " .. R.Money(price) .. " at a vendor") or "") }
+    for _, s in ipairs(ns.GetSources and ns.GetSources(ri, 1) or {}) do
+      s.recipeItem = ri
+      out[#out + 1] = s
+    end
+  end
+  for _, qid in ipairs(r.q or {}) do out[#out + 1] = questSource(qid) end
+  if #out == 0 then
+    if r.new then
+      out[1] = { kind = "unknown", text = "Added by WoW: Forever, so no open database says where it is taught yet.",
+        detail = { "Open a profession trainer or find the recipe item and Gearscout remembers it for next time." } }
+    else
+      out[1] = { kind = "unknown", text = "Not taught or sold anywhere in the vanilla data." }
+    end
+  end
+  return out
+end
+
+-------------------------------------------------------------------------------
+-- reagents
+-------------------------------------------------------------------------------
+--- { {id=, count=, have=, name=}, ... }
+function R.Reagents(key)
+  local r = R.Get(key)
+  local out = {}
+  if not (r and r.r) then return out end
+  for i = 1, #r.r, 2 do
+    local id, n = r.r[i], r.r[i + 1]
+    local have = 0
+    if C_Item and C_Item.GetItemCount then
+      have = C_Item.GetItemCount(id, true) or 0
+    elseif GetItemCount then
+      have = GetItemCount(id, true) or 0
+    end
+    out[#out + 1] = { id = id, count = n, have = have, name = ns.SourceItemName and ns.SourceItemName(id) or ("item " .. id) }
+  end
+  return out
+end
+
+-------------------------------------------------------------------------------
+-- filtering
+-------------------------------------------------------------------------------
+--- f: { prof=, cat=, text=, tag=, min=, max=, canLearn=bool, hideKnown=bool }
+--- Returns a sorted list of keys: by skill (unknown skill last), then name.
+function R.Filter(f)
+  f = f or {}
+  local out = {}
+  local text = f.text and f.text ~= "" and string.lower(f.text) or nil
+  local mySkill = f.canLearn and f.prof and R.MySkill(f.prof)
+  for key, r in pairs(ns.Recipes or {}) do
+    local ok = (not f.prof or r.p == f.prof)
+    local skill = (f.min or f.max or f.canLearn) and R.SkillOf(key)
+    if ok and f.min and (skill or 0) < f.min then ok = false end
+    if ok and f.max and (not skill or skill > f.max) then ok = false end
+    if ok and f.cat and R.Category(key) ~= f.cat then ok = false end
+    if ok and f.hideKnown and R.IsKnown(key) then ok = false end
+    if ok and f.canLearn then
+      local mine = mySkill or (R.MySkill(r.p))
+      if not mine or not skill or skill > mine or R.IsKnown(key) then ok = false end
+    end
+    if ok and f.tag then
+      local hit = false
+      for _, t in ipairs(R.LearnTags(key)) do if t == f.tag then hit = true break end end
+      ok = hit
+    end
+    if ok and text then
+      local hit = string.find(string.lower(r.n or ""), text, 1, true) ~= nil
+      if not hit and r.r then
+        for i = 1, #r.r, 2 do
+          local n = ns.SourceItemName and ns.SourceItemName(r.r[i])
+          if n and string.find(string.lower(n), text, 1, true) then hit = true break end
+        end
+      end
+      ok = hit
+    end
+    if ok then out[#out + 1] = key end
+  end
+  local Rs = ns.Recipes
+  local sk = {}
+  for _, k in ipairs(out) do sk[k] = R.SkillOf(k) or 9999 end
+  table.sort(out, function(a, b)
+    local ra, rb = Rs[a], Rs[b]
+    local sa, sb = sk[a], sk[b]
+    if sa ~= sb then return sa < sb end
+    if ra.n ~= rb.n then return (ra.n or "") < (rb.n or "") end
+    return a < b
+  end)
+  return out
+end
+
+--- Categories present for a profession (or all), sorted by name, with counts.
+function R.Categories(prof)
+  local counts = {}
+  for key, r in pairs(ns.Recipes or {}) do
+    if not prof or r.p == prof then
+      local c = R.Category(key)
+      counts[c] = (counts[c] or 0) + 1
+    end
+  end
+  local out = {}
+  for c, n in pairs(counts) do out[#out + 1] = { name = c, count = n } end
+  table.sort(out, function(a, b) return a.name < b.name end)
+  return out
+end
+
+function R.ProfessionCounts()
+  local counts = {}
+  for _, r in pairs(ns.Recipes or {}) do counts[r.p] = (counts[r.p] or 0) + 1 end
+  return counts
+end
+
+-------------------------------------------------------------------------------
+-- events
+-------------------------------------------------------------------------------
+if CreateFrame then
+  local ev = CreateFrame("Frame")
+  for _, e in ipairs({ "PLAYER_LOGIN", "SKILL_LINES_CHANGED", "TRADE_SKILL_SHOW", "TRADE_SKILL_UPDATE",
+    "TRADE_SKILL_LIST_UPDATE", "TRAINER_SHOW", "TRAINER_UPDATE", "LEARNED_SPELL_IN_TAB", "NEW_RECIPE_LEARNED" }) do
+    pcall(ev.RegisterEvent, ev, e)
+  end
+  ev:SetScript("OnEvent", function(_, event)
+    local ok, err = pcall(function()
+      if event == "TRAINER_SHOW" or event == "TRAINER_UPDATE" then R.ScanTrainer()
+      elseif event == "TRADE_SKILL_SHOW" or event == "TRADE_SKILL_UPDATE" or event == "TRADE_SKILL_LIST_UPDATE" then
+        R.ScanTradeSkill()
+      else
+        R.ScanSkills()
+      end
+    end)
+    if not ok and ForeverItemsFinderDB and ForeverItemsFinderDB.debug then
+      print("|cff33ff99Gearscout Forever|r recipes error: " .. tostring(err))
+    end
+    if ns.RecipesTab and ns.RecipesTab.OnDataChanged then pcall(ns.RecipesTab.OnDataChanged) end
+  end)
+end

@@ -18,6 +18,7 @@ Core.lua
 UIHooks.lua
 Data\Items.lua
 Data\Sources.lua
+Data\Recipes.lua
 Classes.lua
 Search.lua
 UI\Widgets.lua
@@ -25,6 +26,7 @@ UI\ResultList.lua
 UI\Detail.lua
 UI\SearchTab.lua
 UI\BestTab.lua
+UI\RecipesTab.lua
 UI\Main.lua
 Sources.lua
 MapPins.lua
@@ -33,5 +35,6 @@ Learn.lua
 Journal.lua
 ItemCache.lua
 SourcesUI.lua
+Recipes.lua
 Minimap.lua
 Options.lua
