@@ -75,7 +75,7 @@ local function CreateMainFrame()
     title = W.Text(frame, "GameFontHighlight")
     title:SetPoint("TOP", 0, -5)
   end
-  title:SetText("Gearscout")
+  title:SetText("Gearscout Forever")
 
   -- resize grip
   local grip = CreateFrame("Button", nil, frame)
