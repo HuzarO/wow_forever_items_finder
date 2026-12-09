@@ -425,6 +425,8 @@ def from_api(path: str, wanted: dict[int, str]):
                 rec["raid"] = 1
             encounters[enc["id"]] = rec
     for r in data.get("recipes", []):
+        if "[DNT]" in (r.get("profession") or "") or "[DNT]" in (r.get("name") or ""):
+            continue
         made = [i for i in (r.get("item"), r.get("item_a"), r.get("item_h")) if i]
         hit = [i for i in made if i in wanted]
         if not hit:
@@ -505,6 +507,19 @@ def main(argv=None):
         for k, v in names.items():
             data["SourceItemNames"].setdefault(k, v)
         data["info"]["api"] = json.loads(Path(a.api).read_text()).get("namespace", "?")
+    # An item crafted in both: keep Forever's recipe (reagents may be reworked) and take the
+    # skill level, recipe item and trainer flag from Classic-DB.
+    for k, v in data["Sources"].items():
+        api = [x for x in v if x[0] == "c" and x[1] < 0]
+        old = [x for x in v if x[0] == "c" and x[1] > 0]
+        if api and old:
+            new, c = data["SourceCrafts"][api[0][1]], data["SourceCrafts"][old[0][1]]
+            for key in ("s", "rc", "t"):
+                if key in c:
+                    new.setdefault(key, c[key])
+            data["Sources"][k] = [x for x in v if not (x[0] == "c" and x[1] > 0)]
+    used_crafts = {x[1] for v in data["Sources"].values() for x in v if x[0] == "c"}
+    data["SourceCrafts"] = {k: c for k, c in data["SourceCrafts"].items() if k in used_crafts}
     for k, v in data["Sources"].items():
         seen, uniq = set(), []
         for src in sorted(v, key=lambda s: (ORDER.get(s[0], 9), -(s[2] if s[0] in "do" else 0))):

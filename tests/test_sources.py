@@ -117,7 +117,9 @@ class BuildSourcesTest(unittest.TestCase):
         (tmp / "items.json").write_text(json.dumps({"items": items}))
         api = {"namespace": "static-forever-eu", "instances": [{"id": 5, "name": "Barrow Deeps", "map": 2900, "type": "RAID"}],
                "encounters": [{"id": 50, "instance": 5, "name": "Barrow King", "items": [999]}],
-               "recipes": []}
+               "recipes": [{"id": 77, "name": "Silk Robe", "skill": 197, "profession": "Tailoring", "item": 105,
+                            "reagents": [{"id": 300, "name": "Bolt of Silk", "count": 6}]},
+                           {"id": 78, "name": "Test", "profession": "Test Profession [DNT]", "item": 104, "reagents": []}]}
         (tmp / "api.json").write_text(json.dumps(api))
         cls.out = tmp / "Sources.lua"
         build_sources.main(["--items", str(tmp / "items.json"), "--classicdb", str(tmp / "db.sql"),
@@ -138,8 +140,10 @@ class BuildSourcesTest(unittest.TestCase):
     def test_vendor_quest_craft(self):
         self.assertEqual(self.line("S[103]="), 'S[103]={{"v",11,0}}')
         self.assertEqual(self.line("S[104]="), 'S[104]={{"q",7,1}}')
-        self.assertEqual(self.line("S[105]="), 'S[105]={{"c",502}}')
-        self.assertIn('T[502]={n="Silk Robe",p=197,s=150,r={300,4},rc=200}', self.lua)
+        # Forever's recipe wins (reworked reagents), skill and recipe item come from Classic-DB
+        self.assertEqual(self.line("S[105]="), 'S[105]={{"c",-77}}')
+        self.assertIn('T[-77]={n="Silk Robe",p=197,pn="Tailoring",r={300,6},s=150,rc=200}', self.lua)
+        self.assertNotIn("T[502]=", self.lua)
         self.assertEqual(self.line("S[200]="), 'S[200]={{"d",13,3.5}}')   # where the pattern drops
         self.assertIn('T[7]={n="Ring Quest",l=30,f="A",g={12}}', self.lua)
 

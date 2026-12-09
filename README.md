@@ -91,7 +91,7 @@ to punkt startowy do dostrojenia.
 | Dane | Źródło | Uwagi |
 |---|---|---|
 | Dropy z mobów i bossów + szansa, skrzynie, vendorzy, questy, crafting, spawny | [CMaNGOS Classic-DB](https://github.com/cmangos/classic-db) (GPL-3.0) | Dane vanilla 1.12. Forever używa tych samych ID przedmiotów, ale Blizzard mógł zmienić dropy i szanse. Przedmioty o tym samym ID, ale innej nazwie na Forever są pomijane. |
-| Bossowie dungeonów/rajdów i ich loot, receptury profesji | Blizzard Game Data API (`static-forever-eu`): `tools/fetch_sources.py` | Bez szans na drop i bez współrzędnych. Działa tylko, jeśli API Forever udostępnia Encounter Journal i profesje. |
+| Receptury profesji (2495, także nowe z Forever) | Blizzard Game Data API (`static-forever-eu`): `tools/fetch_sources.py` | Składniki według Forever; poziom skilla i przedmiot-receptura z Classic-DB, gdy są. Encounter Journal w API Forever jest pusty (stan 2026-12-09), endpoint creature nie działa, więc bossów nowych instancji API nie podaje. |
 | Nowe przedmioty Forever (nowe moby, vendorzy, questy) | Zapis w grze (`Learn.lua`) | Pojawią się, gdy je spotkasz. |
 | Szanse na drop dla nowej zawartości Forever | brak | Nie ma legalnego, otwartego źródła. Wowhead ma takie dane, ale jego regulamin zabrania scrapowania. |
 | Wejścia do nowych instancji Forever | brak | Znane są tylko wejścia instancji vanilla. |

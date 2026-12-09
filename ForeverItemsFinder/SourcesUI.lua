@@ -159,7 +159,7 @@ function ns.ShowSourcesWindow(itemId)
   end
   local info = ns.SourceInfo or {}
   win.footer:SetText("Chances: CMaNGOS Classic-DB (vanilla 1.12), may differ on Forever." ..
-    ((info.api or "") ~= "" and "  Bosses/recipes: Blizzard API." or ""))
+    ((info.api or "") ~= "" and "  Recipes: Blizzard API (Forever)." or ""))
   win:SetHeight(-y + 30)
   win:Show()
 end
