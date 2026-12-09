@@ -57,10 +57,10 @@ local function createWindow()
   win.icon = win:CreateTexture(nil, "ARTWORK")
   win.icon:SetSize(28, 28)
   win.icon:SetPoint("TOPLEFT", 14, -30)
-  win.name = win:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
-  win.name:SetPoint("LEFT", win.icon, "RIGHT", 8, 0)
-  win.name:SetPoint("RIGHT", -200, 0)
-  win.name:SetJustifyH("LEFT")
+  win.itemName = win:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+  win.itemName:SetPoint("LEFT", win.icon, "RIGHT", 8, 0)
+  win.itemName:SetPoint("RIGHT", -200, 0)
+  win.itemName:SetJustifyH("LEFT")
 
   win.track = CreateFrame("Button", nil, win, "UIPanelButtonTemplate")
   win.track:SetSize(90, 22)
@@ -121,7 +121,7 @@ function ns.ShowSourcesWindow(itemId)
   win.itemId = itemId
   local item = ns.Items and ns.Items[itemId]
   win.icon:SetTexture(itemIcon(itemId))
-  win.name:SetText("|cff" .. ((item and ns.QUALITY_COLORS[item.q or 1]) or "ffffff") .. ns.SourceItemName(itemId) .. "|r")
+  win.itemName:SetText("|cff" .. ((item and ns.QUALITY_COLORS[item.q or 1]) or "ffffff") .. ns.SourceItemName(itemId) .. "|r")
   win.track:SetText(ns.IsTracked(itemId) and "Untrack" or "Track")
   local src = ns.GetSources(itemId)
   local y = -68

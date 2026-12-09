@@ -7,11 +7,17 @@
 ## IconTexture: Interface\Icons\INV_Misc_Spyglass_03
 
 Core.lua
+UIHooks.lua
 Data\Items.lua
 Data\Sources.lua
 Classes.lua
 Search.lua
-UI.lua
+UI\Widgets.lua
+UI\ResultList.lua
+UI\Detail.lua
+UI\SearchTab.lua
+UI\BestTab.lua
+UI\Main.lua
 Sources.lua
 MapPins.lua
 Tracker.lua

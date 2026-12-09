@@ -148,6 +148,13 @@ local function matches(item, q)
   end
   if q.slots and not q.slots[item.sl] then return false end
   if q.itemType and ns.ItemTypeName(item) ~= q.itemType then return false end
+  if q.slotSet and not q.slotSet[item.sl] then return false end
+  if q.armorSet or q.weaponSet then
+    local t = ns.ItemTypeName(item)
+    local ok = (item.c == 4 and q.armorSet and q.armorSet[t]) or (item.c == 2 and q.weaponSet and q.weaponSet[t])
+    if not ok then return false end
+  end
+  if q.qualitySet and not q.qualitySet[item.q or 1] then return false end
   for _, n in ipairs(q.nums) do
     if not n.cmp(item[n.field] or 0, n.value) then return false end
   end
@@ -230,6 +237,111 @@ function ns.BestGear(classId, specIndex, level, perSlot)
     end
   end
   return result
+end
+
+-------------------------------------------------------------------------------
+-- Structured filters (used by the filter panel). Pure Lua, unit tested.
+-------------------------------------------------------------------------------
+local function nonEmpty(set)
+  if type(set) ~= "table" then return nil end
+  for _ in pairs(set) do return set end
+  return nil
+end
+
+--- Sort keys offered by the UI, in menu order. Stat keys are also accepted.
+ns.SORT_KEYS = {
+  { key = "relevance", text = "Best match" },
+  { key = "score", text = "Spec score" },
+  { key = "ilvl", text = "Item level" },
+  { key = "lvl", text = "Required level" },
+  { key = "quality", text = "Quality" },
+  { key = "name", text = "Name" },
+}
+
+--- Turn the filter panel's slot groups (e.g. "Head", "Off Hand") into a set of inventory types.
+function ns.SlotSetForGroups(groups)
+  if not nonEmpty(groups) then return nil end
+  local set = {}
+  for invType, group in pairs(ns.SLOT_GROUP) do
+    if groups[group] then set[invType] = true end
+  end
+  if groups.Shirt then set.BODY = true end
+  if groups.Tabard then set.TABARD = true end
+  return set
+end
+
+local function sortValue(r, key)
+  local item = r.item
+  if key == "ilvl" then return item.il or 0
+  elseif key == "lvl" then return item.rl or 0
+  elseif key == "quality" then return item.q or 0
+  elseif key == "score" then return r.score or 0
+  end
+  return ns.StatValue(item, key)
+end
+
+--- Search with a filter table, merged with the text syntax.
+-- f = { text, slots = {group=true}, armor = {cloth=true}, weapon = {sword1h=true},
+--   quality = {[4]=true}, lvlMin, lvlMax, ilvlMin, ilvlMax, classId, specIndex,
+--   usableLevel, stats = { {key=, min=}, ... }, sort, asc, limit }
+-- Returns results ({id,item,score?,value?}), the parsed query, and the total match count.
+function ns.FilterSearch(f)
+  f = f or {}
+  local q = ns.ParseQuery(f.text or "")
+  q.slotSet = ns.SlotSetForGroups(f.slots)
+  q.armorSet, q.weaponSet = nonEmpty(f.armor), nonEmpty(f.weapon)
+  q.qualitySet = nonEmpty(f.quality)
+  if f.lvlMin then table.insert(q.nums, { field = "rl", cmp = CMP[">="], value = f.lvlMin }) end
+  if f.lvlMax then table.insert(q.nums, { field = "rl", cmp = CMP["<="], value = f.lvlMax }) end
+  if f.ilvlMin then table.insert(q.nums, { field = "il", cmp = CMP[">="], value = f.ilvlMin }) end
+  if f.ilvlMax then table.insert(q.nums, { field = "il", cmp = CMP["<="], value = f.ilvlMax }) end
+  for _, st in ipairs(f.stats or {}) do
+    if st.key then
+      local min = tonumber(st.min)
+      if min and min > 0 then
+        table.insert(q.stats, { key = st.key, cmp = CMP[">="], value = min })
+      else
+        table.insert(q.stats, { key = st.key, cmp = CMP[">"], value = 0 })
+      end
+    end
+  end
+
+  local classId = q.class or f.classId
+  local spec = classId and f.specIndex and ns.Specs[classId] and ns.Specs[classId][f.specIndex]
+  local sortKey = f.sort
+  if not sortKey or sortKey == "relevance" then
+    sortKey = q.sort or (spec and "score") or (q.stats[1] and q.stats[1].key) or "ilvl"
+  end
+  if sortKey == "score" and not spec then sortKey = "ilvl" end
+  local asc = f.asc
+  if sortKey == "name" and asc == nil then asc = true end
+
+  local out = {}
+  for id, item in pairs(ns.Items or {}) do
+    if matches(item, q) and ns.CanUse(item, classId, f.usableLevel) then
+      local r = { id = id, item = item }
+      if spec then r.score = ns.Score(item, spec.w) end
+      out[#out + 1] = r
+    end
+  end
+  table.sort(out, function(a, b)
+    if sortKey == "name" then
+      local na, nb = a.item.n or "", b.item.n or ""
+      if na ~= nb then if asc then return na < nb else return na > nb end end
+      return a.id < b.id
+    end
+    local va, vb = sortValue(a, sortKey), sortValue(b, sortKey)
+    if va ~= vb then if asc then return va < vb else return va > vb end end
+    if (a.item.q or 0) ~= (b.item.q or 0) then return (a.item.q or 0) > (b.item.q or 0) end
+    if (a.item.n or "") ~= (b.item.n or "") then return (a.item.n or "") < (b.item.n or "") end
+    return a.id < b.id
+  end)
+  local total = #out
+  if f.limit and total > f.limit then
+    for i = total, f.limit + 1, -1 do out[i] = nil end
+  end
+  q.sortUsed, q.ascUsed, q.spec = sortKey, asc and true or false, spec
+  return out, q, total
 end
 
 ns.trim = trim
