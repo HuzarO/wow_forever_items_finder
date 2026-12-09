@@ -1,0 +1,13 @@
+## Interface: 16001
+## Title: Forever Items Finder
+## Notes: Search WoW: Forever armor and weapons by name and stats, and find the best gear for a class, spec and level. /fif
+## Author: HuzarO
+## Version: 0.1.0
+## SavedVariables: ForeverItemsFinderDB
+## IconTexture: Interface\Icons\INV_Misc_Spyglass_03
+
+Core.lua
+Data\Items.lua
+Classes.lua
+Search.lua
+UI.lua

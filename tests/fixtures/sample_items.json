@@ -1,0 +1,285 @@
+{
+ "namespace": "SAMPLE DATA - run tools/fetch_items.py",
+ "region": "eu",
+ "generated": "sample",
+ "items": [
+  {
+   "id": 90001,
+   "name": "Shadowweave Hood",
+   "q": 3,
+   "ilvl": 58,
+   "req": 53,
+   "cls": 4,
+   "sub": 1,
+   "slot": "HEAD",
+   "stats": {
+    "stamina": 10,
+    "intellect": 14,
+    "spell_damage_shadow": 25,
+    "armor": 70
+   },
+   "bind": "ON_ACQUIRE",
+   "fx": [
+    "Equip: Increases damage done by Shadow spells and effects by up to 25."
+   ]
+  },
+  {
+   "id": 90002,
+   "name": "Sash of Whispers",
+   "q": 4,
+   "ilvl": 63,
+   "req": 60,
+   "cls": 4,
+   "sub": 1,
+   "slot": "WAIST",
+   "stats": {
+    "stamina": 9,
+    "spell_damage_shadow": 33,
+    "armor": 60
+   },
+   "bind": "ON_ACQUIRE",
+   "fx": [
+    "Equip: Increases damage done by Shadow spells and effects by up to 33."
+   ]
+  },
+  {
+   "id": 90003,
+   "name": "Circlet of the Mind",
+   "q": 4,
+   "ilvl": 76,
+   "req": 60,
+   "cls": 4,
+   "sub": 1,
+   "slot": "HEAD",
+   "stats": {
+    "stamina": 15,
+    "intellect": 24,
+    "spirit": 9,
+    "spell_crit": 2,
+    "spell_damage": 35,
+    "healing": 35,
+    "armor": 100
+   },
+   "bind": "ON_ACQUIRE",
+   "fx": [
+    "Equip: Improves your chance to get a critical strike with spells by 2%.",
+    "Equip: Increases damage and healing done by magical spells and effects by up to 35."
+   ]
+  },
+  {
+   "id": 90004,
+   "name": "Helm of Fury",
+   "q": 4,
+   "ilvl": 66,
+   "req": 60,
+   "cls": 4,
+   "sub": 4,
+   "slot": "HEAD",
+   "stats": {
+    "strength": 17,
+    "stamina": 40,
+    "defense": 11,
+    "block": 1,
+    "armor": 700
+   },
+   "bind": "ON_ACQUIRE",
+   "fx": [
+    "Equip: Increased Defense +11.",
+    "Equip: Increases your chance to block attacks with a shield by 1%."
+   ]
+  },
+  {
+   "id": 90005,
+   "name": "Quick Strike Band",
+   "q": 4,
+   "ilvl": 67,
+   "req": 60,
+   "cls": 4,
+   "sub": 0,
+   "slot": "FINGER",
+   "stats": {
+    "strength": 8,
+    "stamina": 5,
+    "attack_power": 30,
+    "crit": 1
+   },
+   "bind": "ON_ACQUIRE",
+   "fx": [
+    "Equip: +30 Attack Power.",
+    "Equip: Improves your chance to get a critical strike by 1%."
+   ]
+  },
+  {
+   "id": 90006,
+   "name": "Stormcaller Blade",
+   "q": 5,
+   "ilvl": 80,
+   "req": 60,
+   "cls": 2,
+   "sub": 7,
+   "slot": "WEAPON",
+   "stats": {
+    "agility": 5,
+    "stamina": 8,
+    "dps": 41.8
+   },
+   "wpn": {
+    "min": 44,
+    "max": 115,
+    "speed": 1.9
+   },
+   "bind": "ON_ACQUIRE",
+   "fx": [
+    "Chance on hit: Blasts your enemy with lightning."
+   ]
+  },
+  {
+   "id": 90007,
+   "name": "Novice Shortbow",
+   "q": 1,
+   "ilvl": 5,
+   "req": 1,
+   "cls": 2,
+   "sub": 2,
+   "slot": "RANGED",
+   "stats": {
+    "dps": 2.0
+   },
+   "wpn": {
+    "min": 3,
+    "max": 6,
+    "speed": 2.3
+   },
+   "bind": "ON_ACQUIRE"
+  },
+  {
+   "id": 90008,
+   "name": "Skullcap of the Damned",
+   "q": 4,
+   "ilvl": 66,
+   "req": 60,
+   "cls": 4,
+   "sub": 1,
+   "slot": "HEAD",
+   "stats": {
+    "stamina": 20,
+    "intellect": 16,
+    "spell_damage": 32,
+    "healing": 32,
+    "armor": 80
+   },
+   "classes": [
+    9
+   ],
+   "bind": "ON_ACQUIRE",
+   "fx": [
+    "Equip: Increases damage and healing done by magical spells and effects by up to 32."
+   ]
+  },
+  {
+   "id": 90009,
+   "name": "Bulwark of Embers",
+   "q": 4,
+   "ilvl": 75,
+   "req": 60,
+   "cls": 4,
+   "sub": 6,
+   "slot": "SHIELD",
+   "stats": {
+    "stamina": 18,
+    "block_value": 30,
+    "armor": 3000
+   },
+   "bind": "ON_ACQUIRE",
+   "fx": [
+    "Equip: Increases the block value of your shield by 30."
+   ]
+  },
+  {
+   "id": 90010,
+   "name": "Lightforged Mace",
+   "q": 3,
+   "ilvl": 45,
+   "req": 40,
+   "cls": 2,
+   "sub": 4,
+   "slot": "WEAPONMAINHAND",
+   "stats": {
+    "intellect": 8,
+    "spell_power": 22,
+    "mp5": 4,
+    "dps": 18.8
+   },
+   "wpn": {
+    "min": 30,
+    "max": 60,
+    "speed": 2.4
+   },
+   "bind": "ON_ACQUIRE",
+   "fx": [
+    "Equip: Restores 4 mana per 5 sec."
+   ]
+  },
+  {
+   "id": 90011,
+   "name": "Initiate Robe",
+   "q": 2,
+   "ilvl": 12,
+   "req": 7,
+   "cls": 4,
+   "sub": 1,
+   "slot": "ROBE",
+   "stats": {
+    "intellect": 3,
+    "spirit": 2,
+    "armor": 20
+   },
+   "bind": "ON_ACQUIRE"
+  },
+  {
+   "id": 90012,
+   "name": "Ravager Axe",
+   "q": 4,
+   "ilvl": 70,
+   "req": 60,
+   "cls": 2,
+   "sub": 1,
+   "slot": "TWOHWEAPON",
+   "stats": {
+    "strength": 25,
+    "stamina": 15,
+    "hit": 1,
+    "dps": 55.6
+   },
+   "wpn": {
+    "min": 150,
+    "max": 250,
+    "speed": 3.6
+   },
+   "bind": "ON_ACQUIRE",
+   "fx": [
+    "Equip: Improves your chance to hit by 1%."
+   ]
+  },
+  {
+   "id": 90013,
+   "name": "Mail of the Hunt",
+   "q": 3,
+   "ilvl": 50,
+   "req": 45,
+   "cls": 4,
+   "sub": 3,
+   "slot": "CHEST",
+   "stats": {
+    "agility": 20,
+    "stamina": 10,
+    "ranged_attack_power": 24,
+    "armor": 400
+   },
+   "bind": "ON_ACQUIRE",
+   "fx": [
+    "Equip: +24 ranged Attack Power."
+   ]
+  }
+ ]
+}
