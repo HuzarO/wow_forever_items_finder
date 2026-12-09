@@ -63,6 +63,7 @@ R.Store = store
 -- indexes
 -------------------------------------------------------------------------------
 local byItem, byName, count
+local mats
 local function index()
   if byItem then return end
   byItem, byName, count = {}, {}, 0
@@ -73,7 +74,7 @@ local function index()
     byName[n] = byName[n] or key
   end
 end
-function R.ResetIndex() byItem, byName = nil, nil end
+function R.ResetIndex() byItem, byName, mats = nil, nil, nil end
 function R.Count() index(); return count end
 
 function R.Get(key) return ns.Recipes and ns.Recipes[key] end
@@ -586,6 +587,162 @@ function R.ProfessionCounts()
   local counts = {}
   for _, r in pairs(ns.Recipes or {}) do counts[r.p] = (counts[r.p] or 0) + 1 end
   return counts
+end
+
+-------------------------------------------------------------------------------
+-- crafting materials (every reagent used by a recipe)
+-------------------------------------------------------------------------------
+local function materials()
+  if mats then return mats end
+  mats = {}
+  for key, r in pairs(ns.Recipes or {}) do
+    local list = r.r or {}
+    for i = 1, #list, 2 do
+      local m = mats[list[i]]
+      if not m then m = { uses = {}, profs = {} }; mats[list[i]] = m end
+      m.uses[#m.uses + 1] = key
+      m.profs[r.p] = true
+    end
+  end
+  return mats
+end
+function R.ResetMaterials() mats = nil end
+
+function R.Material(id) return materials()[id] end
+
+--- Recipes that use a material, lowest skill first.
+function R.UsedIn(id)
+  local m = materials()[id]
+  local out = {}
+  for _, k in ipairs(m and m.uses or {}) do out[#out + 1] = k end
+  table.sort(out, function(a, b)
+    local sa, sb = R.SkillOf(a) or 9999, R.SkillOf(b) or 9999
+    if sa ~= sb then return sa < sb end
+    return (ns.Recipes[a].n or "") < (ns.Recipes[b].n or "")
+  end)
+  return out
+end
+
+local MAT_TRADE = { [1] = "Parts", [2] = "Explosives", [3] = "Devices", [4] = "Gems", [5] = "Cloth", [6] = "Leather",
+  [7] = "Metal and stone", [8] = "Cooking", [9] = "Herbs", [10] = "Elemental", [12] = "Enchanting" }
+local MAT_WORDS = {
+  { "cloth", "Cloth" }, { "bolt of", "Cloth" }, { "silk", "Cloth" }, { "thread", "Cloth" }, { "dye", "Cloth" },
+  { "leather", "Leather" }, { "hide", "Leather" }, { "scale", "Leather" }, { "salt", "Leather" },
+  { " ore", "Metal and stone" }, { " bar", "Metal and stone" }, { "stone", "Metal and stone" }, { "flux", "Metal and stone" },
+  { "dust", "Enchanting" }, { "essence", "Enchanting" }, { "shard", "Enchanting" }, { "rod", "Enchanting" },
+  { "of fire", "Elemental" }, { "of earth", "Elemental" }, { "of water", "Elemental" }, { "of air", "Elemental" },
+  { "elemental", "Elemental" }, { "vial", "Vials" }, { "gem", "Gems" }, { "pearl", "Gems" },
+}
+
+local matCat = {}
+function R.MaterialCategory(id)
+  local c = matCat[id]
+  if c then return c end
+  local fn = (C_Item and C_Item.GetItemInfoInstant) or GetItemInfoInstant
+  if fn then
+    local ok, _, _, _, _, _, classID, subID = pcall(fn, id)
+    if ok and classID == 7 and MAT_TRADE[subID] then c = MAT_TRADE[subID] end
+  end
+  if not c then
+    for _, s in ipairs(ns.Sources and ns.Sources[id] or {}) do
+      if s[1] == "o" then
+        local o = ns.SourceObjects and ns.SourceObjects[s[2]]
+        if o and o.g == "herb" then c = "Herbs" elseif o and o.g == "ore" then c = "Metal and stone" end
+      elseif s[1] == "sk" or s[1] == "k" then c = c or "Leather"
+      elseif s[1] == "f" then c = c or "Cooking" end
+      if c then break end
+    end
+  end
+  if not c then
+    local lower = " " .. string.lower(ns.SourceItemName and ns.SourceItemName(id) or "")
+    for _, w in ipairs(MAT_WORDS) do
+      if string.find(lower, w[1], 1, true) then c = w[2]; break end
+    end
+  end
+  if not c then
+    local m = materials()[id]
+    if m and m.profs[185] and not next(m.profs, next(m.profs)) then c = "Cooking" end
+  end
+  c = c or "Other"
+  matCat[id] = c
+  return c
+end
+
+R.MAT_TAG_TEXT = { herb = "Herbalism", ore = "Mining", skin = "Skinning", fish = "Fishing", vendor = "Vendor",
+  craft = "Crafted", drop = "Drop", quest = "Quest", container = "Container", unknown = "Unknown" }
+R.MAT_TAG_COLOR = { herb = "80ff40", ore = "c0c0c0", skin = "d0a070", fish = "60c0ff", vendor = "40c0ff",
+  craft = "40ff80", drop = "ffd100", quest = "ffff40", container = "ffd100", unknown = "999999" }
+
+function R.MaterialTags(id)
+  local tags, have = {}, {}
+  local function add(t) if not have[t] then have[t] = true; tags[#tags + 1] = t end end
+  for _, s in ipairs(ns.Sources and ns.Sources[id] or {}) do
+    local k = s[1]
+    if k == "o" then
+      local o = ns.SourceObjects and ns.SourceObjects[s[2]]
+      add((o and o.g == "herb" and "herb") or (o and o.g == "ore" and "ore") or "container")
+    elseif k == "sk" or k == "k" then add("skin")
+    elseif k == "f" then add("fish")
+    elseif k == "v" then add("vendor")
+    elseif k == "c" then add("craft")
+    elseif k == "d" or k == "w" or k == "b" then add("drop")
+    elseif k == "q" then add("quest")
+    elseif k == "i" then add("container") end
+  end
+  if not have.craft and R.Find(id) then add("craft") end
+  local L = ForeverItemsFinderDB and ForeverItemsFinderDB.learned
+  for _, s in ipairs(L and L.items and L.items[id] or {}) do
+    if s.k == "v" then add("vendor") elseif s.k == "q" then add("quest") else add("drop") end
+  end
+  if #tags == 0 then add("unknown") end
+  return tags
+end
+
+function R.MaterialSummary(id, max)
+  local parts = {}
+  for i, t in ipairs(R.MaterialTags(id)) do
+    if i > (max or 3) then break end
+    parts[#parts + 1] = "|cff" .. R.MAT_TAG_COLOR[t] .. R.MAT_TAG_TEXT[t] .. "|r"
+  end
+  return table.concat(parts, ", ")
+end
+
+--- f: { text=, cat=, prof= (used by), tag= }. Sorted by name.
+function R.FilterMaterials(f)
+  f = f or {}
+  local text = f.text and f.text ~= "" and string.lower(f.text) or nil
+  local out, names = {}, {}
+  for id, m in pairs(materials()) do
+    local ok = (not f.prof or m.profs[f.prof])
+    if ok and f.cat and R.MaterialCategory(id) ~= f.cat then ok = false end
+    local name = ns.SourceItemName and ns.SourceItemName(id) or tostring(id)
+    if ok and text and not string.find(string.lower(name), text, 1, true) then ok = false end
+    if ok and f.tag then
+      local hit = false
+      for _, t in ipairs(R.MaterialTags(id)) do if t == f.tag then hit = true break end end
+      ok = hit
+    end
+    if ok then out[#out + 1] = id; names[id] = name end
+  end
+  table.sort(out, function(a, b)
+    if names[a] ~= names[b] then return names[a] < names[b] end
+    return a < b
+  end)
+  return out
+end
+
+function R.MaterialCategories(prof)
+  local counts = {}
+  for id, m in pairs(materials()) do
+    if not prof or m.profs[prof] then
+      local c = R.MaterialCategory(id)
+      counts[c] = (counts[c] or 0) + 1
+    end
+  end
+  local out = {}
+  for c, n in pairs(counts) do out[#out + 1] = { name = c, count = n } end
+  table.sort(out, function(a, b) return a.name < b.name end)
+  return out
 end
 
 -------------------------------------------------------------------------------

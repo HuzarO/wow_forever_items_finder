@@ -31,6 +31,9 @@ ns.SourceItemName = itemName
 local function staticLoc(rec)
   if rec and rec.u then return { ui = rec.u } end  -- measured on Forever: {uiMapID, x, y}
   if not rec or not rec.m then return nil end
+  if rec.p and rec.p2 then  -- herb and ore nodes: points on both continents
+    return { world = { m = rec.m, p = rec.p }, world2 = { m = rec.m2, p = rec.p2 } }
+  end
   if rec.p then return { world = { m = rec.m, p = rec.p } } end
   return { instance = rec.m }
 end
@@ -160,8 +163,22 @@ function ns.GetSources(itemId, depth)
           where = npc.m and instanceName(npc.m), loc = staticLoc(npc) }
       elseif k == "o" then
         local obj = ns.SourceObjects[s[2]] or {}
-        out[#out + 1] = { kind = "object", chance = s[3], text = "Container: " .. (obj.n or ("object " .. s[2])),
+        local label = (obj.g == "herb" and "Herb: ") or (obj.g == "ore" and "Mining: ") or "Container: "
+        out[#out + 1] = { kind = obj.g and "gather" or "object", chance = (not obj.g) and s[3] or nil,
+          text = label .. (obj.n or ("object " .. s[2])),
+          detail = obj.g and { obj.g == "herb" and "Gathered with Herbalism. Click Map to see where it grows."
+            or "Mined with Mining. Click Map to see where the nodes are." } or nil,
           where = obj.m and instanceName(obj.m), loc = staticLoc(obj) }
+      elseif k == "sk" then
+        out[#out + 1] = { kind = "skin",
+          text = string.format("Skinning: %d kinds of creature, lvl %d-%d", s[2], s[3], s[4]) }
+      elseif k == "k" then
+        local npc = ns.SourceNpcs[s[2]] or {}
+        out[#out + 1] = { kind = "skin", npc = s[2], chance = s[3],
+          text = "Skin: " .. (npc.n or ("NPC " .. s[2])) .. (npc.l and (" (" .. levels(npc.l) .. ")") or ""),
+          where = npc.m and instanceName(npc.m), loc = staticLoc(npc) }
+      elseif k == "f" then
+        out[#out + 1] = { kind = "fishing", text = "Fishing: " .. (s[2] ~= "" and s[2] or "pools and open water") }
       elseif k == "w" then
         out[#out + 1] = { kind = "world",
           text = string.format("World drop: random mobs lvl %d-%d (%d kinds of creature)", s[3], s[4], s[2]) }

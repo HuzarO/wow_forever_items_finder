@@ -21,9 +21,9 @@ QUEST_COLS = (["entry", "Title", "QuestLevel", "MinLevel", "RequiredRaces"] + [f
               + [f"RewChoiceItemId{i}" for i in range(1, 7)] + ["RewSpell", "RewSpellCast"])
 TABLES = {
     "creature_template": ["Entry", "Name", "SubName", "MinLevel", "MaxLevel", "Rank", "LootId", "VendorTemplateId",
-                          "Faction", "TrainerTemplateId"],
+                          "Faction", "TrainerTemplateId", "SkinningLootId"],
     "creature": ["guid", "id", "map", "position_x", "position_y"],
-    "creature_loot_template": LOOT_COLS, "reference_loot_template": LOOT_COLS,
+    "creature_loot_template": LOOT_COLS, "reference_loot_template": LOOT_COLS, "skinning_loot_template": LOOT_COLS,
     "gameobject_loot_template": LOOT_COLS, "item_loot_template": LOOT_COLS,
     "gameobject_template": ["entry", "type", "name", "data0", "data1"],
     "gameobject": ["guid", "id", "map", "position_x", "position_y"],
@@ -86,6 +86,7 @@ class BuildSourcesTest(unittest.TestCase):
                  "RequiredSkill": 197, "RequiredSkillRank": 150, "BuyPrice": 1500},
                 {"entry": 107, "name": "Silk Hood", "class": 4, "subclass": 1},
                 {"entry": 4000, "name": "Silk Hat", "class": 4, "subclass": 1},
+                {"entry": 301, "name": "Silk Cloth", "class": 7}, {"entry": 302, "name": "Silkweed", "class": 7},
                 {"entry": 300, "name": "Bolt of Silk", "class": 7},
             ],
             "creature_template": [
@@ -95,7 +96,7 @@ class BuildSourcesTest(unittest.TestCase):
                 {"Entry": 13, "Name": "Pattern Dropper", "MinLevel": 40, "MaxLevel": 41, "LootId": 13},
                 {"Entry": 14, "Name": "Tess", "SubName": "Tailoring Trainer", "MinLevel": 35, "MaxLevel": 35,
                  "Faction": 12},
-                {"Entry": 15, "Name": "Guard A", "MinLevel": 55, "MaxLevel": 55, "Faction": 12},
+                {"Entry": 15, "Name": "Guard A", "MinLevel": 55, "MaxLevel": 55, "Faction": 12, "SkinningLootId": 9},
             ],
             "creature": [
                 {"guid": 1, "id": 10, "map": 409, "position_x": 1, "position_y": 2},
@@ -128,7 +129,12 @@ class BuildSourcesTest(unittest.TestCase):
                  "Reagent1": 301, "ReagentCount1": 2, "EffectBasePoints1": 1, "EffectDieSides1": 1},
                 {"Id": 701, "SpellName": "Enchant Bracer - Silk", "Effect1": 53, "Reagent1": 301, "ReagentCount1": 1},
             ],
-            "gameobject_template": [{"entry": 1, "type": 8, "name": "Anvil", "data0": 1}],
+            "gameobject_template": [{"entry": 1, "type": 8, "name": "Anvil", "data0": 1},
+                                    {"entry": 2, "type": 3, "name": "Silkweed", "data0": 29, "data1": 50}],
+            "gameobject": [{"guid": 1, "id": 2, "map": 0, "position_x": 10, "position_y": 20},
+                           {"guid": 2, "id": 2, "map": 1, "position_x": 30, "position_y": 40}],
+            "gameobject_loot_template": [loot(50, 302, 100)],
+            "skinning_loot_template": [loot(9, 301, 100)],
         }
         (tmp / "db.sql").write_text(make_dump(rows))
         items = [{"id": i, "name": n} for i, n in
@@ -141,7 +147,8 @@ class BuildSourcesTest(unittest.TestCase):
                             "reagents": [{"id": 300, "name": "Bolt of Silk", "count": 6}]},
                            {"id": 78, "name": "Test", "profession": "Test Profession [DNT]", "item": 104, "reagents": []},
                            {"id": 79, "name": "Silk Hood", "skill": 197, "profession": "Tailoring", "item": 107,
-                            "reagents": [{"id": 300, "name": "Bolt of Silk", "count": 3}]},
+                            "reagents": [{"id": 300, "name": "Bolt of Silk", "count": 3},
+                                         {"id": 302, "name": "Silkweed", "count": 1}]},
                            {"id": 80, "name": "Bolt of Silk", "skill": 197, "profession": "Tailoring", "item": 300,
                             "reagents": [{"id": 301, "name": "Silk Cloth", "count": 2}]},
                            {"id": 81, "name": "Enchant Bracer - Silk", "skill": 333, "profession": "Enchanting",
@@ -180,7 +187,7 @@ class BuildSourcesTest(unittest.TestCase):
                          'R[502]={n="Silk Robe",p=197,c=105,r={300,6},s=150,ri={200},ic={4,0}}')
         # trainer group, cost, tool and crafting station
         self.assertEqual(self.recipe("R[601]="),
-                         'R[601]={n="Silk Hood",p=197,c=107,r={300,3},s=120,tl={300},fo="Anvil",t=1,tc=12000,ic={4,1}}')
+                         'R[601]={n="Silk Hood",p=197,c=107,r={300,3,302,1},s=120,tl={300},fo="Anvil",t=1,tc=12000,ic={4,1}}')
         # starter recipe making 2 per craft
         self.assertEqual(self.recipe("R[602]="), 'R[602]={n="Bolt of Silk",p=197,c=300,r={301,2},s=1,cc=2,st=1,ic={7,0}}')
         # taught by a quest, no crafted item
@@ -193,6 +200,14 @@ class BuildSourcesTest(unittest.TestCase):
         self.assertIn('T[14]={n="Tess",l={35,35},t="Tailoring Trainer",f="A",m=0,p={-8900,560}}', self.lua)
         self.assertIn('T[8]={n="Enchanting Lesson",l=20}', self.lua)
         self.assertIn('T[999001]="Forever Thread"', self.lua)
+
+    def test_materials(self):
+        # herb node first, with spawn points on both continents
+        self.assertEqual(self.line("S[302]="), 'S[302]={{"o",2,100}}')
+        self.assertIn('T[2]={n="Silkweed",g="herb",m=0,p={10,20},m2=1,p2={30,40}}', self.lua)
+        # skinning: summary and the creature; crafted Bolt of Silk gets its craft source
+        self.assertEqual(self.line("S[301]="), 'S[301]={{"sk",1,55,55},{"k",15,100}}')
+        self.assertIn('{"c",602}', self.line("S[300]="))
 
     def line(self, prefix):
         for l in self.lua.splitlines():

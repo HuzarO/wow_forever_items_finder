@@ -16,6 +16,8 @@ local ICONS = {
   boss = "Interface\\Icons\\INV_Misc_Head_Dragon_01",
   instance = "Interface\\Icons\\INV_Misc_Head_Dragon_01",
   trainer = "Interface\\Icons\\INV_Misc_Book_09",
+  gather = "Interface\\Icons\\INV_Misc_Flower_02",
+  skin = "Interface\\Icons\\INV_Misc_Pelt_Wolf_01",
 }
 Map.ICONS = ICONS
 
@@ -75,10 +77,12 @@ function Map.SourcePoints(src)
   if not loc then return pts end
   local label = src.text
   if loc.world then
-    local p = loc.world.p
-    for i = 1, #p, 2 do
-      local m, x, y = Map.WorldToZone(loc.world.m, p[i], p[i + 1])
-      if m then pts[#pts + 1] = { map = m, x = x, y = y, label = label, kind = src.kind } end
+    for _, w in ipairs({ loc.world, loc.world2 }) do
+      local p = w.p or {}
+      for i = 1, #p, 2 do
+        local m, x, y = Map.WorldToZone(w.m, p[i], p[i + 1])
+        if m then pts[#pts + 1] = { map = m, x = x, y = y, label = label, kind = src.kind } end
+      end
     end
   elseif loc.instance then
     local inst = ns.Instances and ns.Instances[loc.instance]
