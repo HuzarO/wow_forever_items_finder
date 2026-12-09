@@ -2,7 +2,7 @@
 ## Title: Forever Items Finder
 ## Notes: Search WoW: Forever armor and weapons by name and stats, find the best gear, see where items drop and track them on the map. /fif
 ## Author: HuzarO
-## Version: 0.4.0
+## Version: 0.4.1
 ## SavedVariables: ForeverItemsFinderDB
 ## IconTexture: Interface\Icons\INV_Misc_Spyglass_03
 
