@@ -1,4 +1,7 @@
-# Forever Items Finder
+# Gearscout
+
+Nazwa wyświetlana w grze i na CurseForge to **Gearscout** (wcześniej Forever Items Finder). Folder addonu,
+plik TOC i SavedVariables nadal nazywają się `ForeverItemsFinder`, żeby zapisane dane i ustawienia zostały.
 
 Addon do **World of Warcraft: Forever** (klient 1.60, `## Interface: 16001`), który przeszukuje
 zbroje i bronie po nazwie i statystykach oraz dobiera najlepszy gear dla klasy, specu i poziomu.
@@ -47,9 +50,11 @@ Skopiuj folder `ForeverItemsFinder` do `Interface\AddOns` klienta WoW: Forever i
 
 `/fif` otwiera okno (lub `/fif <zapytanie>` od razu szuka).
 
-**Przycisk przy minimapie** (lupa): lewy klik otwiera/zamyka okno, prawy klik otwiera opcje, przeciągnięcie
+`/gearscout` działa tak samo jak `/fif`.
+
+**Przycisk przy minimapie** (tarcza z lupą): lewy klik otwiera/zamyka okno, prawy klik otwiera opcje, przeciągnięcie
 przesuwa go wokół minimapy. `/fif minimap` chowa/pokazuje przycisk, `/fif options` otwiera opcje
-(Menu gry > Options > AddOns > Forever Items Finder: pokaż/zablokuj przycisk, źródła w tooltipach).
+(Menu gry > Options > AddOns > Gearscout: pokaż/zablokuj przycisk, źródła w tooltipach).
 Wersja z CurseForge używa LibDBIcon (przycisk widać też w Titan Panel, ChocolateBar itp.);
 w kopii z gita, bez folderu `Libs`, addon rysuje własny przycisk, który działa tak samo.
 
@@ -152,7 +157,8 @@ i wysyła zip na CurseForge oraz jako GitHub Release.
 Jednorazowo: założyć projekt na CurseForge, wpisać jego ID w `## X-Curse-Project-ID` w obu plikach TOC
 i dodać sekret repozytorium `CF_API_TOKEN` (token z <https://authors.curseforge.com/#/settings/api-tokens>).
 Nowa wersja: dopisać zmiany do `CHANGELOG.md`, potem `git tag v1.0.1 && git push origin v1.0.1`.
-Opis strony projektu jest w `CURSEFORGE.md`.
+Opis strony projektu jest w `CURSEFORGE.md`, logo (400×400 i 1024×1024) w `media/`, a ikona w grze to
+`ForeverItemsFinder/Media/Icon.tga` (64×64). Wszystkie generuje `tools/icon/make_icon.py <folder>`.
 
 Licencja: GPL-3.0-or-later (`LICENSE`). Dane z Forever Drop Tables są dodatkowo na CC BY-SA 4.0,
 która pozwala dalej udostępniać adaptację na GPLv3.

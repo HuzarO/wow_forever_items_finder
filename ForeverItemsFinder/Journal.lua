@@ -8,7 +8,7 @@ local _, ns = ...
 local Journal = {}
 ns.Journal = Journal
 
-local function say(msg) print("|cff33ff99Forever Items Finder|r: " .. msg) end
+local function say(msg) print("|cff33ff99Gearscout|r: " .. msg) end
 
 local function cache()
   ForeverItemsFinderDB = ForeverItemsFinderDB or {}

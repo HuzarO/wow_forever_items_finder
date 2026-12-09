@@ -1,48 +1,44 @@
-# Forever Items Finder
+# Gearscout
 
-Find any armor or weapon in **WoW: Forever**, see the best gear for your class, spec and level,
-and learn exactly where to get it.
+Gearscout is an item finder for WoW: Forever. Type part of a name or the stats you want, and it lists every matching armor piece and weapon in the game, including the new items Forever added.
 
-## Features
+Say you are a priest at level 42 and want a better helm with shadow damage. Open Gearscout with /fif, pick Head, set a minimum for shadow damage and you get the list sorted by what suits your spec. Click an item and you see its stats, who drops it, how often, and whether a vendor or a quest gives it instead.
 
-- **Search** by name and stats, with filters for slot, armor and weapon type, quality, required level,
-  item level, class, spec and up to six stat conditions. Sort by any stat or by a spec score.
-- **Best gear**: pick a class, spec and level (or your own character) and get the best items for every slot.
-- **Where to get it**: boss loot of every Forever dungeon and raid, drop chances measured on Forever,
-  vendors, quests and crafting, shown in item tooltips and in a sources window (Alt-click any item link).
-- **Map pins and tracking**: open the world map at a mob's spawn points or an instance entrance,
-  set a waypoint (TomTom supported) and track items like quests.
-- **Learns as you play**: drops, vendors and quests you see on Forever are saved locally and fill the gaps.
-- **Minimap button**: left click opens the window, right click opens the options, drag to move it.
-  Also shows up in LibDataBroker displays (Titan Panel, ChocolateBar and others).
+The Best gear tab does the work for you. Choose a class, spec and level, or just use your own character, and it picks the strongest items for every slot. It knows which armor types and weapons your class can wear at that level.
+
+When you know what you want, Gearscout shows you where to go. It opens the world map at the boss, the mob spawns or the instance entrance and can set a waypoint (TomTom works too). Track an item and it stays in a small list on screen with pins on the map until it drops. Item tooltips everywhere in the game also show where that item comes from.
+
+Forever changed a lot of loot, so Gearscout keeps learning while you play. Drops you loot, vendors you visit and quest rewards you see are saved on your computer and fill in what the bundled data does not know yet.
+
+The Gearscout button on the minimap opens the window with a left click and the options with a right click. Drag it to move it, or hide it in the options. It also appears in Titan Panel, ChocolateBar and other broker displays.
 
 ## Commands
 
 | Command | What it does |
 |---|---|
-| `/fif` | open or close the window |
-| `/fif <text>` | search right away, e.g. `/fif shadow>=20 slot:head` |
-| `/fif where <item>` | sources window for an item name, link or id |
-| `/fif track <item>` / `/fif untrack <item>` | track an item on the map and in the tracker list |
-| `/fif tracker` | show the tracker list again |
-| `/fif minimap` | show or hide the minimap button |
-| `/fif options` | open the options |
-| `/fif tooltip` | turn the sources lines in tooltips on or off |
-| `/fif resetpos` | move the window back to the middle of the screen |
+| /fif or /gearscout | open or close the window |
+| /fif text | search right away, for example /fif shadow>=20 slot:head |
+| /fif where item | every known source of an item (name, link or id) |
+| /fif track item | track an item on the map and in the tracker list |
+| /fif untrack item | stop tracking it |
+| /fif tracker | show the tracker list again |
+| /fif minimap | show or hide the minimap button |
+| /fif options | open the options |
+| /fif tooltip | turn the sources in item tooltips on or off |
+| /fif resetpos | move the window back to the middle of the screen |
 
-## Data and credits
+## Where the data comes from
 
-Item stats come from the Blizzard Game Data API and the game client. Item sources come from:
+Item stats come from the Blizzard Game Data API and from the game client itself.
 
-- [CMaNGOS Classic-DB](https://github.com/cmangos/classic-db) (GPL-3.0): vanilla drops, vendors, quests, crafting and spawn points.
-- [Dungeon Crawler Forever](https://github.com/perweum/dungeon-crawler-forever) (GPL-3.0-or-later): boss loot of the Forever
-  dungeons and raids and instance entrances. Its loot facts come from AtlasLoot Forever by sliccer.
-- [Forever Drop Tables](https://github.com/valcheffnet/DropTables) by the Forever Drop Tables contributors (CC BY-SA 4.0):
-  drop chances measured on WoW: Forever, which include counts from Blackthornes Farmer, EG Link (Efficient Games)
-  and Everloot players.
+Boss loot for the Forever dungeons and raids and the instance entrances come from [Dungeon Crawler Forever](https://github.com/perweum/dungeon-crawler-forever) (GPL 3.0 or later), whose loot facts come from AtlasLoot Forever by sliccer.
+
+Drop chances measured on WoW: Forever come from [Forever Drop Tables](https://github.com/valcheffnet/DropTables) by the Forever Drop Tables contributors (CC BY SA 4.0). Their counts include data from Blackthornes Farmer, EG Link by Efficient Games and Everloot players.
+
+Classic drops, vendors, quests, crafting and spawn points come from [CMaNGOS Classic DB](https://github.com/cmangos/classic-db) (GPL 3.0).
+
+Thank you to everyone behind these projects.
 
 ## License
 
-The addon is free software under the GNU General Public License v3.0 or later. The drop chances adapted from
-Forever Drop Tables are also shared under CC BY-SA 4.0. Full details are in `Data/LICENSE-data.txt` inside the addon.
-Source code and bug reports: https://github.com/HuzarO/wow_forever_items_finder
+Gearscout is free software under the GNU General Public License 3.0 or later. The drop chances adapted from Forever Drop Tables are also shared under CC BY SA 4.0. The details are in Data/LICENSE-data.txt inside the addon. Source code and bug reports: https://github.com/HuzarO/wow_forever_items_finder

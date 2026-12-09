@@ -7,8 +7,8 @@ local addonName, ns = ...
 local M = {}
 ns.Minimap = M
 
-M.ICON = "Interface\\Icons\\INV_Misc_Spyglass_03"
-M.TITLE = "Forever Items Finder"
+M.ICON = "Interface\\AddOns\\" .. addonName .. "\\Media\\Icon"
+M.TITLE = "Gearscout"
 
 local LDB_NAME = "ForeverItemsFinder"
 

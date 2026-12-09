@@ -1,10 +1,10 @@
 ## Interface: 16001
-## Title: Forever Items Finder
-## Notes: Search WoW: Forever armor and weapons by name and stats, find the best gear for your class and spec, see where items drop and track them on the map. /fif
+## Title: Gearscout
+## Notes: Find any armor or weapon on WoW: Forever, the best gear for your spec and where it drops. /fif
 ## Author: HuzarO
 ## Version: @project-version@
 ## SavedVariables: ForeverItemsFinderDB
-## IconTexture: Interface\Icons\INV_Misc_Spyglass_03
+## IconTexture: Interface\AddOns\ForeverItemsFinder\Media\Icon
 ## X-License: GPL-3.0-or-later
 ## X-Website: https://github.com/HuzarO/wow_forever_items_finder
 ## X-Curse-Project-ID: 0

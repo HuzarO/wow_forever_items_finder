@@ -17,7 +17,7 @@ local function db()
   return d
 end
 
-local function say(msg) print("|cff33ff99Forever Items Finder|r: " .. msg) end
+local function say(msg) print("|cff33ff99Gearscout|r: " .. msg) end
 
 local function itemTitle(id)
   local it = ns.Items and ns.Items[id]

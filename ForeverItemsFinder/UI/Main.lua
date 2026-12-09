@@ -75,7 +75,7 @@ local function CreateMainFrame()
     title = W.Text(frame, "GameFontHighlight")
     title:SetPoint("TOP", 0, -5)
   end
-  title:SetText("Forever Items Finder")
+  title:SetText("Gearscout")
 
   -- resize grip
   local grip = CreateFrame("Button", nil, frame)
@@ -134,6 +134,7 @@ end)
 
 SLASH_FOREVERITEMSFINDER1 = "/fif"
 SLASH_FOREVERITEMSFINDER2 = "/itemfinder"
+SLASH_FOREVERITEMSFINDER3 = "/gearscout"
 SlashCmdList.FOREVERITEMSFINDER = function(msg)
   msg = ns.trim(msg or "")
   if msg == "" then return ns.Toggle() end
