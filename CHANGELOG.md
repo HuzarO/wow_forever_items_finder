@@ -6,6 +6,8 @@ New Recipes tab with all 2494 profession recipes on WoW: Forever, sorted by prof
 
 The addon now remembers the recipes you know and your profession skill when you open the profession window, what each trainer teaches, and recipe items you see at vendors or in loot. Recipes added by Forever that no database knows yet get their trainer or source this way.
 
+The minimap button now sits at the top right of the minimap, where nothing covers it. If you never moved it, it moves there once by itself. /fif minimap reset shows it again at that spot.
+
 ## v1.0.0
 
 First public release on CurseForge, under the new name Gearscout Forever (formerly Forever Items Finder). Your saved settings, tracked items and learned drops carry over.

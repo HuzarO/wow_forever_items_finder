@@ -11,14 +11,24 @@ M.ICON = "Interface\\AddOns\\" .. addonName .. "\\Media\\Icon"
 M.TITLE = "Gearscout Forever"
 
 local LDB_NAME = "ForeverItemsFinder"
+local DEFAULT_POS = 45      -- degrees, top right of the minimap
+local OLD_DEFAULT_POS = 200 -- v1.0.0 default
 
 local function db()
   ForeverItemsFinderDB = ForeverItemsFinderDB or {}
   local d = ForeverItemsFinderDB
   -- LibDBIcon's format: { hide = bool, minimapPos = degrees, lock = bool }
   d.minimap = d.minimap or {}
-  if d.minimap.minimapPos == nil then d.minimap.minimapPos = 200 end
-  return d.minimap
+  local m = d.minimap
+  -- v1.0.0 put the button at 200 degrees (left edge), where other minimap
+  -- elements can cover it. Move it once to the top right; a position the
+  -- player dragged to themselves is kept.
+  if not m.posV2 then
+    if m.minimapPos == nil or m.minimapPos == OLD_DEFAULT_POS then m.minimapPos = DEFAULT_POS end
+    m.posV2 = true
+  end
+  if m.minimapPos == nil then m.minimapPos = DEFAULT_POS end
+  return m
 end
 
 local function libs()
@@ -51,7 +61,7 @@ local button
 
 local function placeButton()
   if not button or not Minimap then return end
-  local angle = math.rad(db().minimapPos or 200)
+  local angle = math.rad(db().minimapPos or DEFAULT_POS)
   local x, y = math.cos(angle), math.sin(angle)
   local r = (Minimap:GetWidth() or 140) / 2 + 5
   local shape = GetMinimapShape and GetMinimapShape() or "ROUND"
@@ -160,6 +170,18 @@ function M.IsLocked() return db().lock and true or false end
 
 function M.SetShown(show)
   db().hide = not show
+  M.Refresh()
+end
+
+-- show the button again and put it back at the default spot (top right)
+function M.ResetPosition()
+  local d = db()
+  d.hide = false
+  d.minimapPos = DEFAULT_POS
+  if registered == "lib" then
+    local _, icon = libs()
+    if icon.Refresh then icon:Refresh(LDB_NAME) end
+  end
   M.Refresh()
 end
 

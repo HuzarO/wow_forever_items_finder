@@ -100,6 +100,11 @@ local function hookSlash()
     local cmd = string.lower(ns.trim and ns.trim(msg or "") or (msg or ""))
     if cmd == "options" or cmd == "config" or cmd == "settings" then
       return O.Open()
+    elseif cmd == "minimap reset" then
+      ns.Minimap.ResetPosition()
+      say("minimap button shown at the top right of the minimap")
+      O.Refresh()
+      return
     elseif cmd == "minimap" then
       ns.Minimap.SetShown(not ns.Minimap.IsShown())
       say("minimap button " .. (ns.Minimap.IsShown() and "shown" or "hidden"))

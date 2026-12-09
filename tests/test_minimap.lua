@@ -51,6 +51,7 @@ local function setup(withLibs)
     function lib:Hide(name) self.shown[name] = false end
     function lib:Lock(name) self.registered[name].db.lock = true end
     function lib:Unlock(name) self.registered[name].db.lock = false end
+    function lib:Refresh(name) self.refreshed = (self.refreshed or 0) + 1 end
     LibStub = function(major) return ({ ["LibDataBroker-1.1"] = ldb, ["LibDBIcon-1.0"] = lib })[major] end
   else
     LibStub = nil
@@ -80,6 +81,7 @@ local M = t.ns.Minimap
 assert(M._Mode() == "builtin")
 local b = M._Button()
 assert(b and b.shown, "button shown by default")
+assert(ForeverItemsFinderDB.minimap.minimapPos == 45, "default position is the top right")
 b.scripts.OnClick(b, "LeftButton")
 assert(t.toggled() == 1, "left click toggles the window")
 b.scripts.OnClick(b, "RightButton")
@@ -103,6 +105,9 @@ SlashCmdList.FOREVERITEMSFINDER("minimap")
 assert(not b.shown and ForeverItemsFinderDB.minimap.hide == true, "/fif minimap hides")
 SlashCmdList.FOREVERITEMSFINDER("minimap")
 assert(b.shown, "/fif minimap shows again")
+SlashCmdList.FOREVERITEMSFINDER("minimap")
+SlashCmdList.FOREVERITEMSFINDER("minimap reset")
+assert(b.shown and ForeverItemsFinderDB.minimap.minimapPos == 45, "/fif minimap reset shows it at the default spot")
 SlashCmdList.FOREVERITEMSFINDER("hood")
 assert(t.searched() == "hood", "other commands still reach the search")
 
@@ -136,5 +141,21 @@ M.SetShown(true)
 assert(t.lib.shown.ForeverItemsFinder == true)
 M.SetLocked(true)
 assert(reg.db.lock == true)
+M.SetShown(false)
+M.ResetPosition()
+assert(t.lib.shown.ForeverItemsFinder == true and reg.db.minimapPos == 45 and t.lib.refreshed == 1)
+
+-- migration from the v1.0.0 default (200 degrees, left edge) ------------------
+local function migrated(saved)
+  local ns = {}
+  ForeverItemsFinderDB = { minimap = saved }
+  CreateFrame = function() return newObject("Frame") end
+  LibStub = nil
+  assert(loadfile("ForeverItemsFinder/Minimap.lua"))("ForeverItemsFinder", ns)
+  return ns.Minimap.IsShown() and ForeverItemsFinderDB.minimap.minimapPos
+end
+assert(migrated({ minimapPos = 200 }) == 45, "old default moves to the top right")
+assert(migrated({ minimapPos = 123 }) == 123, "a dragged position is kept")
+assert(migrated({ minimapPos = 200, posV2 = true }) == 200, "dragged back to 200 after the move is kept")
 
 print("minimap test OK")

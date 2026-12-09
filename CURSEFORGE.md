@@ -26,6 +26,7 @@ The Gearscout Forever button on the minimap opens the window with a left click a
 | /fif untrack item | stop tracking it |
 | /fif tracker | show the tracker list again |
 | /fif minimap | show or hide the minimap button |
+| /fif minimap reset | show the minimap button again at the top right of the minimap |
 | /fif options | open the options |
 | /fif tooltip | turn the sources in item tooltips on or off |
 | /fif resetpos | move the window back to the middle of the screen |
