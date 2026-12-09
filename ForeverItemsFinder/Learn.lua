@@ -23,8 +23,31 @@ local function store()
   return L
 end
 
+local RECIPE_CLASS = 9
+
+local function isRecipeItem(itemId)
+  local fn = (C_Item and C_Item.GetItemInfoInstant) or GetItemInfoInstant
+  if not fn then return false end
+  local ok, _, _, _, _, _, classID = pcall(fn, itemId)
+  return ok and classID == RECIPE_CLASS
+end
+
+-- Gear in the item database, and recipe items (patterns, plans, ...) for the recipe browser.
 local function wanted(itemId)
-  return itemId and ns.Items and ns.Items[itemId] ~= nil
+  if not itemId then return false end
+  if ns.Items and ns.Items[itemId] ~= nil then return true end
+  return isRecipeItem(itemId)
+end
+
+-- Names of recipe items seen in game, so recipes added by Forever can be matched to them.
+local function rememberName(itemId, link)
+  if not (itemId and link) or (ns.Items and ns.Items[itemId]) then return end
+  local name = string.match(link, "%[(.-)%]")
+  if not name then return end
+  local L = ForeverItemsFinderDB and ForeverItemsFinderDB.learned
+  if not L then return end
+  L.names = L.names or {}
+  L.names[itemId] = name
 end
 
 local function idFromLink(link)
@@ -115,7 +138,9 @@ local function onLoot()
   local L = store()
   local counted = {}
   for slot = 1, (GetNumLootItems and GetNumLootItems() or 0) do
-    local itemId = idFromLink(GetLootSlotLink and GetLootSlotLink(slot))
+    local link = GetLootSlotLink and GetLootSlotLink(slot)
+    local itemId = idFromLink(link)
+    if wanted(itemId) then rememberName(itemId, link) end
     local srcs = { GetLootSourceInfo and GetLootSourceInfo(slot) }
     for i = 1, #srcs, 2 do
       local guid = srcs[i]
@@ -152,6 +177,7 @@ local function npcFromUnit()
   addPoint(rec)
   return id
 end
+ns.LearnNpcFromUnit = npcFromUnit
 
 local function onMerchant()
   local npc
@@ -160,6 +186,7 @@ local function onMerchant()
     if wanted(itemId) then
       npc = npc or npcFromUnit()
       if not npc then return end
+      if GetMerchantItemLink then rememberName(itemId, GetMerchantItemLink(i)) end
       local extra
       local costs = GetMerchantItemCostInfo and GetMerchantItemCostInfo(i) or 0
       if costs > 0 then
@@ -176,8 +203,9 @@ local function onQuest()
   if not qid or qid == 0 then return end
   local L = store()
   local q = L.quests[qid]
-  local function record(itemId, choice)
+  local function record(itemId, choice, link)
     if not wanted(itemId) then return end
+    rememberName(itemId, link)
     if not q then
       q = { n = GetTitleText and GetTitleText() }
       L.quests[qid] = q
@@ -187,10 +215,12 @@ local function onQuest()
     addItemSource(itemId, "q", qid, choice and { choice = true } or nil)
   end
   for i = 1, (GetNumQuestRewards and GetNumQuestRewards() or 0) do
-    record(idFromLink(GetQuestItemLink("reward", i)), false)
+    local link = GetQuestItemLink("reward", i)
+    record(idFromLink(link), false, link)
   end
   for i = 1, (GetNumQuestChoices and GetNumQuestChoices() or 0) do
-    record(idFromLink(GetQuestItemLink("choice", i)), true)
+    local link = GetQuestItemLink("choice", i)
+    record(idFromLink(link), true, link)
   end
 end
 

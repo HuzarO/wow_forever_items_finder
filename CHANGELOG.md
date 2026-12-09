@@ -1,5 +1,11 @@
 # Gearscout Forever
 
+## v1.1.0
+
+New Recipes tab with all 2494 profession recipes on WoW: Forever, sorted by profession and category. Each recipe shows its reagents and how many you carry, the skill it needs, tools and crafting station, and where to learn it: the closest trainers of your faction with their price, the recipe item with its vendors and drop chances, or the quest that teaches it. Every source has a map pin and a waypoint, and the recipe item can be tracked like any other item. /fif recipes opens the tab.
+
+The addon now remembers the recipes you know and your profession skill when you open the profession window, what each trainer teaches, and recipe items you see at vendors or in loot. Recipes added by Forever that no database knows yet get their trainer or source this way.
+
 ## v1.0.0
 
 First public release on CurseForge, under the new name Gearscout Forever (formerly Forever Items Finder). Your saved settings, tracked items and learned drops carry over.

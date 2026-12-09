@@ -8,6 +8,8 @@ The Best gear tab does the work for you. Choose a class, spec and level, or just
 
 When you know what you want, Gearscout Forever shows you where to go. It opens the world map at the boss, the mob spawns or the instance entrance and can set a waypoint (TomTom works too). Track an item and it stays in a small list on screen with pins on the map until it drops. Item tooltips everywhere in the game also show where that item comes from.
 
+The Recipes tab lists every profession recipe on Forever by profession and category. Pick one and you see the reagents and how many you already carry, the skill it needs, and where to learn it: the nearest trainer of your faction and the price, or the pattern with the vendor that sells it and the mobs that drop it, all with map pins. It reads the recipes you know from your profession window, so you can hide them or show only what you can learn right now.
+
 Forever changed a lot of loot, so Gearscout Forever keeps learning while you play. Drops you loot, vendors you visit and quest rewards you see are saved on your computer and fill in what the bundled data does not know yet.
 
 The Gearscout Forever button on the minimap opens the window with a left click and the options with a right click. Drag it to move it, or hide it in the options. It also appears in Titan Panel, ChocolateBar and other broker displays.
@@ -18,6 +20,7 @@ The Gearscout Forever button on the minimap opens the window with a left click a
 |---|---|
 | /fif or /gearscout | open or close the window |
 | /fif text | search right away, for example /fif shadow>=20 slot:head |
+| /fif recipes | open the Recipes tab, /fif recipes name searches all professions |
 | /fif where item | every known source of an item (name, link or id) |
 | /fif track item | track an item on the map and in the tracker list |
 | /fif untrack item | stop tracking it |
@@ -35,7 +38,7 @@ Boss loot for the Forever dungeons and raids and the instance entrances come fro
 
 Drop chances measured on WoW: Forever come from [Forever Drop Tables](https://github.com/valcheffnet/DropTables) by the Forever Drop Tables contributors (CC BY SA 4.0). Their counts include data from Blackthornes Farmer, EG Link by Efficient Games and Everloot players.
 
-Classic drops, vendors, quests, crafting and spawn points come from [CMaNGOS Classic DB](https://github.com/cmangos/classic-db) (GPL 3.0).
+Recipes and their reagents come from the Blizzard Game Data API. Classic drops, vendors, quests, crafting, trainers and spawn points come from [CMaNGOS Classic DB](https://github.com/cmangos/classic-db) (GPL 3.0).
 
 Thank you to everyone behind these projects.
 

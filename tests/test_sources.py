@@ -14,22 +14,27 @@ from classicdb import parse_values, read_tables  # noqa: E402
 LOOT_COLS = ["entry", "item", "ChanceOrQuestChance", "groupid", "mincountOrRef", "maxcount", "condition_id", "comments"]
 SPELL_COLS = (["Id", "SpellName"] + [f"Effect{i}" for i in (1, 2, 3)] + [f"EffectTriggerSpell{i}" for i in (1, 2, 3)]
               + [f"EffectItemType{i}" for i in (1, 2, 3)] + [f"Reagent{i}" for i in range(1, 9)]
-              + [f"ReagentCount{i}" for i in range(1, 9)])
+              + [f"ReagentCount{i}" for i in range(1, 9)]
+              + [f"EffectBasePoints{i}" for i in (1, 2, 3)] + [f"EffectDieSides{i}" for i in (1, 2, 3)]
+              + ["Totem1", "Totem2", "RequiresSpellFocus"])
 QUEST_COLS = (["entry", "Title", "QuestLevel", "MinLevel", "RequiredRaces"] + [f"RewItemId{i}" for i in range(1, 5)]
-              + [f"RewChoiceItemId{i}" for i in range(1, 7)])
+              + [f"RewChoiceItemId{i}" for i in range(1, 7)] + ["RewSpell", "RewSpellCast"])
 TABLES = {
-    "creature_template": ["Entry", "Name", "SubName", "MinLevel", "MaxLevel", "Rank", "LootId", "VendorTemplateId"],
+    "creature_template": ["Entry", "Name", "SubName", "MinLevel", "MaxLevel", "Rank", "LootId", "VendorTemplateId",
+                          "Faction", "TrainerTemplateId"],
     "creature": ["guid", "id", "map", "position_x", "position_y"],
     "creature_loot_template": LOOT_COLS, "reference_loot_template": LOOT_COLS,
     "gameobject_loot_template": LOOT_COLS, "item_loot_template": LOOT_COLS,
-    "gameobject_template": ["entry", "type", "name", "data1"],
+    "gameobject_template": ["entry", "type", "name", "data0", "data1"],
     "gameobject": ["guid", "id", "map", "position_x", "position_y"],
     "npc_vendor": ["entry", "item", "maxcount"], "npc_vendor_template": ["entry", "item", "maxcount"],
     "quest_template": QUEST_COLS,
     "creature_questrelation": ["id", "quest"], "gameobject_questrelation": ["id", "quest"],
-    "item_template": ["entry", "name", "class", "subclass", "spellid_1", "spellid_2", "RequiredSkill", "RequiredSkillRank"],
+    "item_template": ["entry", "name", "class", "subclass", "spellid_1", "spellid_2", "RequiredSkill", "RequiredSkillRank",
+                      "BuyPrice"],
     "spell_template": SPELL_COLS,
-    "npc_trainer": ["entry", "spell", "reqskill", "reqskillvalue"], "npc_trainer_template": ["entry", "spell", "reqskill", "reqskillvalue"],
+    "npc_trainer": ["entry", "spell", "spellcost", "reqskill", "reqskillvalue"],
+    "npc_trainer_template": ["entry", "spell", "spellcost", "reqskill", "reqskillvalue"],
 }
 
 
@@ -78,7 +83,9 @@ class BuildSourcesTest(unittest.TestCase):
                 {"entry": 104, "name": "Quest Ring", "class": 4}, {"entry": 105, "name": "Silk Robe", "class": 4},
                 {"entry": 106, "name": "Old Name", "class": 4},
                 {"entry": 200, "name": "Pattern: Silk Robe", "class": 9, "subclass": 2, "spellid_1": 501,
-                 "RequiredSkill": 197, "RequiredSkillRank": 150},
+                 "RequiredSkill": 197, "RequiredSkillRank": 150, "BuyPrice": 1500},
+                {"entry": 107, "name": "Silk Hood", "class": 4, "subclass": 1},
+                {"entry": 4000, "name": "Silk Hat", "class": 4, "subclass": 1},
                 {"entry": 300, "name": "Bolt of Silk", "class": 7},
             ],
             "creature_template": [
@@ -86,13 +93,19 @@ class BuildSourcesTest(unittest.TestCase):
                 {"Entry": 11, "Name": "Merchant Mo", "SubName": "Cloth Vendor", "MinLevel": 30, "MaxLevel": 30},
                 {"Entry": 12, "Name": "Quest Giver", "MinLevel": 30, "MaxLevel": 30},
                 {"Entry": 13, "Name": "Pattern Dropper", "MinLevel": 40, "MaxLevel": 41, "LootId": 13},
+                {"Entry": 14, "Name": "Tess", "SubName": "Tailoring Trainer", "MinLevel": 35, "MaxLevel": 35,
+                 "Faction": 12},
+                {"Entry": 15, "Name": "Guard A", "MinLevel": 55, "MaxLevel": 55, "Faction": 12},
             ],
             "creature": [
                 {"guid": 1, "id": 10, "map": 409, "position_x": 1, "position_y": 2},
                 {"guid": 2, "id": 11, "map": 0, "position_x": -8800.4, "position_y": 600.6},
                 {"guid": 3, "id": 12, "map": 1, "position_x": 100, "position_y": 200},
                 {"guid": 4, "id": 13, "map": 0, "position_x": 10, "position_y": 20},
+                {"guid": 5, "id": 14, "map": 0, "position_x": -8900, "position_y": 560},
+                {"guid": 6, "id": 15, "map": 0, "position_x": -8910, "position_y": 550},
             ],
+            "npc_trainer": [{"entry": 14, "spell": 601, "spellcost": 12000, "reqskill": 197, "reqskillvalue": 120}],
             "creature_loot_template": [
                 loot(10, 100, 25), loot(10, 0, 50, ref=-900), loot(13, 200, 3.5),
             ],
@@ -102,13 +115,20 @@ class BuildSourcesTest(unittest.TestCase):
             ],
             "npc_vendor": [{"entry": 11, "item": 103, "maxcount": 0}],
             "quest_template": [{"entry": 7, "Title": "Ring Quest", "QuestLevel": 30, "RequiredRaces": 0x4D,
-                                "RewChoiceItemId2": 104}],
+                                "RewChoiceItemId2": 104},
+                               {"entry": 8, "Title": "Enchanting Lesson", "QuestLevel": 20, "RewSpell": 701}],
             "creature_questrelation": [{"id": 12, "quest": 7}],
             "spell_template": [
                 {"Id": 501, "SpellName": "Pattern: Silk Robe", "Effect1": 36, "EffectTriggerSpell1": 502},
                 {"Id": 502, "SpellName": "Silk Robe", "Effect1": 24, "EffectItemType1": 105,
                  "Reagent1": 300, "ReagentCount1": 4},
+                {"Id": 601, "SpellName": "Silk Hood", "Effect1": 24, "EffectItemType1": 107,
+                 "Reagent1": 300, "ReagentCount1": 3, "RequiresSpellFocus": 1, "Totem1": 300},
+                {"Id": 602, "SpellName": "Bolt of Silk", "Effect1": 24, "EffectItemType1": 300,
+                 "Reagent1": 301, "ReagentCount1": 2, "EffectBasePoints1": 1, "EffectDieSides1": 1},
+                {"Id": 701, "SpellName": "Enchant Bracer - Silk", "Effect1": 53, "Reagent1": 301, "ReagentCount1": 1},
             ],
+            "gameobject_template": [{"entry": 1, "type": 8, "name": "Anvil", "data0": 1}],
         }
         (tmp / "db.sql").write_text(make_dump(rows))
         items = [{"id": i, "name": n} for i, n in
@@ -119,7 +139,15 @@ class BuildSourcesTest(unittest.TestCase):
                "encounters": [{"id": 50, "instance": 5, "name": "Barrow King", "items": [999]}],
                "recipes": [{"id": 77, "name": "Silk Robe", "skill": 197, "profession": "Tailoring", "item": 105,
                             "reagents": [{"id": 300, "name": "Bolt of Silk", "count": 6}]},
-                           {"id": 78, "name": "Test", "profession": "Test Profession [DNT]", "item": 104, "reagents": []}]}
+                           {"id": 78, "name": "Test", "profession": "Test Profession [DNT]", "item": 104, "reagents": []},
+                           {"id": 79, "name": "Silk Hood", "skill": 197, "profession": "Tailoring", "item": 107,
+                            "reagents": [{"id": 300, "name": "Bolt of Silk", "count": 3}]},
+                           {"id": 80, "name": "Bolt of Silk", "skill": 197, "profession": "Tailoring", "item": 300,
+                            "reagents": [{"id": 301, "name": "Silk Cloth", "count": 2}]},
+                           {"id": 81, "name": "Enchant Bracer - Silk", "skill": 333, "profession": "Enchanting",
+                            "reagents": [{"id": 301, "name": "Silk Cloth", "count": 1}]},
+                           {"id": 82, "name": "Silk Hat", "skill": 197, "profession": "Tailoring", "item": 4000,
+                            "reagents": [{"id": 999001, "name": "Forever Thread", "count": 1}]}]}
         (tmp / "api.json").write_text(json.dumps(api))
         # import_loot.py output: Big Boss's table (already in Classic-DB) and a Forever boss
         dcf = {"instances": {"409": {"n": "Molten Core", "raid": True, "e": [1428, 0.3, 0.3]},
@@ -132,10 +160,39 @@ class BuildSourcesTest(unittest.TestCase):
               "items": {"100": [[10, 31.0, 40]], "101": [[10, 99.0, 5]], "998": [[7000, 0.8, 120]]}}
         (tmp / "dt.json").write_text(json.dumps(dt))
         cls.out = tmp / "Sources.lua"
+        cls.recipes_out = tmp / "Recipes.lua"
         build_sources.main(["--items", str(tmp / "items.json"), "--classicdb", str(tmp / "db.sql"),
                             "--api", str(tmp / "api.json"), "--loot-dcf", str(tmp / "dcf.json"),
-                            "--droptables", str(tmp / "dt.json"), "--out", str(cls.out)])
+                            "--droptables", str(tmp / "dt.json"), "--out", str(cls.out),
+                            "--recipes-out", str(cls.recipes_out)])
         cls.lua = cls.out.read_text()
+        cls.recipes = cls.recipes_out.read_text()
+
+    def recipe(self, prefix):
+        for l in self.recipes.splitlines():
+            if l.startswith(prefix):
+                return l
+        self.fail(f"no recipe line {prefix}")
+
+    def test_recipes(self):
+        # recipe item: skill from the item, reagents from Forever's API
+        self.assertEqual(self.recipe("R[502]="),
+                         'R[502]={n="Silk Robe",p=197,c=105,r={300,6},s=150,ri={200},ic={4,0}}')
+        # trainer group, cost, tool and crafting station
+        self.assertEqual(self.recipe("R[601]="),
+                         'R[601]={n="Silk Hood",p=197,c=107,r={300,3},s=120,tl={300},fo="Anvil",t=1,tc=12000,ic={4,1}}')
+        # starter recipe making 2 per craft
+        self.assertEqual(self.recipe("R[602]="), 'R[602]={n="Bolt of Silk",p=197,c=300,r={301,2},s=1,cc=2,st=1,ic={7,0}}')
+        # taught by a quest, no crafted item
+        self.assertEqual(self.recipe("R[701]="), 'R[701]={n="Enchant Bracer - Silk",p=333,r={301,1},q={8}}')
+        # not in Classic-DB: new on Forever
+        self.assertEqual(self.recipe("R[-82]="), 'R[-82]={n="Silk Hat",p=197,c=4000,r={999001,1},new=1,ic={4,1}}')
+        self.assertIn("ns.RecipeTrainers = {[1]={14}}", self.recipes)
+        self.assertIn("ns.RecipeItemPrices = {[200]=1500}", self.recipes)
+        # the trainer is in SourceNpcs with its side, the quest and the reagent names in Sources.lua
+        self.assertIn('T[14]={n="Tess",l={35,35},t="Tailoring Trainer",f="A",m=0,p={-8900,560}}', self.lua)
+        self.assertIn('T[8]={n="Enchanting Lesson",l=20}', self.lua)
+        self.assertIn('T[999001]="Forever Thread"', self.lua)
 
     def line(self, prefix):
         for l in self.lua.splitlines():
