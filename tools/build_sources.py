@@ -73,6 +73,8 @@ MAX_DROPS = 8           # creature/object sources kept per item, best chance fir
 WORLD_DROP_MOBS = 25    # an item dropped this widely through shared loot tables is a "world drop"
 WORLD_POOL_ITEMS = 40   # a shared loot table with this many items is a random world-drop pool
 MIN_CHANCE = 0.01       # %; rarer named-creature drops are noise
+MAT_DROPS = 6           # crafting materials: best creatures listed even when it is a world drop
+MAX_NODE_SPAWNS = 8     # herb and ore nodes: points kept per continent
 
 
 def _norm_name(s: str) -> str:
@@ -161,7 +163,7 @@ def from_classicdb(path: str, wanted: dict[int, str], extra: dict | None = None,
         "gameobject_template", "gameobject", "gameobject_loot_template", "item_loot_template",
         "npc_vendor", "npc_vendor_template", "quest_template", "creature_questrelation",
         "gameobject_questrelation", "item_template", "spell_template", "npc_trainer",
-        "npc_trainer_template",
+        "npc_trainer_template", "skinning_loot_template", "fishing_loot_template",
     })
     print({k: len(v) for k, v in tables.items()}, file=sys.stderr)
 
@@ -186,7 +188,8 @@ def from_classicdb(path: str, wanted: dict[int, str], extra: dict | None = None,
           f"{len(wanted) - len(same) - len(renamed)} unknown (new on Forever)", file=sys.stderr)
 
     loot = LootResolver({k: tables[k] for k in (
-        "creature_loot_template", "reference_loot_template", "gameobject_loot_template", "item_loot_template")})
+        "creature_loot_template", "reference_loot_template", "gameobject_loot_template", "item_loot_template",
+        "skinning_loot_template", "fishing_loot_template")})
 
     sources: dict[int, list] = defaultdict(list)
     used_npcs, used_objs, used_quests, used_items = set(), set(), set(), set()
@@ -212,11 +215,26 @@ def from_classicdb(path: str, wanted: dict[int, str], extra: dict | None = None,
         gtpl0 = {r["entry"]: r for r in tables["gameobject_template"]}
         recipe_data = R.build(api_recipes, info, item_tpl, items_json or {}, ctpl,
                               R.faction_sides(ctpl, spawns), R.focus_names(gtpl0))
+        recipe_data["materials_set"] = set()
         recipe_data["prices"] = R.recipe_item_prices(item_tpl, recipe_data["recipe_items"])
         for rid in recipe_data["recipe_items"]:
             same.add(rid)
             used_items.add(rid)
         used_npcs.update(recipe_data["npcs"])
+    # crafting materials (reagents, tools, crafted goods): sources for them too
+    materials = set()
+    if recipe_data:
+        for mid, mname in recipe_data["materials"].items():
+            t = item_tpl.get(mid)
+            if not t or INTERNAL_NAME.search(t["name"]):
+                continue
+            if mname and _norm_name(mname) != _norm_name(t["name"]):
+                continue
+            if mid not in same:
+                materials.add(mid)
+                recipe_data["materials_set"].add(mid)
+            same.add(mid)
+            used_items.add(mid)
 
     drops = defaultdict(list)  # item -> [(chance, npc, via_ref)]
     for npc, t in ctpl.items():
@@ -240,6 +258,45 @@ def from_classicdb(path: str, wanted: dict[int, str], extra: dict | None = None,
                 continue
             sources[item].append(["d", npc, _round_chance(chance)])
             used_npcs.add(npc)
+        if item in materials and len(lst) >= WORLD_DROP_MOBS:
+            # cloth and the like: a summary, and the mobs that drop it most and spawn in many places
+            if len(ref_mobs) < WORLD_DROP_MOBS:
+                lv = [ctpl[n]["MinLevel"] for _, n, _ in lst] + [ctpl[n]["MaxLevel"] for _, n, _ in lst]
+                sources[item].append(["w", len(lst), min(lv), max(lv)])
+            have = {n for _, n, _ in direct[:MAX_DROPS]}
+            best = sorted((x for x in lst if x[1] not in have and len(spawns.get(x[1], [])) >= 3),
+                          key=lambda x: (-round(x[0], -1), -len(spawns[x[1]])))
+            for chance, npc, _ in best[:MAT_DROPS]:
+                sources[item].append(["d", npc, _round_chance(chance)])
+                used_npcs.add(npc)
+
+    # --- skinning ------------------------------------------------------------------
+    if materials:
+        skins = defaultdict(list)
+        for npc, t in ctpl.items():
+            lid = t.get("SkinningLootId") or 0
+            if not lid or npc not in spawns:
+                continue
+            for item, (chance, _) in loot.resolve("skinning_loot_template", lid).items():
+                if item in same:
+                    skins[item].append((chance, npc))
+        for item, lst in skins.items():
+            lv = [ctpl[n]["MinLevel"] for _, n in lst] + [ctpl[n]["MaxLevel"] for _, n in lst]
+            sources[item].append(["sk", len(lst), min(lv), max(lv)])
+            for chance, npc in sorted(lst, key=lambda x: (-round(x[0]), -len(spawns[x[1]])))[:4]:
+                sources[item].append(["k", npc, _round_chance(chance)])
+                used_npcs.add(npc)
+
+    # --- fishing (zones named in the Classic-DB comments) -----------------------------
+    if materials and tables.get("fishing_loot_template"):
+        fish = defaultdict(set)
+        for r in tables["fishing_loot_template"]:
+            zones = [z.strip() for z in re.findall(r"([A-Z][A-Za-z' ]+?)\s*\(\d+\)", r.get("comments") or "")]
+            for item, _ in loot.resolve("fishing_loot_template", r["entry"]).items():
+                if item in same:
+                    fish[item].update(z for z in zones if z and z != "Zone Area")
+        for item, zones in fish.items():
+            sources[item].append(["f", ", ".join(sorted(zones)[:6])])
 
     # --- chests and other objects --------------------------------------------
     gtpl = {r["entry"]: r for r in tables["gameobject_template"]}
@@ -247,6 +304,7 @@ def from_classicdb(path: str, wanted: dict[int, str], extra: dict | None = None,
     for r in tables["gameobject"]:
         gspawns[r["id"]].append((r["map"], r["position_x"], r["position_y"]))
     odrops = defaultdict(list)
+    node_objs = set()
     for go, t in gtpl.items():
         if t["type"] != 3 or not t["data1"] or go not in gspawns:
             continue
@@ -256,7 +314,24 @@ def from_classicdb(path: str, wanted: dict[int, str], extra: dict | None = None,
         for item, (chance, pool) in table.items():
             if item in same and not pool:
                 odrops[item].append((chance, go))
+                if item in materials:
+                    node_objs.add(go)
+    merged = set()
     for item, lst in odrops.items():
+        if item in materials:
+            # one line per kind of node: "Peacebloom" exists as several object ids
+            by_name = defaultdict(list)
+            for chance, go in lst:
+                by_name[gtpl[go]["name"]].append((chance, go))
+            lst = []
+            for group in by_name.values():
+                group.sort(key=lambda x: x[1])
+                canon = group[0][1]
+                for _, go in group[1:]:
+                    if (canon, go) not in merged:
+                        merged.add((canon, go))
+                        gspawns[canon] = gspawns[canon] + gspawns[go]
+                lst.append((max(c for c, _ in group), canon))
         if len(lst) > MAX_DROPS * 3:  # generic treasure chests everywhere
             continue
         for chance, go in sorted(lst, reverse=True)[:MAX_DROPS]:
@@ -347,6 +422,9 @@ def from_classicdb(path: str, wanted: dict[int, str], extra: dict | None = None,
             if s[f"Effect{e}"] != 24:
                 continue
             item = s[f"EffectItemType{e}"]
+            if item in same and sid not in skill_of and recipe_data and sid in recipe_data["recipes"]:
+                skill_of[sid] = recipe_data["recipes"][sid]["p"]  # starter recipe, known with the profession
+                rank_of.setdefault(sid, recipe_data["recipes"][sid].get("s", 1))
             if item not in same or sid not in skill_of:
                 continue
             reagents = []
@@ -421,13 +499,34 @@ def from_classicdb(path: str, wanted: dict[int, str], extra: dict | None = None,
         if pl:
             rec.update(pl)
         npcs[n] = rec
+    def place_node(points):
+        # herb and ore nodes grow on both continents: keep points on each
+        out = {}
+        by_map = defaultdict(list)
+        for mm, x, y in points or []:
+            if mm in (0, 1):
+                by_map[mm].append((round(x), round(y)))
+        for i, (mm, pts) in enumerate(sorted(by_map.items(), key=lambda kv: -len(kv[1]))):
+            sp = spread(pts, MAX_NODE_SPAWNS)
+            suffix = "" if i == 0 else "2"
+            out["m" + suffix] = mm
+            out["p" + suffix] = [v for p in sp for v in p]
+        return out or place(points)
+
     objects = {}
     for o in sorted(used_objs):
         t = gtpl.get(o)
         if not t:
             continue
         rec = {"n": t["name"]}
-        pl = place(gspawns.get(o))
+        if o in node_objs:
+            loot_names = {_norm_name(item_tpl[i]["name"]) for i in
+                          loot.resolve("gameobject_loot_template", t["data1"]) if i in item_tpl}
+            if re.search(r"(Vein|Deposit)$", t["name"]):
+                rec["g"] = "ore"
+            elif _norm_name(t["name"]) in loot_names:
+                rec["g"] = "herb"
+        pl = place_node(gspawns.get(o)) if o in node_objs else place(gspawns.get(o))
         if pl:
             rec.update(pl)
         objects[o] = rec
@@ -622,7 +721,9 @@ def build_recipes_lua(rd: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
-ORDER = {"b": 0, "d": 1, "o": 2, "q": 3, "c": 4, "v": 5, "i": 6, "w": 7}
+ORDER = {"b": 0, "d": 1, "o": 2, "q": 3, "c": 4, "v": 5, "i": 6, "w": 7, "sk": 8, "k": 9, "f": 10}
+# crafting materials: gathering and buying first, then crafting, mob drops last
+MAT_ORDER = {"o": 0, "sk": 1, "k": 2, "f": 3, "v": 4, "c": 5, "w": 6, "d": 7, "b": 8, "q": 9, "i": 10}
 
 
 def main(argv=None):
@@ -697,15 +798,19 @@ def main(argv=None):
             data["Sources"][k] = [x for x in v if not (x[0] == "c" and x[1] > 0)]
     used_crafts = {x[1] for v in data["Sources"].values() for x in v if x[0] == "c"}
     data["SourceCrafts"] = {k: c for k, c in data["SourceCrafts"].items() if k in used_crafts}
+    mats = recipe_data["materials_set"] if recipe_data else set()
     for k, v in data["Sources"].items():
         seen, uniq, drops = set(), [], 0
-        for src in sorted(v, key=lambda s: (ORDER.get(s[0], 9), -(s[2] if s[0] in "bdo" and len(s) > 2 else 0))):
+        order = MAT_ORDER if k in mats else ORDER
+        if k in mats and any(x[0] in ("o", "v", "sk", "c", "f") for x in v):
+            v = [x for x in v if not (x[0] == "d" and len(x) > 2 and x[2] < 1)]
+        for src in sorted(v, key=lambda s: (order.get(s[0], 9), -(s[2] if s[0] in ("b", "d", "o") and len(s) > 2 else 0))):
             key = tuple(src[:2])
             if key not in seen:
                 seen.add(key)
                 if src[0] == "d":
                     drops += 1
-                    if drops > MAX_DROPS + 2:
+                    if drops > MAX_DROPS + (MAT_DROPS if k in mats else 2):
                         continue
                 uniq.append(src)
         data["Sources"][k] = uniq

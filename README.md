@@ -135,6 +135,19 @@ Addon czyta znane receptury i poziom profesji, gdy otworzysz okno profesji, a u 
 za ile i od jakiego skilla. Zapamiętuje też przedmioty-receptury zobaczone u vendorów i w lootach. Dzięki temu
 nowe receptury z Forever, których nie ma w żadnej otwartej bazie, z czasem dostają trenera albo źródło.
 
+## 6. Materiały do craftingu
+
+Zakładka **Materials** (albo `/fif mats`, `/fif mats <nazwa>`) zawiera wszystkie 588 składników używanych w recepturach,
+podzielonych na kategorie (Herbs, Metal and stone, Leather, Cloth, Enchanting, Elemental, Cooking i inne).
+Filtry: nazwa, kategoria, profesja, która go używa, oraz skąd go wziąć (Herbalism, Mining, Skinning, Fishing,
+vendor, crafting, drop, quest).
+
+Po kliknięciu materiału widać, gdzie go zdobyć: zioła i rudy z punktami na mapie na obu kontynentach, moby do oskórowania,
+łowiska, vendorów, recepturę, którą się go robi, i moby, z których najczęściej wypada (z szansą). Niżej jest lista
+receptur, które go używają (klik otwiera recepturę). Przycisk **Map** przy źródle stawia pinezki i waypoint,
+**Track** śledzi materiał jak quest. W zakładce Recipes klik na składnik otwiera go w zakładce Materials.
+`/fif where <nazwa>` też znajduje materiały, a ich tooltipy w grze mają sekcję *Where to get it*.
+
 ### Skąd są dane o źródłach i czego nie da się wiarygodnie ustalić
 
 | Dane | Źródło | Uwagi |
@@ -196,6 +209,7 @@ ForeverItemsFinder/      addon (Lua 5.1)
   UI/SearchTab.lua       zakładka Search z panelem filtrów
   UI/BestTab.lua         zakładka Best gear
   UI/RecipesTab.lua      zakładka Recipes (lista, filtry, szczegóły receptury, mapa)
+  UI/MaterialsTab.lua    zakładka Materials (składniki i skąd je wziąć)
   UI/Main.lua            okno główne, zakładki, zapis ustawień, /fif
   Sources.lua            źródła przedmiotu (dane + to, czego addon nauczył się w grze)
   MapPins.lua            pinezki na mapie świata, waypointy (Blizzard + TomTom)

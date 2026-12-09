@@ -91,12 +91,18 @@ local function showOnMap(title, sources, waypoint)
   return true
 end
 T.ShowOnMap = showOnMap
+T.ItemIcon = itemIcon
+T.ItemLink = itemLink
+T.QualityColor = qualityColor
 
 -------------------------------------------------------------------------------
 -- list
 -------------------------------------------------------------------------------
-local function CreateList(p)
+--- Scrolling list of keys. cfg: { render(row, key) -> shown, onClick(key), onEnter(row, key),
+--- emptyText() -> string, selected() -> key }
+local function CreateList(p, cfg)
   local list = W.Panel(p, "Frame", 0.55)
+  list.cfg = cfg
   list.rows, list.keys, list.offset, list.visible = {}, {}, 0, 0
 
   list.body = CreateFrame("Frame", nil, list)
@@ -162,18 +168,9 @@ local function CreateList(p)
     row.name:SetPoint("LEFT", row.icon, "RIGHT", 6, 0)
     row.name:SetPoint("RIGHT", row.skill, "LEFT", -6, 0)
     row.name:SetWordWrap(false)
-    row:SetScript("OnEnter", function(self) if self.key then showRecipeTooltip(self, self.key) end end)
+    row:SetScript("OnEnter", function(self) if self.key and cfg.onEnter then cfg.onEnter(self, self.key) end end)
     row:SetScript("OnLeave", function() GameTooltip:Hide() end)
-    row:SetScript("OnClick", function(self)
-      if not self.key then return end
-      local r = RDB().Get(self.key)
-      if IsShiftKeyDown() and r and r.c then
-        local link = itemLink(r.c)
-        if link and ns.ItemUI then ns.ItemUI.InsertLink(link) end
-        return
-      end
-      T.Select(self.key)
-    end)
+    row:SetScript("OnClick", function(self) if self.key then cfg.onClick(self.key) end end)
     list.rows[i] = row
     return row
   end
@@ -201,31 +198,37 @@ local function CreateList(p)
     self.bar:SetMinMaxValues(0, maxOffset)
     self.bar:SetValue(self.offset)
     self.bar:SetShown(maxOffset > 0)
-    self.empty:SetText(#keys == 0 and (ns.Recipes and "No recipe matches these filters." or
-      "Recipe data is missing (Data\\Recipes.lua).") or "")
+    self.empty:SetText(#keys == 0 and cfg.emptyText() or "")
+    local selected = cfg.selected()
     for i, row in ipairs(self.rows) do
       local key = i <= self.visible and keys[i + self.offset] or nil
       row.key = key
-      local r = key and RDB().Get(key)
-      if not r then
+      if not (key and cfg.render(row, key)) then
         row:Hide()
       else
-        row.icon:SetTexture(recipeIcon(r))
-        local known = RDB().IsKnown(key)
-        row.name:SetText("|cff" .. qualityColor(r.c) .. r.n .. "|r" .. (known and (" " .. CHECK) or "")
-          .. (r.new and " |cff33ff99(Forever)|r" or ""))
-        local mine, need = RDB().MySkill(r.p), RDB().SkillOf(key)
-        local sc = "ffffff"
-        if mine and need then sc = (need <= mine) and "40ff40" or "ff6060" end
-        row.skill:SetText(need and ("|cff" .. sc .. need .. "|r") or "|cff999999?|r")
-        row.learn:SetText(RDB().LearnSummary(key))
-        row.sel:SetShown(T.selected == key)
+        row.sel:SetShown(selected == key)
         row.stripe:SetColorTexture(1, 1, 1, ((i + self.offset) % 2 == 0) and 0.035 or 0)
         row:Show()
       end
     end
   end
   return list
+end
+T.CreateList = CreateList
+
+local function renderRecipeRow(row, key)
+  local r = RDB().Get(key)
+  if not r then return false end
+  row.icon:SetTexture(recipeIcon(r))
+  local known = RDB().IsKnown(key)
+  row.name:SetText("|cff" .. qualityColor(r.c) .. r.n .. "|r" .. (known and (" " .. CHECK) or "")
+    .. (r.new and " |cff33ff99(Forever)|r" or ""))
+  local mine, need = RDB().MySkill(r.p), RDB().SkillOf(key)
+  local sc = "ffffff"
+  if mine and need then sc = (need <= mine) and "40ff40" or "ff6060" end
+  row.skill:SetText(need and ("|cff" .. sc .. need .. "|r") or "|cff999999?|r")
+  row.learn:SetText(RDB().LearnSummary(key))
+  return true
 end
 
 -------------------------------------------------------------------------------
@@ -240,12 +243,11 @@ local function CreateDetail(p)
   icon.tex = icon:CreateTexture(nil, "ARTWORK")
   icon.tex:SetAllPoints()
   icon.tex:SetTexCoord(0.07, 0.93, 0.07, 0.93)
-  icon:SetScript("OnEnter", function(self) if T.selected then showRecipeTooltip(self, T.selected) end end)
+  icon:SetScript("OnEnter", function(self) if d.onIconEnter then d.onIconEnter(self) end end)
   icon:SetScript("OnLeave", function() GameTooltip:Hide() end)
   icon:SetScript("OnClick", function()
-    local r = T.selected and RDB().Get(T.selected)
-    if r and r.c and IsShiftKeyDown() then
-      local link = itemLink(r.c)
+    if d.linkItem and IsShiftKeyDown() then
+      local link = itemLink(d.linkItem)
       if link and ns.ItemUI then ns.ItemUI.InsertLink(link) end
     end
   end)
@@ -259,24 +261,16 @@ local function CreateDetail(p)
   d.sub:SetPoint("RIGHT", d, "RIGHT", -10, 0)
 
   -- buttons
-  d.mapAll = W.Button(d, "Show on map", 100, function()
-    local key = T.selected
-    if key then showOnMap(RDB().Get(key).n, RDB().HowToLearn(key), true) end
-  end)
+  d.mapAll = W.Button(d, "Show on map", 100, function() if d.onMap then d.onMap() end end)
   d.mapAll:SetPoint("TOPLEFT", icon, "BOTTOMLEFT", -2, -8)
-  W.Tooltip(d.mapAll, "Where to learn it", { "Pins every trainer, vendor and drop on the world map",
+  W.Tooltip(d.mapAll, function() return d.mapTip or "Show on map" end, { "Pins every source on the world map",
     "and sets a waypoint to the closest one." })
-  d.track = W.Button(d, "Track", 80, function()
-    local r = T.selected and RDB().Get(T.selected)
-    local ri = r and T.RecipeItem(T.selected)
-    if ri and ns.Tracker then ns.Tracker.Toggle(ri); T.ShowDetail() end
-  end)
+  d.track = W.Button(d, "Track", 80, function() if d.onTrack then d.onTrack() end end)
   d.track:SetPoint("LEFT", d.mapAll, "RIGHT", 4, 0)
-  W.Tooltip(d.track, "Track the recipe item", { "Adds the pattern, plans or formula to the tracker like a quest,",
-    "with its vendors and drops pinned on the map." })
+  W.Tooltip(d.track, function() return d.trackTip or "Track" end, { "Adds the item to the tracker like a quest,",
+    "with its sources pinned on the map." })
   d.link = W.Button(d, "Link", 60, function()
-    local r = T.selected and RDB().Get(T.selected)
-    local link = r and r.c and itemLink(r.c)
+    local link = d.linkItem and itemLink(d.linkItem)
     if link and ns.ItemUI then ns.ItemUI.InsertLink(link) end
   end)
   d.link:SetPoint("LEFT", d.track, "RIGHT", 4, 0)
@@ -301,6 +295,7 @@ local function CreateDetail(p)
   d.empty:SetPoint("CENTER")
   return d
 end
+T.CreateDetail = CreateDetail
 
 -- Reusable line in the detail body: optional icon, text, detail and a Map button.
 local function Line(d, i)
@@ -333,6 +328,7 @@ local function Line(d, i)
   end)
   l:SetScript("OnLeave", function() GameTooltip:Hide() end)
   l:SetScript("OnClick", function(self)
+    if self.onClick then return self.onClick() end
     if self.itemId then
       if IsShiftKeyDown() then
         local link = itemLink(self.itemId)
@@ -368,21 +364,87 @@ function T.RecipeItem(key)
   end
 end
 
+local KIND_TEXT_ICON = KIND_ICON
+
+--- Render the detail panel. spec: { icon=, name=, sub=, lines = { {header=} or
+--- {text=, icon=, source=, detail=, item=, onClick=, title=} } }; nil spec shows the empty text.
+function T.RenderDetail(d, spec)
+  for _, l in ipairs(d.pool) do l:Hide() end
+  d.icon:SetShown(spec ~= nil)
+  d.mapAll:SetShown(spec ~= nil)
+  d.track:SetShown(spec ~= nil)
+  d.link:SetShown(spec ~= nil)
+  d.empty:SetShown(spec == nil)
+  if not spec then d.name:SetText(""); d.sub:SetText(""); return end
+  d.icon.tex:SetTexture(spec.icon or DEFAULT_ICON)
+  d.name:SetText(spec.name or "")
+  d.sub:SetText(spec.sub or "")
+  local y, n = 0, 0
+  for _, ln in ipairs(spec.lines) do
+    n = n + 1
+    local l = Line(d, n)
+    l.source, l.itemId, l.title, l.onClick = ln.source, ln.item, ln.title or spec.title, ln.onClick
+    l.text:ClearAllPoints()
+    if ln.header then
+      l.icon:Hide()
+      l.map:Hide()
+      l.text:SetPoint("TOPLEFT", 0, -3)
+      l.text:SetPoint("RIGHT", l, "RIGHT", -4, 0)
+      l.text:SetText("|cffffd100" .. ln.header .. "|r")
+      l.detail:SetText("")
+      l:SetHeight(18)
+    else
+      l.icon:SetShown(ln.icon ~= nil)
+      if ln.icon then l.icon:SetTexture(ln.icon) end
+      l.text:SetPoint("TOPLEFT", ln.icon and 20 or 6, -3)
+      l.text:SetPoint("RIGHT", l, "RIGHT", -52, 0)
+      l.text:SetText(ln.text)
+      local detail = ln.detail and table.concat(ln.detail, "\n") or ""
+      l.detail:SetText(detail)
+      l.map:SetShown(ln.source ~= nil and ln.source.loc ~= nil)
+      local h = math.max(18, (l.text:GetStringHeight() or 12) + 6)
+      if detail ~= "" then h = h + (l.detail:GetStringHeight() or 12) + 2 end
+      l:SetHeight(h)
+    end
+    l:ClearAllPoints()
+    l:SetPoint("TOPLEFT", 0, -y)
+    l:SetPoint("RIGHT", d.body, "RIGHT", 0, 0)
+    l:Show()
+    y = y + l:GetHeight() + 2
+  end
+  d.body:SetHeight(math.max(10, y))
+  d.scroll:SetVerticalScroll(0)
+end
+
+--- One "where to get it" line from a source entry (ns.GetSources / RecipeDB.HowToLearn).
+function T.SourceLine(s, title)
+  local text = "|cff" .. (KIND_COLOR[s.kind] or "ffffff") .. s.text .. "|r"
+  if s.chance then text = text .. "  |cffffffff" .. ns.FormatChance(s.chance) .. "|r" end
+  local where = ns.Map and s.loc and ns.Map.SourceWhere(s)
+  if where then text = text .. "  |cffaaaaaa" .. where .. "|r" end
+  if s.learned then text = text .. "  |cff33ff99(seen on Forever)|r" end
+  if s.recipeItem then text = "   " .. text end
+  return { text = text, icon = (s.kind == "recipe" and itemIcon(s.item)) or KIND_TEXT_ICON[s.kind] or
+    (ns.Map and ns.Map.ICONS[s.kind]), source = s.loc and s or nil, detail = s.detail,
+    item = s.kind == "recipe" and s.item or nil, title = title }
+end
+
 function T.ShowDetail()
   local d = T.detail
   if not d then return end
   local key = T.selected
   local r = key and RDB().Get(key)
-  for _, l in ipairs(d.pool) do l:Hide() end
-  d.icon:SetShown(r ~= nil)
-  d.mapAll:SetShown(r ~= nil)
-  d.track:SetShown(r ~= nil)
-  d.link:SetShown(r ~= nil)
-  d.empty:SetShown(r == nil)
-  if not r then d.name:SetText(""); d.sub:SetText(""); return end
+  if not r then return T.RenderDetail(d, nil) end
+  d.onMap = function() showOnMap(r.n, RDB().HowToLearn(key), true) end
+  d.mapTip = "Where to learn it"
+  d.onTrack = function()
+    local ri = T.RecipeItem(key)
+    if ri and ns.Tracker then ns.Tracker.Toggle(ri); T.ShowDetail() end
+  end
+  d.trackTip = "Track the recipe item"
+  d.linkItem = r.c
+  d.onIconEnter = function(self) showRecipeTooltip(self, key) end
 
-  d.icon.tex:SetTexture(recipeIcon(r))
-  d.name:SetText("|cff" .. qualityColor(r.c) .. r.n .. "|r")
   local need = RDB().SkillOf(key)
   local bits = { RDB().ProfName(r.p) .. (need and (" " .. need) or "") }
   bits[#bits + 1] = RDB().Category(key)
@@ -391,63 +453,31 @@ function T.ShowDetail()
   end
   if RDB().IsKnown(key) then bits[#bits + 1] = "|cff40ff40known|r" end
   if r.new then bits[#bits + 1] = "|cff33ff99new in Forever|r" end
-  d.sub:SetText(table.concat(bits, "   "))
   local ri = T.RecipeItem(key)
   d.track:SetEnabled(ri ~= nil and ns.Tracker ~= nil)
   d.track:SetText((ri and ns.IsTracked and ns.IsTracked(ri)) and "Untrack" or "Track")
   d.link:SetEnabled(r.c ~= nil)
 
-  local y, n = 0, 0
-  local function header(text)
-    n = n + 1
-    local l = Line(d, n)
-    l.source, l.itemId, l.title = nil, nil, nil
-    l.icon:Hide()
-    l.map:Hide()
-    l.text:ClearAllPoints()
-    l.text:SetPoint("TOPLEFT", 0, -3)
-    l.text:SetPoint("RIGHT", l, "RIGHT", -4, 0)
-    l.text:SetText("|cffffd100" .. text .. "|r")
-    l.detail:SetText("")
-    l:SetHeight(18)
-    l:ClearAllPoints()
-    l:SetPoint("TOPLEFT", 0, -y)
-    l:SetPoint("RIGHT", d.body, "RIGHT", 0, 0)
-    l:Show()
-    y = y + 20
-  end
-  local function line(text, opts)
-    opts = opts or {}
-    n = n + 1
-    local l = Line(d, n)
-    l.source, l.itemId, l.title = opts.source, opts.item, r.n
-    l.icon:SetShown(opts.icon ~= nil)
-    if opts.icon then l.icon:SetTexture(opts.icon) end
-    l.text:ClearAllPoints()
-    l.text:SetPoint("TOPLEFT", opts.icon and 20 or 6, -3)
-    l.text:SetPoint("RIGHT", l, "RIGHT", -52, 0)
-    l.text:SetText(text)
-    local detail = opts.detail and table.concat(opts.detail, "\n") or ""
-    l.detail:SetText(detail)
-    l.map:SetShown(opts.source ~= nil and opts.source.loc ~= nil)
-    local h = math.max(18, (l.text:GetStringHeight() or 12) + 6)
-    if detail ~= "" then h = h + (l.detail:GetStringHeight() or 12) + 2 end
-    l:SetHeight(h)
-    l:ClearAllPoints()
-    l:SetPoint("TOPLEFT", 0, -y)
-    l:SetPoint("RIGHT", d.body, "RIGHT", 0, 0)
-    l:Show()
-    y = y + h + 2
-  end
-
-  -- reagents
+  local lines = {}
   local reagents = RDB().Reagents(key)
   if #reagents > 0 then
-    header("Reagents")
+    lines[#lines + 1] = { header = "Reagents (click one to see where to get it)" }
     for _, rg in ipairs(reagents) do
       local enough = rg.have >= rg.count
-      line(string.format("%dx %s  |cff%s(you have %d)|r", rg.count, rg.name, enough and "40ff40" or "ff8080", rg.have),
-        { icon = itemIcon(rg.id), item = rg.id })
+      local id = rg.id
+      lines[#lines + 1] = {
+        text = string.format("%dx %s  |cff%s(you have %d)|r", rg.count, rg.name, enough and "40ff40" or "ff8080", rg.have),
+        icon = itemIcon(id), item = id,
+        onClick = function()
+          if IsShiftKeyDown() then
+            local link = itemLink(id)
+            if link and ns.ItemUI then ns.ItemUI.InsertLink(link) end
+          elseif ns.MaterialsTab and ns.MaterialsTab.Open then
+            ns.MaterialsTab.Open(id)
+          elseif ns.ShowSourcesWindow then
+            ns.ShowSourcesWindow(id)
+          end
+        end }
     end
   end
   local extra = {}
@@ -457,22 +487,11 @@ function T.ShowDetail()
     extra[#extra + 1] = "Tools: " .. table.concat(names, ", ")
   end
   if r.fo then extra[#extra + 1] = "Needs: " .. r.fo end
-  if #extra > 0 then line("|cffcccccc" .. table.concat(extra, "    ") .. "|r") end
-
-  -- how to learn
-  header("How to learn it")
-  for _, s in ipairs(RDB().HowToLearn(key)) do
-    local text = "|cff" .. (KIND_COLOR[s.kind] or "ffffff") .. s.text .. "|r"
-    if s.chance then text = text .. "  |cffffffff" .. ns.FormatChance(s.chance) .. "|r" end
-    local where = ns.Map and s.loc and ns.Map.SourceWhere(s)
-    if where then text = text .. "  |cffaaaaaa" .. where .. "|r" end
-    if s.learned then text = text .. "  |cff33ff99(seen on Forever)|r" end
-    if s.recipeItem then text = "   " .. text end
-    line(text, { icon = s.kind == "recipe" and itemIcon(s.item) or KIND_ICON[s.kind], source = s.loc and s or nil,
-      detail = s.detail, item = s.kind == "recipe" and s.item or nil })
-  end
-  d.body:SetHeight(math.max(10, y))
-  d.scroll:SetVerticalScroll(0)
+  if #extra > 0 then lines[#lines + 1] = { text = "|cffcccccc" .. table.concat(extra, "    ") .. "|r" } end
+  lines[#lines + 1] = { header = "How to learn it" }
+  for _, s in ipairs(RDB().HowToLearn(key)) do lines[#lines + 1] = T.SourceLine(s, r.n) end
+  T.RenderDetail(d, { icon = recipeIcon(r), name = "|cff" .. qualityColor(r.c) .. r.n .. "|r",
+    sub = table.concat(bits, "   "), lines = lines, title = r.n })
 end
 
 function T.Select(key)
@@ -625,7 +644,23 @@ function T.Create(parent)
   T.count = W.Text(p, "GameFontDisableSmall", "", "RIGHT")
   T.count:SetPoint("TOPRIGHT", -20, -70)
 
-  T.list = CreateList(p)
+  T.list = CreateList(p, {
+    render = renderRecipeRow,
+    onClick = function(key)
+      local r = RDB().Get(key)
+      if IsShiftKeyDown() and r and r.c then
+        local link = itemLink(r.c)
+        if link and ns.ItemUI then ns.ItemUI.InsertLink(link) end
+        return
+      end
+      T.Select(key)
+    end,
+    onEnter = function(row, key) showRecipeTooltip(row, key) end,
+    emptyText = function()
+      return ns.Recipes and "No recipe matches these filters." or "Recipe data is missing (Data\\Recipes.lua)."
+    end,
+    selected = function() return T.selected end,
+  })
   T.list:SetPoint("TOPLEFT", 10, -88)
   T.list:SetPoint("BOTTOMLEFT", 10, 30)
   T.list:SetPoint("RIGHT", p, "CENTER", 40, 0)
@@ -644,4 +679,24 @@ function T.Search(text)
   f.text, f.prof, f.allProf, f.cat = text or "", nil, true, nil
   if T.box then T.box:SetText(f.text) end
   T.Run()
+end
+
+--- Show one recipe: switches to the Recipes tab with only its profession selected.
+function T.Open(key)
+  local r = RDB().Get(key)
+  if not r then return end
+  local f = F()
+  f.prof, f.allProf, f.cat, f.tag, f.text, f.min, f.max, f.canLearn, f.hideKnown = r.p, nil, nil, nil, "", nil, nil, nil, nil
+  if T.box then T.box:SetText("") end
+  if T.min then T.min:SetNumber(nil); T.max:SetNumber(nil) end
+  if T.canLearn then T.canLearn:SetChecked(false); T.hideKnown:SetChecked(false) end
+  if ns.ShowTab then ns.ShowTab("recipes") end
+  T.Run()
+  T.selected = key
+  local keys = T.list and T.list.keys or {}
+  for i, k in ipairs(keys) do
+    if k == key then T.list.offset = math.max(0, i - 3); break end
+  end
+  if T.list then T.list:Refresh() end
+  T.ShowDetail()
 end

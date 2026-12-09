@@ -124,7 +124,7 @@ check("vendor", s[2].kind == "vendor" and s[2].text:find("<Cloth Vendor>", 1, tr
 check("quest", s[3].kind == "quest" and s[3].text == "Quest: Hood Quest (lvl 20, Alliance, reward choice)")
 local craft = ns.GetSources(90002)[1]
 check("craft text " .. craft.text, craft.text == "Crafted: Tailoring (150) - Sash Pattern")
-check("craft reagents", craft.detail[1] == "Reagents: 4x Bolt of Silk, 1x Cached item 301")
+check("craft reagents", craft.detail[1] == "Reagents: 4x Bolt of Silk, 1x Silkweed")
 check("craft recipe source", craft.detail[2] == "Recipe: Pattern: Sash" and craft.detail[3]:find("Drop: Hogger", 1, true))
 check("craft points at recipe drop", craft.loc and craft.loc.world)
 local boss = ns.GetSources(90003)[1]

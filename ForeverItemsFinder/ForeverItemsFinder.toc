@@ -27,6 +27,7 @@ UI\Detail.lua
 UI\SearchTab.lua
 UI\BestTab.lua
 UI\RecipesTab.lua
+UI\MaterialsTab.lua
 UI\Main.lua
 Sources.lua
 MapPins.lua

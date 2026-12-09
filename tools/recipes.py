@@ -153,6 +153,7 @@ def build(api_recipes: list[dict], classic: dict, item_tpl: dict, items_json: di
         return sorted(good, key=lambda s: (not (classic[s]["trainers"] or classic[s]["items"]), s))[0]
 
     recipes, groups, group_ids = {}, [], {}
+    materials: dict[int, str | None] = {}  # reagents, tools and crafted items -> API name if known
     used_npcs, used_quests, recipe_items, names = set(), set(), set(), {}
     stats = Counter()
     seen_spell = set()
@@ -178,6 +179,7 @@ def build(api_recipes: list[dict], classic: dict, item_tpl: dict, items_json: di
             reagents += [rg["id"], rg["count"]]
             if rg.get("name"):
                 names[rg["id"]] = rg["name"]
+            materials[rg["id"]] = rg.get("name")
         out["r"] = reagents
         if x:
             seen_spell.add(sid)
@@ -188,8 +190,12 @@ def build(api_recipes: list[dict], classic: dict, item_tpl: dict, items_json: di
                 out["s"] = 1
             if x.get("count") and x["count"] != (1, 1) and x.get("item") == made:
                 out["cc"] = list(x["count"]) if x["count"][0] != x["count"][1] else x["count"][0]
+            if made and x.get("item") == made:
+                materials.setdefault(made, None)
             if x.get("tools"):
                 out["tl"] = x["tools"]
+                for t in x["tools"]:
+                    materials.setdefault(t, None)
                 for t in x["tools"]:
                     if t in item_tpl:
                         names[t] = item_tpl[t]["name"]
@@ -236,7 +242,7 @@ def build(api_recipes: list[dict], classic: dict, item_tpl: dict, items_json: di
     print(f"  recipes: {len(recipes)} ({dict(stats)}), {len(groups)} trainer groups, "
           f"{len(used_npcs)} trainers, {len(recipe_items)} recipe items", flush=True)
     return {"recipes": recipes, "groups": groups, "npcs": used_npcs, "quests": used_quests,
-            "recipe_items": recipe_items, "names": names, "sides": trainers}
+            "recipe_items": recipe_items, "names": names, "sides": trainers, "materials": materials}
 
 
 def recipe_item_prices(item_tpl: dict, recipe_items: set) -> dict[int, int]:

@@ -6,7 +6,7 @@ local function say(msg) print("|cff33ff99Gearscout Forever|r: " .. msg) end
 
 local KIND_COLOR = {
   boss = "ff8040", drop = "ffd100", object = "ffd100", world = "bbbbbb", vendor = "40c0ff",
-  quest = "ffff40", craft = "40ff80", container = "ffd100",
+  quest = "ffff40", craft = "40ff80", container = "ffd100", gather = "80ff40", skin = "d0a070", fishing = "60c0ff",
 }
 
 local function itemIcon(id)
@@ -219,6 +219,9 @@ local function findItem(arg)
   local lower = string.lower(arg)
   for iid, it in pairs(ns.Items or {}) do
     if it.n and string.lower(it.n) == lower then return iid end
+  end
+  for iid, n in pairs(ns.SourceItemNames or {}) do  -- reagents and other non-gear items
+    if string.lower(n) == lower then return iid end
   end
   local results = ns.Search and ns.Search(arg, { limit = 1 })
   return results and results[1] and results[1].id

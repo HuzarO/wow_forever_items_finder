@@ -130,7 +130,7 @@ check(#rg == 2 and rg[1].name == "Bolt of Silk" and rg[1].count == 4 and rg[1].h
 local function keys(f) return table.concat(R.Filter(f), ",") end
 check(keys({ prof = 197 }) == "2963,3001,502,-58900", "sorted by skill, unknown skill last: " .. keys({ prof = 197 }))
 check(keys({ prof = 197, cat = "Cloth armor" }) == "3001,502,-58900")
-check(keys({ text = "silk" }) == "2963,3001,502,-58900", "reagent names match too: " .. keys({ text = "silk" }))
+check(keys({ text = "silk" }) == "2963,7000,3001,502,-58900", "reagent names match too: " .. keys({ text = "silk" }))
 check(keys({ tag = "trainer" }) == "3001")
 check(keys({ tag = "unknown" }) == "-58900")
 check(keys({ prof = 197, min = 100, max = 140 }) == "3001")
@@ -210,4 +210,48 @@ check(#T.list.keys == 1 and T.list.keys[1] == 7000, "/fif recipes searches all p
 T.profDrop.scripts.OnClick(T.profDrop)
 T.catDrop.scripts.OnClick(T.catDrop)
 button("Reset").scripts.OnClick()
+
+-- materials: sources (gathering on both continents, skinning, fishing), categories, tags, filters
+check(R.Material(301) and #R.Material(301).uses == 3, "Silkweed used by three recipes")
+check(R.UsedIn(301)[1] == 2963, "lowest skill first")
+check(R.MaterialCategory(301) == "Herbs", "herb node makes it a herb")
+check(R.MaterialCategory(300) == "Cloth")
+local tags = table.concat(R.MaterialTags(301), ",")
+check(tags == "herb,skin,fish,vendor", tags)
+check(table.concat(R.MaterialTags(300), ",") == "craft", "Bolt of Silk is crafted")
+check(table.concat(R.FilterMaterials({}), ",") == "999001,300,301" or #R.FilterMaterials({}) >= 2)
+check(table.concat(R.FilterMaterials({ tag = "herb" }), ",") == "301")
+check(table.concat(R.FilterMaterials({ prof = 333 }), ",") == "301")
+local src = ns.GetSources(301)
+check(src[1].kind == "gather" and src[1].text == "Herb: Silkweed")
+check(#ns.Map.SourcePoints(src[1]) == 2, "node points on both continents")
+check(src[2].kind == "skin" and src[3].kind == "skin" and src[3].loc and src[4].kind == "fishing")
+check(ns.FindItem("silkweed") == 301, "/fif where finds materials by name")
+
+-- Materials tab, and the reagent link from a recipe
+local mtab = button("Materials")
+check(mtab, "Materials tab button")
+T.Select(3001)
+local reagentLine
+for _, l in ipairs(T.detail.pool) do
+  if l.shown and (rawget(l.text, "text") or ""):find("Bolt of Silk", 1, true) then reagentLine = l end
+end
+reagentLine.scripts.OnClick(reagentLine)
+local Mt = ns.MaterialsTab
+check(ForeverItemsFinderDB.tab == "materials" and Mt.selected == 300, "reagent opens the material")
+Mt.Select(301)
+local sawHerb, usedLine = false
+for _, l in ipairs(Mt.detail.pool) do
+  local t = l.shown and rawget(l.text, "text") or ""
+  if t:find("Herb: Silkweed", 1, true) then sawHerb = true; l.map.scripts.OnClick(l.map) end
+  if t:find("Bolt of Silk", 1, true) and l.onClick then usedLine = l end
+end
+check(sawHerb, "material detail lists the herb node")
+usedLine.scripts.OnClick(usedLine)
+check(ForeverItemsFinderDB.tab == "recipes" and T.selected == 2963, "used-in line opens the recipe")
+SlashCmdList.FOREVERITEMSFINDER("mats silk")
+check(ForeverItemsFinderDB.tab == "materials" and #Mt.list.keys == 2, "/fif mats searches")
+Mt.catDrop.scripts.OnClick(Mt.catDrop)
+Mt.detail.mapAll.scripts.OnClick(Mt.detail.mapAll)
+Mt.detail.track.scripts.OnClick(Mt.detail.track)
 print(n .. "/" .. n .. " recipe checks passed")

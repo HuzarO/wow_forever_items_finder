@@ -97,6 +97,7 @@ local function CreateMainFrame()
   panels.search = ns.SearchTab.Create(frame)
   panels.best = ns.BestTab.Create(frame)
   if ns.RecipesTab and ns.RecipeDB then panels.recipes = ns.RecipesTab.Create(frame) end
+  if ns.MaterialsTab and ns.RecipeDB then panels.materials = ns.MaterialsTab.Create(frame) end
   ns.Detail.onClose = function()
     for _, t in ipairs({ ns.SearchTab, ns.BestTab }) do
       if t.list and t.list.selected then t.list.selected = nil; t.list:Refresh() end
@@ -105,6 +106,7 @@ local function CreateMainFrame()
   TabButton("search", "Search", 1)
   TabButton("best", "Best gear", 2)
   if panels.recipes then TabButton("recipes", "Recipes", 3) end
+  if panels.materials then TabButton("materials", "Materials", 4) end
 end
 
 local function Ensure()
@@ -146,6 +148,13 @@ SlashCmdList.FOREVERITEMSFINDER = function(msg)
     frame:Show()
     ns.ShowTab("recipes")
     if rest ~= "" and ns.RecipesTab and ns.RecipesTab.Search then ns.RecipesTab.Search(rest) end
+    return
+  end
+  if cmd and (string.lower(cmd) == "mats" or string.lower(cmd) == "materials") then
+    Ensure()
+    frame:Show()
+    ns.ShowTab("materials")
+    if rest ~= "" and ns.MaterialsTab and ns.MaterialsTab.Search then ns.MaterialsTab.Search(rest) end
     return
   end
   if msg == "resetpos" then

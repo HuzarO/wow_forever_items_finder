@@ -11,6 +11,9 @@ T[12]={n="Quest Giver",l={30,30},m=1,p={100,200}}
 T[639]={n="Edwin VanCleef",l={21,21},r=1,m=36}
 end
 ns.SourceObjects = {}
+do local T = ns.SourceObjects
+T[1618]={n="Silkweed",g="herb",m=0,p={-9000,500},m2=1,p2={100,200}}
+end
 ns.SourceQuests = {}
 do local T = ns.SourceQuests
 T[7]={n="Hood Quest",l=20,f="A",g={12}}
@@ -27,6 +30,7 @@ ns.SourceItemNames = {}
 do local T = ns.SourceItemNames
 T[200]="Pattern: Sash"
 T[300]="Bolt of Silk"
+T[301]="Silkweed"
 end
 ns.Sources = {}
 do local S = ns.Sources
@@ -36,4 +40,5 @@ S[90003]={{"b",50,12.5,1}}
 S[90004]={{"d",639,8}}
 S[90005]={{"w",120,30,40}}
 S[200]={{"d",448,1.5}}
+S[301]={{"o",1618,100},{"sk",20,10,30},{"k",448,80},{"f","Elwynn Forest"},{"v",11,0}}
 end
