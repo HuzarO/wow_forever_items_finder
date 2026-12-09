@@ -112,7 +112,7 @@ class BuildSourcesTest(unittest.TestCase):
         }
         (tmp / "db.sql").write_text(make_dump(rows))
         items = [{"id": i, "name": n} for i, n in
-                 [(100, "Boss Sword"), (101, "Grouped Helm"), (102, "Grouped Boots"), (103, "Vendor Cloak"),
+                 [(998, "Thane Axe"), (100, "Boss Sword"), (101, "Grouped Helm"), (102, "Grouped Boots"), (103, "Vendor Cloak"),
                   (104, "Quest Ring"), (105, "Silk Robe"), (106, "New Name On Forever"), (999, "Forever Only")]]
         (tmp / "items.json").write_text(json.dumps({"items": items}))
         api = {"namespace": "static-forever-eu", "instances": [{"id": 5, "name": "Barrow Deeps", "map": 2900, "type": "RAID"}],
@@ -121,9 +121,20 @@ class BuildSourcesTest(unittest.TestCase):
                             "reagents": [{"id": 300, "name": "Bolt of Silk", "count": 6}]},
                            {"id": 78, "name": "Test", "profession": "Test Profession [DNT]", "item": 104, "reagents": []}]}
         (tmp / "api.json").write_text(json.dumps(api))
+        # import_loot.py output: Big Boss's table (already in Classic-DB) and a Forever boss
+        dcf = {"instances": {"409": {"n": "Molten Core", "raid": True, "e": [1428, 0.3, 0.3]},
+                             "3065": {"n": "The Hall of Thanes", "raid": False, "e": [1455, 0.43, 0.52]}},
+               "encounters": {"3493": {"n": "Faldrim Anvilmar", "m": 3065}, "409:Big Boss": {"n": "Big Boss", "m": 409},
+                              "3065:trash": {"n": "Trash", "m": 3065}},
+               "items": {"100": [["409:Big Boss", 20.0]], "998": [["3493", 15.5, 1], ["3065:trash", None]]}}
+        (tmp / "dcf.json").write_text(json.dumps(dcf))
+        dt = {"npcs": {"7000": {"n": "Thane Guard", "l": [14, 15], "u": [[1455, 0.41, 0.53]]}},
+              "items": {"100": [[10, 31.0, 40]], "101": [[10, 99.0, 5]], "998": [[7000, 0.8, 120]]}}
+        (tmp / "dt.json").write_text(json.dumps(dt))
         cls.out = tmp / "Sources.lua"
         build_sources.main(["--items", str(tmp / "items.json"), "--classicdb", str(tmp / "db.sql"),
-                            "--api", str(tmp / "api.json"), "--out", str(cls.out)])
+                            "--api", str(tmp / "api.json"), "--loot-dcf", str(tmp / "dcf.json"),
+                            "--droptables", str(tmp / "dt.json"), "--out", str(cls.out)])
         cls.lua = cls.out.read_text()
 
     def line(self, prefix):
@@ -133,8 +144,9 @@ class BuildSourcesTest(unittest.TestCase):
         self.fail(f"no line {prefix}")
 
     def test_boss_drop_and_reference_groups(self):
-        self.assertEqual(self.line("S[100]="), 'S[100]={{"d",10,25}}')
-        self.assertEqual(self.line("S[101]="), 'S[101]={{"d",10,20}}')   # 50% ref * 40%
+        # measured on Forever over 40 corpses: replaces Classic-DB's 25%; boss table skipped (same NPC)
+        self.assertEqual(self.line("S[100]="), 'S[100]={{"d",10,31,40}}')
+        self.assertEqual(self.line("S[101]="), 'S[101]={{"d",10,20}}')   # 50% ref * 40%; 5 corpses too few
         self.assertEqual(self.line("S[102]="), 'S[102]={{"d",10,30}}')   # 50% ref * 60% share
 
     def test_vendor_quest_craft(self):
@@ -151,6 +163,13 @@ class BuildSourcesTest(unittest.TestCase):
         self.assertNotIn("S[106]=", self.lua)
         self.assertEqual(self.line("S[999]="), 'S[999]={{"b",50}}')
         self.assertIn('T[50]={n="Barrow King",i="Barrow Deeps",m=2900,raid=1}', self.lua)
+
+    def test_forever_boss_loot_and_measured_drops(self):
+        self.assertEqual(self.line("S[998]="), 'S[998]={{"b",3493,15.5,1},{"b",9000001,0},{"d",7000,0.8,120}}')
+        self.assertIn('T[3493]={n="Faldrim Anvilmar",i="The Hall of Thanes",m=3065}', self.lua)
+        self.assertIn('T[9000001]={n="Trash mobs",i="The Hall of Thanes",m=3065}', self.lua)
+        self.assertIn('T[7000]={n="Thane Guard",l={14,15},u={{1455,0.41,0.53}}}', self.lua)
+        self.assertIn('[3065]={n="The Hall of Thanes",raid=false,e={1455,0.43,0.52}}', self.lua)
 
     def test_spawns_and_instance(self):
         self.assertIn('T[10]={n="Big Boss",l={60,60},r=3,m=409}', self.lua)

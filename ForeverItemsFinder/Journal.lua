@@ -130,6 +130,10 @@ function Journal.Report()
     say(string.format("Encounter Journal: %d instances, %d bosses, %d items with boss loot, %d entrances on the map",
       ni, ne, c.itemCount or 0, nn))
   end
+  if ne == 0 then
+    say("WoW: Forever disables the Encounter Journal, so boss loot comes from the addon's own tables " ..
+      "and from what your group loots (it is remembered as you play).")
+  end
 end
 
 local ev = CreateFrame("Frame")

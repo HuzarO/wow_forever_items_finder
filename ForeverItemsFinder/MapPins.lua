@@ -92,7 +92,10 @@ function Map.SourcePoints(src)
     if jEntrance then
       pts[#pts + 1] = { map = jEntrance[1], x = jEntrance[2], y = jEntrance[3], kind = "instance",
         label = label .. "\nEntrance: " .. (inst and inst.n or "instance") }
-    elseif inst then
+    elseif inst and inst.e then
+      pts[#pts + 1] = { map = inst.e[1], x = inst.e[2], y = inst.e[3], kind = "instance",
+        label = label .. "\nEntrance: " .. inst.n }
+    elseif inst and inst.m then
       local m, x, y = Map.WorldToZone(inst.m, inst.x, inst.y)
       if m then
         pts[#pts + 1] = { map = m, x = x, y = y, kind = "instance",

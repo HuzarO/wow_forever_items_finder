@@ -127,7 +127,10 @@ check("craft reagents", craft.detail[1] == "Reagents: 4x Bolt of Silk, 1x Cached
 check("craft recipe source", craft.detail[2] == "Recipe: Pattern: Sash" and craft.detail[3]:find("Drop: Hogger", 1, true))
 check("craft points at recipe drop", craft.loc and craft.loc.world)
 local boss = ns.GetSources(90003)[1]
-check("boss in instance", boss.kind == "boss" and boss.where == "Barrow Deeps" and boss.loc == nil)
+check("boss in instance", boss.kind == "boss" and boss.where == "Barrow Deeps" and boss.loc.instance == 2900)
+check("boss loot chance + Forever flag", boss.chance == 12.5 and boss.detail[1] == "Added to this boss in WoW: Forever")
+local bpts = ns.Map.SourcePoints(boss)
+check("boss pin at the Forever dungeon entrance", #bpts == 1 and bpts[1].map == 1431 and bpts[1].x == 0.25)
 local dm = ns.GetSources(90004)[1]
 check("instance drop has entrance", dm.where == "The Deadmines" and dm.loc.instance == 36)
 check("world drop", ns.GetSources(90005)[1].kind == "world")
@@ -219,6 +222,36 @@ trackerEv.scripts.OnEvent(trackerEv, "BAG_UPDATE_DELAYED")
 local announced = false
 for _, p in ipairs(printed) do if tostring(p):find("obtained tracked item", 1, true) then announced = true end end
 check("obtained announced", announced)
+
+-------------------------------------------------------------------------------
+-- boss loot learned from the group's loot history, instance entrance
+-------------------------------------------------------------------------------
+GetTime = function() return 100 end
+IsInInstance = function() return false end
+learnFrame.scripts.OnEvent(learnFrame, "ZONE_CHANGED")          -- outdoors at 1429 (0.5, 0.5)
+IsInInstance = function() return true end
+GetInstanceInfo = function() return "Barrow Deeps", "party", 1, "Normal", 5, 0, false, 2900 end
+learnFrame.scripts.OnEvent(learnFrame, "ZONE_CHANGED_NEW_AREA")  -- walked in: entrance remembered
+local drops = { { lootListKey = 1, itemHyperlink = "|cffa335ee|Hitem:90003::::|h[Circlet]|h|r" } }
+C_LootHistory = { GetSortedDropsForEncounter = function() return drops end }
+learnFrame.scripts.OnEvent(learnFrame, "ENCOUNTER_END", 77, "Barrow King", 1, 5, 1)
+learnFrame.scripts.OnEvent(learnFrame, "LOOT_HISTORY_UPDATE_DROP", 77, 1)
+learnFrame.scripts.OnEvent(learnFrame, "LOOT_HISTORY_UPDATE_DROP", 77, 1)  -- same drop again: once
+drops = {}
+learnFrame.scripts.OnEvent(learnFrame, "ENCOUNTER_END", 77, "Barrow King", 1, 5, 1)   -- 2nd kill, no circlet
+learnFrame.scripts.OnEvent(learnFrame, "ENCOUNTER_END", 77, "Barrow King", 1, 5, 0)   -- wipe: not a kill
+IsInInstance = function() return false end
+local circ = ns.GetSources(90003)
+local lb = circ[1]
+check("learned boss first " .. tostring(lb and lb.text), lb and lb.learned and lb.text == "Boss: Barrow King (Barrow Deeps)")
+check("learned boss chance " .. tostring(lb and lb.chance), lb and lb.chance == 50)
+check("learned boss entrance", lb and lb.loc and lb.loc.ui[1][1] == 1429 and lb.where == "Barrow Deeps")
+local bossCount = 0
+for _, x in ipairs(circ) do if x.kind == "boss" then bossCount = bossCount + 1 end end
+check("static boss entry merged into the learned one", bossCount == 1)
+local dbLine = false
+for _, d in ipairs(lb.detail) do if d == "Database chance: 13%" then dbLine = true end end
+check("database chance kept as a detail", dbLine)
 
 -------------------------------------------------------------------------------
 -- Encounter Journal read from the client
