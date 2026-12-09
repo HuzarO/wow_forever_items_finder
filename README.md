@@ -110,25 +110,31 @@ to punkt startowy do dostrojenia.
 
 | Dane | Źródło | Uwagi |
 |---|---|---|
-| Bossowie dungeonów i rajdów (także nowych z Forever), ich loot i wejścia na mapie | Encounter Journal wbudowany w klienta gry (`EJ_*`, `C_EncounterJournal`), czytany przy logowaniu przez `Journal.lua` i zapisywany w SavedVariables | Forever ukrywa okno Dungeon Journal, ale klient nadal udostępnia dane. Bez szans na drop (Journal ich nie ma). `/fif journal` pokazuje, ile wczytał. Blizzard Web API i pliki DB2 klienta (wago.tools) nie mają tych danych. |
-| Dropy z mobów i bossów + szansa, skrzynie, vendorzy, questy, crafting, spawny | [CMaNGOS Classic-DB](https://github.com/cmangos/classic-db) (GPL-3.0) | Dane vanilla 1.12. Forever używa tych samych ID przedmiotów, ale Blizzard mógł zmienić dropy i szanse. Przedmioty o tym samym ID, ale innej nazwie na Forever są pomijane. |
-| Receptury profesji (2495, także nowe z Forever) | Blizzard Game Data API (`static-forever-eu`): `tools/fetch_sources.py` | Składniki według Forever; poziom skilla i przedmiot-receptura z Classic-DB, gdy są. Encounter Journal w API Forever jest pusty (stan 2026-12-09), endpoint creature nie działa, więc bossów nowych instancji API nie podaje. |
-| Nowe przedmioty Forever (nowe moby, vendorzy, questy) | Zapis w grze (`Learn.lua`) | Pojawią się, gdy je spotkasz. |
-| Szanse na drop dla nowej zawartości Forever | brak | Nie ma legalnego, otwartego źródła. Wowhead ma takie dane, ale jego regulamin zabrania scrapowania. |
-| Wejścia do nowych instancji Forever | brak | Znane są tylko wejścia instancji vanilla. |
+| Loot bossów wszystkich dungeonów i rajdów (także nowych z Forever i przedmiotów dodanych przez Forever), szanse, wejścia na mapie | [Dungeon Crawler Forever](https://github.com/perweum/dungeon-crawler-forever) (GPL-3.0; fakty z AtlasLoot Forever), `tools/import_loot.py` | Encounter Journal jest w Forever wyłączony regułą gry (`WRONG_GAME_TYPE`), a Web API i pliki DB2 go nie mają, więc `/fif journal` zawsze pokaże zera. |
+| Szanse na drop zmierzone na Forever (moby, także w dungeonach) | [Forever Drop Tables](https://github.com/valcheffnet/DropTables) (CC BY-SA 4.0, „Forever Drop Tables contributors”) | Zastępują szanse z Classic-DB, gdy zebrano co najmniej 20 lootowanych ciał. W oknie źródeł widać, na ilu ciałach zmierzono. |
+| Dropy z mobów i bossów + szansa, skrzynie, vendorzy, questy, crafting, spawny | [CMaNGOS Classic-DB](https://github.com/cmangos/classic-db) (GPL-3.0) | Dane vanilla 1.12. Przedmioty o tym samym ID, ale innej nazwie na Forever są pomijane. |
+| Receptury profesji (2495, także nowe z Forever) | Blizzard Game Data API (`static-forever-eu`): `tools/fetch_sources.py` | Składniki według Forever; poziom skilla i przedmiot-receptura z Classic-DB, gdy są. |
+| Przedmioty, których Web API nie podaje (większość nowego lootu z bossów Forever i część vanilla) | Klient gry: `ItemCache.lua` czyta je po zalogowaniu (`C_Item`, tooltip) i zapisuje w SavedVariables | Wyszukiwarka i `/item/{id}` API Forever zwracają tylko ok. 7300 przedmiotów. Lista ID do wczytania jest w `ns.ExtraItems`. `/fif items` pokazuje postęp, `/fif items rescan` sprawdza pominięte jeszcze raz. |
+| Loot bossów z Twojej grupy | Zapis w grze (`Learn.lua`, historia lootu grupy) | Zastępuje wpis z bazy i pokazuje własną szansę (ile razy wypadło na ile zabić). |
 
 Odświeżenie danych:
 
 ```bash
 git clone --depth 1 https://github.com/cmangos/classic-db ../classic-db
-python3 tools/fetch_sources.py --probe                     # co API Forever udostępnia
+git clone --depth 1 https://github.com/perweum/dungeon-crawler-forever ../dungeon-crawler-forever
+git clone --depth 1 https://github.com/valcheffnet/DropTables ../DropTables
 python3 tools/fetch_sources.py                             # -> data/sources_api.json
+python3 tools/import_loot.py --dcf ../dungeon-crawler-forever --droptables ../DropTables
+python3 tools/extra_item_ids.py --classicdb ../classic-db/Full_DB/ClassicDB_1_12_1_z2815.sql.gz \
+    --loot data/loot_dcf.json --loot data/droptables.json  # -> data/extra_item_ids.txt
 python3 tools/build_sources.py --classicdb ../classic-db/Full_DB/ClassicDB_1_12_1_z2815.sql.gz \
-    --api data/sources_api.json                            # -> ForeverItemsFinder/Data/Sources.lua
+    --api data/sources_api.json --loot-dcf data/loot_dcf.json --droptables data/droptables.json \
+    --extra-items data/extra_item_ids.txt                  # -> ForeverItemsFinder/Data/Sources.lua
 ```
 
-`Data/Sources.lua` zawiera dane pochodne z Classic-DB, więc jest objęty licencją GPL-3.0
-(`ForeverItemsFinder/Data/LICENSE-classic-db.txt`).
+`Data/Sources.lua` zawiera dane pochodne z Classic-DB i Dungeon Crawler Forever (GPL-3.0) oraz
+szanse z Forever Drop Tables (CC BY-SA 4.0). Szczegóły i wymagane podziękowania:
+`ForeverItemsFinder/Data/LICENSE-data.txt`.
 
 ## Struktura
 
@@ -148,7 +154,8 @@ ForeverItemsFinder/      addon (Lua 5.1)
   MapPins.lua            pinezki na mapie świata, waypointy (Blizzard + TomTom)
   Tracker.lua            śledzenie przedmiotów jak questów
   Learn.lua              zapisywanie dropów, vendorów i nagród z questów na Forever
-  Journal.lua            bossowie, loot i wejścia do instancji z Encounter Journal klienta
+  Journal.lua            Encounter Journal klienta (w Forever wyłączony, zostaje na przyszłość)
+  ItemCache.lua          przedmioty spoza Web API, czytane z klienta gry
   SourcesUI.lua          okno źródeł, tooltipy, Alt-klik, komendy /fif where|track, przyciski w wynikach
   Data/Items.lua         generowana baza przedmiotów
   Data/Sources.lua       generowana baza źródeł

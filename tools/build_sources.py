@@ -148,7 +148,10 @@ class LootResolver:
         return out
 
 
-def from_classicdb(path: str, wanted: dict[int, str]):
+from normalize import INTERNAL_NAME  # noqa: E402
+
+
+def from_classicdb(path: str, wanted: dict[int, str], extra: dict | None = None):
     from classicdb import read_tables
 
     tables = read_tables(path, {
@@ -164,6 +167,18 @@ def from_classicdb(path: str, wanted: dict[int, str]):
     # Only trust the emulator data for ids that still name the same item on Forever.
     same = {i for i, n in wanted.items() if i in item_tpl and _norm_name(item_tpl[i]["name"]) == _norm_name(n)}
     renamed = sorted(i for i in wanted if i in item_tpl and i not in same)
+    # Ids the API does not serve (see --extra-items): trust Classic-DB for its armor and weapons;
+    # the addon checks the name in game before showing them.
+    for i in list(extra or {}):
+        t = item_tpl.get(i)
+        if t is None:
+            continue
+        if (int(t["class"]) in (2, 4) and int(t.get("InventoryType") or 0) > 0
+                and not INTERNAL_NAME.search(t["name"]) and not t["name"].startswith("Deprecated")):
+            extra[i] = t["name"]
+            same.add(i)
+        else:
+            del extra[i]
     print(f"Classic-DB: {len(same)} of {len(wanted)} item ids match by name, "
           f"{len(renamed)} renamed on Forever (skipped), "
           f"{len(wanted) - len(same) - len(renamed)} unknown (new on Forever)", file=sys.stderr)
@@ -539,6 +554,9 @@ def build_lua(data: dict) -> str:
             lines.append(f"do local T = ns.{key}")
             lines.extend(f"T[{i}]={lua_val(tbl[i])}" for i in ids[start:start + 1500])
             lines.append("end")
+    lines.append("-- items the Web API does not serve: loaded from the game client by ItemCache.lua;")
+    lines.append("-- a string is the Classic-DB name the item must still have")
+    lines.append("ns.ExtraItems = " + lua_val(data.get("ExtraItems", {})))
     lines.append("ns.Sources = {}")
     ids = sorted(data["Sources"])
     for start in range(0, len(ids), 1500):
@@ -558,25 +576,35 @@ def main(argv=None):
     p.add_argument("--api", help="data/sources_api.json from fetch_sources.py")
     p.add_argument("--loot-dcf", help="data/loot_dcf.json from import_loot.py")
     p.add_argument("--droptables", help="data/droptables.json from import_loot.py")
+    p.add_argument("--extra-items", help="data/extra_item_ids.txt: ids the API does not serve; their "
+                   "sources are kept and the addon loads the items from the game client")
     p.add_argument("--out", default="ForeverItemsFinder/Data/Sources.lua")
     a = p.parse_args(argv)
     if not a.classicdb and not a.api:
         p.error("give --classicdb and/or --api")
 
     wanted = {it["id"]: it["name"] for it in json.loads(Path(a.items).read_text())["items"]}
+    extra: dict[int, object] = {}
+    if a.extra_items:
+        for line in Path(a.extra_items).read_text().splitlines():
+            line = line.split("#", 1)[0].strip()
+            if line.isdigit() and int(line) not in wanted:
+                extra[int(line)] = True  # True: Forever-only id, name unknown here
     data = {"Sources": defaultdict(list), "SourceNpcs": {}, "SourceObjects": {}, "SourceQuests": {},
             "SourceCrafts": {}, "SourceEncounters": {}, "SourceItemNames": {},
             "info": {"classicdb": "", "api": ""},
             "Instances": {k: {"n": v[0], "raid": v[1], "m": v[2], "x": v[3], "y": v[4]}
                           for k, v in INSTANCES.items()}}
     if a.classicdb:
-        s, npcs, objs, quests, crafts, names = from_classicdb(a.classicdb, wanted)
+        s, npcs, objs, quests, crafts, names = from_classicdb(a.classicdb, wanted, extra)
         for k, v in s.items():
             data["Sources"][k] += v
         data["SourceNpcs"], data["SourceObjects"], data["SourceQuests"] = npcs, objs, quests
         data["SourceCrafts"].update(crafts)
         data["SourceItemNames"].update(names)
         data["info"]["classicdb"] = Path(a.classicdb).name.split(".")[0]
+    known = dict(wanted)
+    wanted = {**wanted, **{i: (n if isinstance(n, str) else "") for i, n in extra.items()}}
     if a.api:
         s, encs, crafts, names = from_api(a.api, wanted)
         for k, v in s.items():
@@ -616,11 +644,16 @@ def main(argv=None):
                 uniq.append(src)
         data["Sources"][k] = uniq
     data["Sources"] = dict(data["Sources"])
+    data["ExtraItems"] = {i: extra[i] for i in sorted(extra) if data["Sources"].get(i)}
+    for i in [i for i in data["Sources"] if i in extra and i not in data["ExtraItems"]]:
+        del data["Sources"][i]
+    wanted = known
     covered = sum(1 for i in wanted if i in data["Sources"])
     data["info"]["items"] = covered
     Path(a.out).write_text(build_lua(data), encoding="utf-8")
     kinds = Counter(s[0] for v in data["Sources"].values() for s in v)
-    print(f"Wrote {a.out}: sources for {covered} of {len(wanted)} items; "
+    print(f"Wrote {a.out}: sources for {covered} of {len(wanted)} items "
+          f"(+{len(data['ExtraItems'])} items to load in game); "
           f"{len(data['SourceNpcs'])} npcs, {len(data['SourceObjects'])} objects, "
           f"{len(data['SourceQuests'])} quests, {len(data['SourceCrafts'])} crafts; kinds {dict(kinds)}",
           file=sys.stderr)

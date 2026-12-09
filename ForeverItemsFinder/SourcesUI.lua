@@ -253,6 +253,15 @@ local function slash(msg, orig)
   elseif cmd == "journal" then
     if ns.Journal then ns.Journal.Report() end
     return true
+  elseif cmd == "items" then
+    if ns.ItemCache then
+      if string.lower(rest or "") == "rescan" and ForeverItemsFinderDB.itemCache then
+        ForeverItemsFinderDB.itemCache.skip = {}
+      end
+      ns.ItemCache.Run(function() ns.ItemCache.Report() end)
+      ns.ItemCache.Report()
+    end
+    return true
   elseif cmd == "learned" then
     say((ns.LearnedStats and ns.LearnedStats() or 0) .. " items have sources learned on Forever")
     return true
