@@ -150,7 +150,7 @@ Paczkę buduje [BigWigsMods packager](https://github.com/BigWigsMods/packager) (
 i wysyła zip na CurseForge oraz jako GitHub Release.
 
 Jednorazowo: założyć projekt na CurseForge, wpisać jego ID w `## X-Curse-Project-ID` w obu plikach TOC
-i dodać sekret repozytorium `CF_API_KEY` (token z <https://legacy.curseforge.com/account/api-tokens>).
+i dodać sekret repozytorium `CF_API_TOKEN` (token z <https://authors.curseforge.com/#/settings/api-tokens>).
 Nowa wersja: dopisać zmiany do `CHANGELOG.md`, potem `git tag v1.0.1 && git push origin v1.0.1`.
 Opis strony projektu jest w `CURSEFORGE.md`.
 

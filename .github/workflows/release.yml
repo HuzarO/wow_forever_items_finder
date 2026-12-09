@@ -1,6 +1,6 @@
 # Builds the addon zip with the BigWigsMods packager and uploads it to CurseForge
 # and to a GitHub release when a version tag (for example v1.0.0) is pushed.
-# Needs the repository secret CF_API_KEY and the CurseForge project id in the TOC
+# Needs the repository secret CF_API_TOKEN and the CurseForge project id in the TOC
 # (## X-Curse-Project-ID). Without them it still builds the GitHub release.
 name: release
 on:
@@ -33,7 +33,7 @@ jobs:
           # -d (no upload) when started by hand, so a manual run only builds the zip
           args: ${{ github.event_name == 'workflow_dispatch' && '-d' || '' }}
         env:
-          CF_API_KEY: ${{ secrets.CF_API_KEY }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/upload-artifact@v4
         with:
