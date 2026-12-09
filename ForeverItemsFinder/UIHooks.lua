@@ -45,7 +45,12 @@ end
 function UI.VisibleHooks(list, id, item)
   local out = {}
   for _, d in ipairs(list) do
-    if not d.isShown or d.isShown(id, item) then out[#out + 1] = d end
+    local show = true
+    if d.isShown then
+      local ok, res = pcall(d.isShown, id, item)
+      show = ok and res and true or false
+    end
+    if show then out[#out + 1] = d end
   end
   return out
 end
