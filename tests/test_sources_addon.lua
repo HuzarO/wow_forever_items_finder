@@ -96,7 +96,7 @@ for _, f in ipairs({ "ForeverItemsFinder/Core.lua", "tests/fixtures/Items.lua", 
                      "ForeverItemsFinder/Classes.lua", "ForeverItemsFinder/Search.lua",
                      "ForeverItemsFinder/Sources.lua", "ForeverItemsFinder/MapPins.lua",
                      "ForeverItemsFinder/Tracker.lua", "ForeverItemsFinder/Learn.lua",
-                     "ForeverItemsFinder/SourcesUI.lua" }) do
+                     "ForeverItemsFinder/Journal.lua", "ForeverItemsFinder/SourcesUI.lua" }) do
   assert(loadfile(f))("ForeverItemsFinder", ns)
 end
 -- a stand-in for the main window's slash handler and the UI registry
@@ -219,6 +219,49 @@ trackerEv.scripts.OnEvent(trackerEv, "BAG_UPDATE_DELAYED")
 local announced = false
 for _, p in ipairs(printed) do if tostring(p):find("obtained tracked item", 1, true) then announced = true end end
 check("obtained announced", announced)
+
+-------------------------------------------------------------------------------
+-- Encounter Journal read from the client
+-------------------------------------------------------------------------------
+local selectedEnc
+local loot = { [50] = { 90006 }, [51] = { 90001 } }
+EJ_GetNumTiers, EJ_GetCurrentTier, EJ_SelectTier = function() return 1 end, function() return 1 end, function() end
+EJ_GetInstanceByIndex = function(i, raid)
+  if i == 1 and not raid then return 900, "Barrow Deeps", "", 0, 0, 0, 0, 0, "", 0, 2900 end
+end
+EJ_SelectInstance = function() end
+EJ_GetEncounterInfoByIndex = function(e)
+  if e == 1 then return "Barrow King", "", 50 end
+  if e == 2 then return "Hogger", "", 51 end
+end
+EJ_SelectEncounter = function(id) selectedEnc = id end
+EJ_GetNumLoot = function() return #(loot[selectedEnc] or {}) end
+C_EncounterJournal = {
+  GetLootInfoByIndex = function(i) return { itemID = loot[selectedEnc][i] } end,
+  GetDungeonEntrancesForMap = function(m)
+    if m == 1429 then return { { journalInstanceID = 900, position = CreateVector2D(0.3, 0.7) } } end
+  end,
+}
+C_Map.GetMapChildrenInfo = function() return { { mapID = 1429 } } end
+GetBuildInfo = function() return "1.60.1", "71309" end
+check("journal api detected", ns.Journal.Available())
+local J = ns.Journal.Ensure(true)
+check("journal scanned " .. tostring(J.itemCount), J.itemCount == 2 and J.instances[900].map == 2900)
+check("entrance found", J.entrances[900] and J.entrances[900][1] == 1429)
+local blade = ns.GetSources(90006)
+local jb
+for _, x in ipairs(blade) do if x.journal then jb = x end end
+check("journal boss source", jb and jb.text == "Boss: Barrow King (Barrow Deeps)" and jb.where == "Barrow Deeps")
+local bp = ns.Map.SourcePoints(jb)
+check("boss pin at entrance", #bp == 1 and bp[1].map == 1429 and bp[1].x == 0.3)
+local hoodSources = ns.GetSources(90001)
+local journalDup, hogger = false, nil
+for _, x in ipairs(hoodSources) do
+  if x.journal then journalDup = true end
+  if x.kind == "drop" and x.npc == 448 then hogger = x end
+end
+check("journal boss merged into classic drop", not journalDup and hogger and hogger.where == "Barrow Deeps" and hogger.chance == 12.5)
+check("cached per build", ns.Journal.Ensure() == J)
 
 print = print_
 print(string.format("%d/%d checks passed", count - failures, count))

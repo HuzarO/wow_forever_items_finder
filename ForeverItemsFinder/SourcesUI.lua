@@ -158,8 +158,8 @@ function ns.ShowSourcesWindow(itemId)
     win.empty:Hide()
   end
   local info = ns.SourceInfo or {}
-  win.footer:SetText("Chances: CMaNGOS Classic-DB (vanilla 1.12), may differ on Forever." ..
-    ((info.api or "") ~= "" and "  Recipes: Blizzard API (Forever)." or ""))
+  win.footer:SetText("Bosses: game Encounter Journal. Chances: CMaNGOS Classic-DB (vanilla 1.12), may differ on Forever." ..
+    ((info.api or "") ~= "" and "  Recipes: Blizzard API." or ""))
   win:SetHeight(-y + 30)
   win:Show()
 end
@@ -249,6 +249,9 @@ local function slash(msg, orig)
   elseif cmd == "tooltip" then
     ForeverItemsFinderDB.tooltipSources = not (ForeverItemsFinderDB.tooltipSources ~= false)
     say("sources in item tooltips " .. (ForeverItemsFinderDB.tooltipSources and "on" or "off"))
+    return true
+  elseif cmd == "journal" then
+    if ns.Journal then ns.Journal.Report() end
     return true
   elseif cmd == "learned" then
     say((ns.LearnedStats and ns.LearnedStats() or 0) .. " items have sources learned on Forever")

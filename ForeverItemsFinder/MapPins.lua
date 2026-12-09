@@ -81,7 +81,18 @@ function Map.SourcePoints(src)
     end
   elseif loc.instance then
     local inst = ns.Instances and ns.Instances[loc.instance]
-    if inst then
+    -- the game's own entrance position, when the Encounter Journal knows this instance
+    local J = ForeverItemsFinderDB and ForeverItemsFinderDB.journal
+    local jEntrance
+    if J and J.instances and J.entrances then
+      for jid, ji in pairs(J.instances) do
+        if ji.map == loc.instance and J.entrances[jid] then jEntrance = J.entrances[jid]; break end
+      end
+    end
+    if jEntrance then
+      pts[#pts + 1] = { map = jEntrance[1], x = jEntrance[2], y = jEntrance[3], kind = "instance",
+        label = label .. "\nEntrance: " .. (inst and inst.n or "instance") }
+    elseif inst then
       local m, x, y = Map.WorldToZone(inst.m, inst.x, inst.y)
       if m then
         pts[#pts + 1] = { map = m, x = x, y = y, kind = "instance",

@@ -110,6 +110,7 @@ to punkt startowy do dostrojenia.
 
 | Dane | Źródło | Uwagi |
 |---|---|---|
+| Bossowie dungeonów i rajdów (także nowych z Forever), ich loot i wejścia na mapie | Encounter Journal wbudowany w klienta gry (`EJ_*`, `C_EncounterJournal`), czytany przy logowaniu przez `Journal.lua` i zapisywany w SavedVariables | Forever ukrywa okno Dungeon Journal, ale klient nadal udostępnia dane. Bez szans na drop (Journal ich nie ma). `/fif journal` pokazuje, ile wczytał. Blizzard Web API i pliki DB2 klienta (wago.tools) nie mają tych danych. |
 | Dropy z mobów i bossów + szansa, skrzynie, vendorzy, questy, crafting, spawny | [CMaNGOS Classic-DB](https://github.com/cmangos/classic-db) (GPL-3.0) | Dane vanilla 1.12. Forever używa tych samych ID przedmiotów, ale Blizzard mógł zmienić dropy i szanse. Przedmioty o tym samym ID, ale innej nazwie na Forever są pomijane. |
 | Receptury profesji (2495, także nowe z Forever) | Blizzard Game Data API (`static-forever-eu`): `tools/fetch_sources.py` | Składniki według Forever; poziom skilla i przedmiot-receptura z Classic-DB, gdy są. Encounter Journal w API Forever jest pusty (stan 2026-12-09), endpoint creature nie działa, więc bossów nowych instancji API nie podaje. |
 | Nowe przedmioty Forever (nowe moby, vendorzy, questy) | Zapis w grze (`Learn.lua`) | Pojawią się, gdy je spotkasz. |
@@ -147,6 +148,7 @@ ForeverItemsFinder/      addon (Lua 5.1)
   MapPins.lua            pinezki na mapie świata, waypointy (Blizzard + TomTom)
   Tracker.lua            śledzenie przedmiotów jak questów
   Learn.lua              zapisywanie dropów, vendorów i nagród z questów na Forever
+  Journal.lua            bossowie, loot i wejścia do instancji z Encounter Journal klienta
   SourcesUI.lua          okno źródeł, tooltipy, Alt-klik, komendy /fif where|track, przyciski w wynikach
   Data/Items.lua         generowana baza przedmiotów
   Data/Sources.lua       generowana baza źródeł
