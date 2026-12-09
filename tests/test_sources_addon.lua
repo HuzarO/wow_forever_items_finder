@@ -301,7 +301,14 @@ check("cached per build", ns.Journal.Ensure() == J)
 -- items the Web API does not serve, read from the game client
 --------------------------------------------------------------------------------
 ns.ExtraItems = { [95001] = true, [95002] = "Old Classic Name", [95003] = true, [95004] = true }
-local loaded = {}
+local loaded, requested, timers = {}, {}, {}
+local clock = 200
+GetTime = function() return clock end
+C_Timer = { After = function(_, fn) timers[#timers + 1] = fn end }
+local function runTimers()
+  local t = timers; timers = {}
+  for _, fn in ipairs(t) do fn() end
+end
 C_Item = {
   GetItemInfo = function(id)
     if id == 95001 then
@@ -315,7 +322,7 @@ C_Item = {
       return "Late Ring", "link95004", 3, 18, 13, "Armor", "Misc", 1, "INVTYPE_FINGER", 0, 0, 4, 0
     end
   end,
-  RequestLoadItemDataByID = function(id) loaded[id] = true end,
+  RequestLoadItemDataByID = function(id) requested[id] = (requested[id] or 0) + 1 end,
   GetItemStats = function(link)
     if link == "link95001" then return { ITEM_MOD_STRENGTH_SHORT = 12, ITEM_MOD_DAMAGE_PER_SECOND_SHORT = 25.5 } end
     return { ITEM_MOD_STAMINA_SHORT = 3 }
@@ -327,16 +334,30 @@ C_TooltipInfo = { GetItemByID = function(id)
     { leftText = "Equip: Increases damage done by Shadow spells and effects by up to 7." },
     { leftText = "Equip: Improves your chance to hit by 1%." } } }
 end }
+ns.ExtraItems[95005] = true   -- the server answers: no such item
 local doneAdded
 ns.ItemCache.Run(function(added) doneAdded = added end)
+check("unknown items requested", requested[95004] == 1 and requested[95005] == 1 and ns.ItemCache.Running() == 2)
+ns.ItemCache.OnItemInfo(95005, false)
+loaded[95004] = true
+ns.ItemCache.OnItemInfo(95004, true)
+runTimers()
 local th = ns.Items[95001]
 check("client item read " .. tostring(doneAdded), doneAdded == 2 and th and th.sl == "TWOHWEAPON" and th.c == 2 and th.sc == 5)
 check("client item stats", th and th.s.strength == 12 and th.s.dps == 25.5 and th.s.spell_damage_shadow == 7 and th.s.hit == 1)
 check("client weapon damage", th and th.w.min == 40 and th.w.max == 62 and th.w.speed == 2)
 check("renamed classic id skipped", ns.Items[95002] == nil and ForeverItemsFinderDB.itemCache.skip[95002])
 check("non-equipment skipped", ns.Items[95003] == nil and ForeverItemsFinderDB.itemCache.skip[95003])
-check("item loaded on a later pass", ns.Items[95004] and ns.Items[95004].sl == "FINGER")
+check("item loaded when the server answers", ns.Items[95004] and ns.Items[95004].sl == "FINGER")
+check("missing item skipped", ForeverItemsFinderDB.itemCache.skip[95005] and not ns.ItemCache.Running())
 check("nothing pending", #ns.ItemCache.Pending() == 0)
+-- an item the server never answers is re-requested, then given up for the session
+ns.ExtraItems[95006] = true
+local given
+ns.ItemCache.Run(function(_, g) given = g end)
+for _ = 1, 4 do clock = clock + 7; runTimers() end
+check("unanswered item retried then given up " .. tostring(given), requested[95006] == 3 and given == 1)
+C_Timer = nil
 check("effect parser: spell power", ns.ItemCache.ParseEffect(
   "Equip: Increases damage and healing done by magical spells and effects by up to 21.").healing == 21)
 check("effect parser: magical damage", ns.ItemCache.ParseEffect(

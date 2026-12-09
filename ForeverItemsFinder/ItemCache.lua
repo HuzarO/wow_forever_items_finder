@@ -8,9 +8,10 @@ local _, ns = ...
 local Cache = {}
 ns.ItemCache = Cache
 
-local BATCH = 40          -- items requested per step
-local STEP = 0.25         -- seconds between steps
-local MAX_PASSES = 4      -- items still unknown after this many passes are given up for this session
+local IN_FLIGHT = 25      -- item requests waiting for the server at once (it throttles bursts)
+local TICK = 0.2          -- seconds between queue checks
+local TIMEOUT = 6         -- seconds before an unanswered request is sent again
+local MAX_TRIES = 3       -- unanswered this often: given up for this session
 
 -- C_Item.GetItemStats keys -> our stat keys
 local STAT_KEYS = {
@@ -178,48 +179,94 @@ function Cache.Pending()
   return list
 end
 
-local running = false
---- Read the pending items in small batches; onDone(added) when finished.
-function Cache.Run(onDone)
-  if running then return end
+-- Event-driven loader: keeps a few requests in flight, finishes an item when the client
+-- answers (GET_ITEM_INFO_RECEIVED), and skips ids the server says do not exist.
+local run          -- current run state, nil when idle
+local now = function() return GetTime and GetTime() or os.time() end
+
+local function finish(id, item)
   local c = store()
+  if item then
+    c.items[id] = item
+    if ns.Items and not ns.Items[id] then ns.Items[id] = item end
+    run.added = run.added + 1
+  else
+    c.skip[id] = true
+    run.skipped = run.skipped + 1
+  end
+  run.waiting[id] = nil
+end
+
+local function try(id)
+  local ok, item = pcall(Cache.Read, id, ns.ExtraItems[id])
+  if ok and item ~= nil then finish(id, item) return true end
+  if not ok then finish(id, false) return true end
+  return false
+end
+
+function Cache.OnItemInfo(id, success)
+  if not (run and id and run.waiting[id]) then return end
+  if success == false then finish(id, false) return end
+  if not try(id) then run.waiting[id].at = now() end  -- answered but not readable yet: wait again
+end
+
+local function done()
+  local r = run
+  run = nil
+  if ns.UI and ns.UI.Refresh then pcall(ns.UI.Refresh) end
+  if r.onDone then r.onDone(r.added, r.given) end
+end
+
+local function tick()
+  if not run then return end
+  local t = now()
+  local inFlight = 0
+  for id, w in pairs(run.waiting) do
+    if t - w.at >= TIMEOUT then
+      if not try(id) then
+        if w.tries >= MAX_TRIES then
+          run.waiting[id] = nil
+          run.given = run.given + 1
+        else
+          w.tries, w.at = w.tries + 1, t
+          if C_Item and C_Item.RequestLoadItemDataByID then pcall(C_Item.RequestLoadItemDataByID, id) end
+          inFlight = inFlight + 1
+        end
+      end
+    else
+      inFlight = inFlight + 1
+    end
+  end
+  while inFlight < IN_FLIGHT and run.idx <= #run.queue do
+    local id = run.queue[run.idx]
+    run.idx = run.idx + 1
+    if not try(id) then
+      run.waiting[id] = { at = t, tries = 1 }
+      if C_Item and C_Item.RequestLoadItemDataByID then pcall(C_Item.RequestLoadItemDataByID, id) end
+      inFlight = inFlight + 1
+    end
+  end
+  if run.idx > #run.queue and not next(run.waiting) then return done() end
+  if C_Timer and C_Timer.After then C_Timer.After(TICK, tick) end
+end
+
+--- Read the pending items from the client; onDone(added, givenUp) when finished.
+function Cache.Run(onDone)
+  if run then return end
   local queue = Cache.Pending()
   if #queue == 0 then
-    if onDone then onDone(0) end
+    if onDone then onDone(0, 0) end
     return
   end
-  running = true
-  local added, pass, idx, retry = 0, 1, 1, {}
-  local function step()
-    for _ = 1, BATCH do
-      local id = queue[idx]
-      if not id then break end
-      idx = idx + 1
-      local ok, item = pcall(Cache.Read, id, ns.ExtraItems[id])
-      if ok and item then
-        c.items[id] = item
-        if ns.Items and not ns.Items[id] then ns.Items[id] = item end
-        added = added + 1
-      elseif ok and item == false then
-        c.skip[id] = true
-      else
-        if C_Item and C_Item.RequestLoadItemDataByID then pcall(C_Item.RequestLoadItemDataByID, id) end
-        retry[#retry + 1] = id
-      end
-    end
-    if idx > #queue then
-      if #retry > 0 and pass < MAX_PASSES then
-        queue, retry, idx, pass = retry, {}, 1, pass + 1
-      else
-        running = false
-        if ns.UI and ns.UI.Refresh then pcall(ns.UI.Refresh) end
-        if onDone then onDone(added, #retry) end
-        return
-      end
-    end
-    if C_Timer and C_Timer.After then C_Timer.After(STEP, step) else step() end
-  end
-  step()
+  run = { queue = queue, idx = 1, waiting = {}, added = 0, skipped = 0, given = 0, onDone = onDone }
+  tick()
+end
+
+function Cache.Running()
+  if not run then return nil end
+  local w = 0
+  for _ in pairs(run.waiting) do w = w + 1 end
+  return #run.queue - run.idx + 1 + w
 end
 
 function Cache.Report()
@@ -229,12 +276,14 @@ function Cache.Report()
   for _ in pairs(c.skip) do ns_ = ns_ + 1 end
   print(string.format("|cff33ff99ForeverItemsFinder|r: %d items read from the game client " ..
     "(not in Blizzard's web API), %d ids skipped (not armor/weapons or not on Forever), %d still pending.",
-    ni, ns_, #Cache.Pending()))
+    ni, ns_, #Cache.Pending()) .. (run and " Still reading..." or ""))
 end
 
 local ev = CreateFrame("Frame")
 ev:RegisterEvent("PLAYER_LOGIN")
-ev:SetScript("OnEvent", function()
+ev:RegisterEvent("GET_ITEM_INFO_RECEIVED")
+ev:SetScript("OnEvent", function(_, event, id, success)
+  if event == "GET_ITEM_INFO_RECEIVED" then return Cache.OnItemInfo(id, success) end
   Cache.Apply()
   local function go()
     Cache.Run(function(added)
