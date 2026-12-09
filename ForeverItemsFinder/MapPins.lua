@@ -166,7 +166,7 @@ function Map.SetWaypoint(p, title)
     end
   end
   local name = Map.MapName(p.map) or "?"
-  print(string.format("|cff33ff99Gearscout|r: waypoint %s %.1f, %.1f%s", name, p.x * 100, p.y * 100,
+  print(string.format("|cff33ff99Gearscout Forever|r: waypoint %s %.1f, %.1f%s", name, p.x * 100, p.y * 100,
     done and "" or " (no waypoint API, open the map to see the pin)"))
   return done
 end
@@ -290,7 +290,7 @@ function Map.ShowItem(itemId, onlySource)
   end
   Map.SetLayer("focus", entries)
   if #all == 0 then
-    print("|cff33ff99Gearscout|r: no map location known for " .. title)
+    print("|cff33ff99Gearscout Forever|r: no map location known for " .. title)
     return false
   end
   local target = Map.NearestPoint(all)

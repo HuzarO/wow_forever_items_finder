@@ -2,7 +2,7 @@
 -- slash commands and hooks into the main window (through ns.UI when it exists).
 local _, ns = ...
 
-local function say(msg) print("|cff33ff99Gearscout|r: " .. msg) end
+local function say(msg) print("|cff33ff99Gearscout Forever|r: " .. msg) end
 
 local KIND_COLOR = {
   boss = "ff8040", drop = "ffd100", object = "ffd100", world = "bbbbbb", vendor = "40c0ff",

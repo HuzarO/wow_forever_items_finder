@@ -1,16 +1,16 @@
-# Gearscout
+# Gearscout Forever
 
-Gearscout is an item finder for WoW: Forever. Type part of a name or the stats you want, and it lists every matching armor piece and weapon in the game, including the new items Forever added.
+Gearscout Forever is an item finder for WoW: Forever. Type part of a name or the stats you want, and it lists every matching armor piece and weapon in the game, including the new items Forever added.
 
-Say you are a priest at level 42 and want a better helm with shadow damage. Open Gearscout with /fif, pick Head, set a minimum for shadow damage and you get the list sorted by what suits your spec. Click an item and you see its stats, who drops it, how often, and whether a vendor or a quest gives it instead.
+Say you are a priest at level 42 and want a better helm with shadow damage. Open Gearscout Forever with /fif, pick Head, set a minimum for shadow damage and you get the list sorted by what suits your spec. Click an item and you see its stats, who drops it, how often, and whether a vendor or a quest gives it instead.
 
 The Best gear tab does the work for you. Choose a class, spec and level, or just use your own character, and it picks the strongest items for every slot. It knows which armor types and weapons your class can wear at that level.
 
-When you know what you want, Gearscout shows you where to go. It opens the world map at the boss, the mob spawns or the instance entrance and can set a waypoint (TomTom works too). Track an item and it stays in a small list on screen with pins on the map until it drops. Item tooltips everywhere in the game also show where that item comes from.
+When you know what you want, Gearscout Forever shows you where to go. It opens the world map at the boss, the mob spawns or the instance entrance and can set a waypoint (TomTom works too). Track an item and it stays in a small list on screen with pins on the map until it drops. Item tooltips everywhere in the game also show where that item comes from.
 
-Forever changed a lot of loot, so Gearscout keeps learning while you play. Drops you loot, vendors you visit and quest rewards you see are saved on your computer and fill in what the bundled data does not know yet.
+Forever changed a lot of loot, so Gearscout Forever keeps learning while you play. Drops you loot, vendors you visit and quest rewards you see are saved on your computer and fill in what the bundled data does not know yet.
 
-The Gearscout button on the minimap opens the window with a left click and the options with a right click. Drag it to move it, or hide it in the options. It also appears in Titan Panel, ChocolateBar and other broker displays.
+The Gearscout Forever button on the minimap opens the window with a left click and the options with a right click. Drag it to move it, or hide it in the options. It also appears in Titan Panel, ChocolateBar and other broker displays.
 
 ## Commands
 
@@ -41,4 +41,4 @@ Thank you to everyone behind these projects.
 
 ## License
 
-Gearscout is free software under the GNU General Public License 3.0 or later. The drop chances adapted from Forever Drop Tables are also shared under CC BY SA 4.0. The details are in Data/LICENSE-data.txt inside the addon. Source code and bug reports: https://github.com/HuzarO/wow_forever_items_finder
+Gearscout Forever is free software under the GNU General Public License 3.0 or later. The drop chances adapted from Forever Drop Tables are also shared under CC BY SA 4.0. The details are in Data/LICENSE-data.txt inside the addon. Source code and bug reports: https://github.com/HuzarO/wow_forever_items_finder

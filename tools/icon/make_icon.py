@@ -1,4 +1,4 @@
-# Draws the Gearscout icon (original art): media/logo PNGs with a frame and the 64x64 in-game Icon.tga.
+# Draws the Gearscout Forever icon (original art): media/logo PNGs with a frame and the 64x64 in-game Icon.tga.
 # Usage: python3 tools/icon/make_icon.py <output folder>   (needs Pillow)
 import math, sys
 from PIL import Image, ImageDraw, ImageFilter
