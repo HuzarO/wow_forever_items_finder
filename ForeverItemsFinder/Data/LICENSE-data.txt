@@ -1,0 +1,20 @@
+Third-party data in Data/Sources.lua
+====================================
+
+1. CMaNGOS Classic-DB (https://github.com/cmangos/classic-db), GPL-3.0.
+   Vanilla drops, vendors, quests, crafting and spawn positions. See LICENSE-classic-db.txt.
+
+2. Dungeon Crawler Forever (https://github.com/perweum/dungeon-crawler-forever), GPL-3.0-or-later.
+   Boss loot tables of the WoW: Forever dungeons and raids, Forever additions, drop chances and
+   instance entrance positions (facts only: ids, names, numbers). Its loot facts come from
+   AtlasLoot Forever by sliccer (GPL-2.0).
+
+3. Forever Drop Tables contributors, https://github.com/valcheffnet/DropTables
+   Drop chances measured on WoW: Forever, mob names, levels and where they were killed.
+   Licensed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0),
+   https://creativecommons.org/licenses/by-sa/4.0/. The measured chances in Data/Sources.lua
+   (drop sources carrying a corpse count) are an adaptation and are shared under CC BY-SA 4.0
+   as well. Drop Tables' data includes counts from Blackthornes Farmer (MIT, Copyright (c) 2026
+   Blackthornes), EG Link (CC BY 4.0, Efficient Games) and Everloot players (CC BY-SA 4.0).
+
+The data JSON files in data/ (loot_dcf.json, droptables.json) carry the same licences as above.

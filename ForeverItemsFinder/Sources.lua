@@ -29,6 +29,7 @@ ns.SourceItemName = itemName
 
 -- Location of a static creature/object record: world points or an instance.
 local function staticLoc(rec)
+  if rec and rec.u then return { ui = rec.u } end  -- measured on Forever: {uiMapID, x, y}
   if not rec or not rec.m then return nil end
   if rec.p then return { world = { m = rec.m, p = rec.p } } end
   return { instance = rec.m }
@@ -39,8 +40,15 @@ local function instanceName(m)
   return i and i.n
 end
 
+local function learnedInstance(rec)
+  local L = ForeverItemsFinderDB and ForeverItemsFinderDB.learned
+  return rec and rec.inst and L and L.instances and L.instances[rec.inst]
+end
+
 local function learnedLoc(rec, static)
   if rec and rec.pts and #rec.pts > 0 then return { ui = rec.pts } end
+  local inst = learnedInstance(rec)
+  if inst and inst.entrance then return { ui = { inst.entrance } } end
   return staticLoc(static)
 end
 
@@ -75,10 +83,22 @@ function ns.GetSources(itemId, depth)
         local npc = L.npcs and L.npcs[s.id] or {}
         local loots = npc.loots or 0
         local chance = loots > 0 and math.min(100, 100 * (s.c or 0) / loots) or nil
+        local inst = learnedInstance(npc)
         out[#out + 1] = { kind = "drop", learned = true, npc = s.id, chance = chance, seen = s.c,
-          text = "Drop: " .. npcName(npc, s.id),
+          text = "Drop: " .. npcName(npc, s.id), where = inst and inst.n, bossName = string.lower(npcName(npc, s.id)),
           detail = { string.format("Seen %d time(s) in %d loot(s) of this NPC", s.c or 0, loots) },
           loc = learnedLoc(npc, ns.SourceNpcs and ns.SourceNpcs[s.id]) }
+      elseif s.k == "e" then
+        local enc = L.encounters and L.encounters[s.id] or {}
+        local inst = enc.inst and L.instances and L.instances[enc.inst]
+        local kills = enc.kills or 0
+        out[#out + 1] = { kind = "boss", learned = true, encounter = s.id,
+          chance = kills > 0 and math.min(100, 100 * (s.c or 0) / kills) or nil,
+          text = "Boss: " .. (enc.n or ("encounter " .. s.id)) .. " (" .. ((inst and inst.n) or "?") ..
+            ((inst and inst.raid) and ", raid" or "") .. ")",
+          where = inst and inst.n, bossName = string.lower(enc.n or ""), learnedBoss = true,
+          detail = { string.format("Dropped %d time(s) in %d kill(s) you were in (whole group's loot)", s.c or 0, kills) },
+          loc = inst and inst.entrance and { ui = { inst.entrance } } or nil }
       elseif s.k == "o" then
         local obj = L.objects and L.objects[s.id] or {}
         out[#out + 1] = { kind = "object", learned = true, text = "Container: " .. (obj.n or ("object " .. s.id)),
@@ -127,14 +147,16 @@ function ns.GetSources(itemId, depth)
       if dup then
         if k == "d" and s[3] then
           dup.detail = dup.detail or {}
-          dup.detail[#dup.detail + 1] = "Classic database chance: " .. fmtChance(s[3])
+          dup.detail[#dup.detail + 1] = "Database chance: " .. fmtChance(s[3])
         end
       elseif k == "d" then
         local npc = ns.SourceNpcs[s[2]] or {}
-        local bits = { levels(npc.l) }
+        local bits = {}
+        if npc.l then bits[1] = levels(npc.l) end
         if npc.r and RANKS[npc.r] then bits[#bits + 1] = RANKS[npc.r] end
         out[#out + 1] = { kind = "drop", npc = s[2], chance = s[3],
-          text = "Drop: " .. (npc.n or ("NPC " .. s[2])) .. " (" .. table.concat(bits, " ") .. ")",
+          text = "Drop: " .. (npc.n or ("NPC " .. s[2])) .. (#bits > 0 and (" (" .. table.concat(bits, " ") .. ")") or ""),
+          detail = s[4] and { string.format("Chance measured on WoW: Forever over %d looted corpses (Forever Drop Tables)", s[4]) } or nil,
           where = npc.m and instanceName(npc.m), loc = staticLoc(npc) }
       elseif k == "o" then
         local obj = ns.SourceObjects[s[2]] or {}
@@ -194,8 +216,12 @@ function ns.GetSources(itemId, depth)
       elseif k == "b" then
         local e = ns.SourceEncounters[s[2]] or {}
         local m = e.m and ns.Instances and ns.Instances[e.m]
-        out[#out + 1] = { kind = "boss", text = "Boss: " .. (e.n or "?") .. " (" .. (e.i or "?") ..
-          (e.raid and ", raid" or "") .. ")", where = e.i, loc = m and { instance = e.m } or nil }
+        local detail = {}
+        if s[4] == 1 then detail[#detail + 1] = "Added to this boss in WoW: Forever" end
+        out[#out + 1] = { kind = "boss", chance = (s[3] and s[3] > 0) and s[3] or nil,
+          text = "Boss: " .. (e.n or "?") .. " (" .. (e.i or "?") .. (e.raid and ", raid" or "") .. ")",
+          where = e.i, bossName = string.lower(e.n or ""), detail = detail,
+          loc = m and { instance = e.m } or nil }
       end
     end
   end
@@ -215,6 +241,30 @@ function ns.GetSources(itemId, depth)
     end
     for _, o in ipairs(out) do
       if not (o.journal and matched[o.bossName]) then keep[#keep + 1] = o end
+    end
+    out = keep
+  end
+  -- A boss learned from the group's loot history replaces both your own corpse loot of
+  -- the same NPC and the Classic-DB entry (whose chance is kept as a detail line).
+  local learnedBoss = {}
+  for _, o in ipairs(out) do if o.learnedBoss and o.bossName ~= "" then learnedBoss[o.bossName] = o end end
+  if next(learnedBoss) then
+    local keep = {}
+    for _, o in ipairs(out) do
+      local name = o.bossName
+      if not name and o.kind == "drop" and o.npc and not o.learned then
+        local npc = ns.SourceNpcs and ns.SourceNpcs[o.npc]
+        name = npc and string.lower(npc.n or "")
+      end
+      local lb = name and not o.learnedBoss and learnedBoss[name]
+      if lb then
+        if not o.learned and o.chance then
+          lb.detail[#lb.detail + 1] = "Database chance: " .. fmtChance(o.chance)
+        end
+        if not lb.loc then lb.loc = o.loc end
+      else
+        keep[#keep + 1] = o
+      end
     end
     out = keep
   end

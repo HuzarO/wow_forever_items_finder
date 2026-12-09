@@ -96,7 +96,8 @@ for _, f in ipairs({ "ForeverItemsFinder/Core.lua", "tests/fixtures/Items.lua", 
                      "ForeverItemsFinder/Classes.lua", "ForeverItemsFinder/Search.lua",
                      "ForeverItemsFinder/Sources.lua", "ForeverItemsFinder/MapPins.lua",
                      "ForeverItemsFinder/Tracker.lua", "ForeverItemsFinder/Learn.lua",
-                     "ForeverItemsFinder/Journal.lua", "ForeverItemsFinder/SourcesUI.lua" }) do
+                     "ForeverItemsFinder/Journal.lua", "ForeverItemsFinder/ItemCache.lua",
+                     "ForeverItemsFinder/SourcesUI.lua" }) do
   assert(loadfile(f))("ForeverItemsFinder", ns)
 end
 -- a stand-in for the main window's slash handler and the UI registry
@@ -127,7 +128,10 @@ check("craft reagents", craft.detail[1] == "Reagents: 4x Bolt of Silk, 1x Cached
 check("craft recipe source", craft.detail[2] == "Recipe: Pattern: Sash" and craft.detail[3]:find("Drop: Hogger", 1, true))
 check("craft points at recipe drop", craft.loc and craft.loc.world)
 local boss = ns.GetSources(90003)[1]
-check("boss in instance", boss.kind == "boss" and boss.where == "Barrow Deeps" and boss.loc == nil)
+check("boss in instance", boss.kind == "boss" and boss.where == "Barrow Deeps" and boss.loc.instance == 2900)
+check("boss loot chance + Forever flag", boss.chance == 12.5 and boss.detail[1] == "Added to this boss in WoW: Forever")
+local bpts = ns.Map.SourcePoints(boss)
+check("boss pin at the Forever dungeon entrance", #bpts == 1 and bpts[1].map == 1431 and bpts[1].x == 0.25)
 local dm = ns.GetSources(90004)[1]
 check("instance drop has entrance", dm.where == "The Deadmines" and dm.loc.instance == 36)
 check("world drop", ns.GetSources(90005)[1].kind == "world")
@@ -221,6 +225,36 @@ for _, p in ipairs(printed) do if tostring(p):find("obtained tracked item", 1, t
 check("obtained announced", announced)
 
 -------------------------------------------------------------------------------
+-- boss loot learned from the group's loot history, instance entrance
+-------------------------------------------------------------------------------
+GetTime = function() return 100 end
+IsInInstance = function() return false end
+learnFrame.scripts.OnEvent(learnFrame, "ZONE_CHANGED")          -- outdoors at 1429 (0.5, 0.5)
+IsInInstance = function() return true end
+GetInstanceInfo = function() return "Barrow Deeps", "party", 1, "Normal", 5, 0, false, 2900 end
+learnFrame.scripts.OnEvent(learnFrame, "ZONE_CHANGED_NEW_AREA")  -- walked in: entrance remembered
+local drops = { { lootListKey = 1, itemHyperlink = "|cffa335ee|Hitem:90003::::|h[Circlet]|h|r" } }
+C_LootHistory = { GetSortedDropsForEncounter = function() return drops end }
+learnFrame.scripts.OnEvent(learnFrame, "ENCOUNTER_END", 77, "Barrow King", 1, 5, 1)
+learnFrame.scripts.OnEvent(learnFrame, "LOOT_HISTORY_UPDATE_DROP", 77, 1)
+learnFrame.scripts.OnEvent(learnFrame, "LOOT_HISTORY_UPDATE_DROP", 77, 1)  -- same drop again: once
+drops = {}
+learnFrame.scripts.OnEvent(learnFrame, "ENCOUNTER_END", 77, "Barrow King", 1, 5, 1)   -- 2nd kill, no circlet
+learnFrame.scripts.OnEvent(learnFrame, "ENCOUNTER_END", 77, "Barrow King", 1, 5, 0)   -- wipe: not a kill
+IsInInstance = function() return false end
+local circ = ns.GetSources(90003)
+local lb = circ[1]
+check("learned boss first " .. tostring(lb and lb.text), lb and lb.learned and lb.text == "Boss: Barrow King (Barrow Deeps)")
+check("learned boss chance " .. tostring(lb and lb.chance), lb and lb.chance == 50)
+check("learned boss entrance", lb and lb.loc and lb.loc.ui[1][1] == 1429 and lb.where == "Barrow Deeps")
+local bossCount = 0
+for _, x in ipairs(circ) do if x.kind == "boss" then bossCount = bossCount + 1 end end
+check("static boss entry merged into the learned one", bossCount == 1)
+local dbLine = false
+for _, d in ipairs(lb.detail) do if d == "Database chance: 13%" then dbLine = true end end
+check("database chance kept as a detail", dbLine)
+
+-------------------------------------------------------------------------------
 -- Encounter Journal read from the client
 -------------------------------------------------------------------------------
 local selectedEnc
@@ -262,6 +296,51 @@ for _, x in ipairs(hoodSources) do
 end
 check("journal boss merged into classic drop", not journalDup and hogger and hogger.where == "Barrow Deeps" and hogger.chance == 12.5)
 check("cached per build", ns.Journal.Ensure() == J)
+
+--------------------------------------------------------------------------------
+-- items the Web API does not serve, read from the game client
+--------------------------------------------------------------------------------
+ns.ExtraItems = { [95001] = true, [95002] = "Old Classic Name", [95003] = true, [95004] = true }
+local loaded = {}
+C_Item = {
+  GetItemInfo = function(id)
+    if id == 95001 then
+      return "Thane's Warhammer", "link95001", 4, 20, 15, "Weapon", "Two-Handed Maces", 1, "INVTYPE_2HWEAPON",
+        0, 0, 2, 5
+    elseif id == 95002 then
+      return "Renamed On Forever", "link95002", 2, 10, 5, "Armor", "Cloth", 1, "INVTYPE_HEAD", 0, 0, 4, 1
+    elseif id == 95003 then
+      return "Linen Cloth", "link95003", 1, 5, 0, "Trade Goods", "Cloth", 20, "", 0, 0, 7, 5
+    elseif id == 95004 and loaded[95004] then
+      return "Late Ring", "link95004", 3, 18, 13, "Armor", "Misc", 1, "INVTYPE_FINGER", 0, 0, 4, 0
+    end
+  end,
+  RequestLoadItemDataByID = function(id) loaded[id] = true end,
+  GetItemStats = function(link)
+    if link == "link95001" then return { ITEM_MOD_STRENGTH_SHORT = 12, ITEM_MOD_DAMAGE_PER_SECOND_SHORT = 25.5 } end
+    return { ITEM_MOD_STAMINA_SHORT = 3 }
+  end,
+}
+C_TooltipInfo = { GetItemByID = function(id)
+  if id ~= 95001 then return { lines = {} } end
+  return { lines = { { leftText = "Thane's Warhammer" }, { leftText = "40 - 62 Damage" }, { leftText = "Speed 2.00" },
+    { leftText = "Equip: Increases damage done by Shadow spells and effects by up to 7." },
+    { leftText = "Equip: Improves your chance to hit by 1%." } } }
+end }
+local doneAdded
+ns.ItemCache.Run(function(added) doneAdded = added end)
+local th = ns.Items[95001]
+check("client item read " .. tostring(doneAdded), doneAdded == 2 and th and th.sl == "TWOHWEAPON" and th.c == 2 and th.sc == 5)
+check("client item stats", th and th.s.strength == 12 and th.s.dps == 25.5 and th.s.spell_damage_shadow == 7 and th.s.hit == 1)
+check("client weapon damage", th and th.w.min == 40 and th.w.max == 62 and th.w.speed == 2)
+check("renamed classic id skipped", ns.Items[95002] == nil and ForeverItemsFinderDB.itemCache.skip[95002])
+check("non-equipment skipped", ns.Items[95003] == nil and ForeverItemsFinderDB.itemCache.skip[95003])
+check("item loaded on a later pass", ns.Items[95004] and ns.Items[95004].sl == "FINGER")
+check("nothing pending", #ns.ItemCache.Pending() == 0)
+check("effect parser: spell power", ns.ItemCache.ParseEffect(
+  "Equip: Increases damage and healing done by magical spells and effects by up to 21.").healing == 21)
+check("effect parser: magical damage", ns.ItemCache.ParseEffect(
+  "Equip: Increases damage done by magical spells and effects by up to 9.").spell_damage == 9)
 
 print = print_
 print(string.format("%d/%d checks passed", count - failures, count))

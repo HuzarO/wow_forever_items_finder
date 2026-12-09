@@ -177,6 +177,9 @@ def main(argv=None):
     p.add_argument("--rate", type=float, default=50.0, help="max requests per second (Blizzard limit is 100)")
     p.add_argument("--workers", type=int, default=8)
     p.add_argument("--limit", type=int, default=0, help="only fetch the first N items (for testing)")
+    p.add_argument("--extra-ids", action="append", default=[],
+                   help="file with more item ids to fetch (one per line, # comments). The API's item "
+                        "search misses many Forever items that /item/{id} still serves.")
     a = p.parse_args(argv)
 
     cid, secret = os.environ.get("BLIZZARD_CLIENT_ID"), os.environ.get("BLIZZARD_CLIENT_SECRET")
@@ -190,7 +193,14 @@ def main(argv=None):
     for class_id, label in ITEM_CLASSES.items():
         print(f"Listing {label} items...", file=sys.stderr)
         ids += list_item_ids(api, ns, class_id)
+    found = len(set(ids))
+    for path in a.extra_ids:
+        for line in Path(path).read_text().splitlines():
+            line = line.split("#", 1)[0].strip()
+            if line.isdigit():
+                ids.append(int(line))
     ids = sorted(set(ids))
+    print(f"{found} ids from search, {len(ids)} with --extra-ids", file=sys.stderr)
     if a.limit:
         ids = ids[: a.limit]
 
