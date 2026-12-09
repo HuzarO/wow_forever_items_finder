@@ -53,7 +53,7 @@ Skopiuj folder `ForeverItemsFinder` do `Interface\AddOns` klienta WoW: Forever i
 `/gearscout` działa tak samo jak `/fif`.
 
 **Przycisk przy minimapie** (tarcza z lupą): lewy klik otwiera/zamyka okno, prawy klik otwiera opcje, przeciągnięcie
-przesuwa go wokół minimapy. `/fif minimap` chowa/pokazuje przycisk, `/fif options` otwiera opcje
+przesuwa go wokół minimapy. `/fif minimap` chowa/pokazuje przycisk, `/fif minimap reset` pokazuje go z powrotem w prawym górnym rogu minimapy, `/fif options` otwiera opcje
 (Menu gry > Options > AddOns > Gearscout Forever: pokaż/zablokuj przycisk, źródła w tooltipach).
 Wersja z CurseForge używa LibDBIcon (przycisk widać też w Titan Panel, ChocolateBar itp.);
 w kopii z gita, bez folderu `Libs`, addon rysuje własny przycisk, który działa tak samo.
