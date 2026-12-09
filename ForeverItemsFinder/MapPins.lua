@@ -15,6 +15,7 @@ local ICONS = {
   craft = "Interface\\Icons\\Trade_Tailoring",
   boss = "Interface\\Icons\\INV_Misc_Head_Dragon_01",
   instance = "Interface\\Icons\\INV_Misc_Head_Dragon_01",
+  trainer = "Interface\\Icons\\INV_Misc_Book_09",
 }
 Map.ICONS = ICONS
 

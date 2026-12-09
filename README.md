@@ -117,6 +117,24 @@ to punkt startowy do dostrojenia.
   (z liczoną szansą: ile razy wypadło na ile lootów), co sprzedają vendorzy i co dają questy na Forever.
   To jedyne pewne źródło dla nowych przedmiotów Forever. `/fif learned` pokazuje, ile już zebrał.
 
+## 5. Recepty profesji
+
+Zakładka **Recipes** (albo `/fif recipes`, `/fif recipes <nazwa>`) to baza 2494 receptur z WoW: Forever,
+łącznie z tymi, które Forever dodał albo przerobił. Lista jest podzielona na profesje i kategorie
+(np. Cloth armor, Potions, Enchant bracer, Parts). Filtry: nazwa receptury lub składnika, profesja, kategoria,
+sposób nauki (trener, vendor, drop, quest, startowa, nieznana), zakres skilla, **Can learn now** (tylko to,
+czego jeszcze nie znasz i na co pozwala twój skill) i **Hide known**.
+
+Po kliknięciu receptury widać składniki (ile ich masz w torbach i banku, klik otwiera źródła składnika),
+narzędzia i stanowisko (kowadło, kuźnia, ogień), wymagany skill, ile sztuk powstaje oraz **skąd ją wziąć**:
+najbliżsi trenerzy twojej frakcji z ceną nauki, przedmiot-receptura z ceną u vendora i jego źródłami
+(vendor, drop z szansą, quest), questy uczące receptury. Przycisk **Map** przy każdym źródle stawia pinezkę i waypoint,
+**Show on map** pokazuje wszystkie naraz, **Track** śledzi przedmiot-recepturę jak quest.
+
+Addon czyta znane receptury i poziom profesji, gdy otworzysz okno profesji, a u trenera zapisuje, czego uczy,
+za ile i od jakiego skilla. Zapamiętuje też przedmioty-receptury zobaczone u vendorów i w lootach. Dzięki temu
+nowe receptury z Forever, których nie ma w żadnej otwartej bazie, z czasem dostają trenera albo źródło.
+
 ### Skąd są dane o źródłach i czego nie da się wiarygodnie ustalić
 
 | Dane | Źródło | Uwagi |
@@ -124,7 +142,7 @@ to punkt startowy do dostrojenia.
 | Loot bossów wszystkich dungeonów i rajdów (także nowych z Forever i przedmiotów dodanych przez Forever), szanse, wejścia na mapie | [Dungeon Crawler Forever](https://github.com/perweum/dungeon-crawler-forever) (GPL-3.0; fakty z AtlasLoot Forever), `tools/import_loot.py` | Encounter Journal jest w Forever wyłączony regułą gry (`WRONG_GAME_TYPE`), a Web API i pliki DB2 go nie mają, więc `/fif journal` zawsze pokaże zera. |
 | Szanse na drop zmierzone na Forever (moby, także w dungeonach) | [Forever Drop Tables](https://github.com/valcheffnet/DropTables) (CC BY-SA 4.0, „Forever Drop Tables contributors”) | Zastępują szanse z Classic-DB, gdy zebrano co najmniej 20 lootowanych ciał. W oknie źródeł widać, na ilu ciałach zmierzono. |
 | Dropy z mobów i bossów + szansa, skrzynie, vendorzy, questy, crafting, spawny | [CMaNGOS Classic-DB](https://github.com/cmangos/classic-db) (GPL-3.0) | Dane vanilla 1.12. Przedmioty o tym samym ID, ale innej nazwie na Forever są pomijane. |
-| Receptury profesji (2495, także nowe z Forever) | Blizzard Game Data API (`static-forever-eu`): `tools/fetch_sources.py` | Składniki według Forever; poziom skilla i przedmiot-receptura z Classic-DB, gdy są. |
+| Receptury profesji (2494, także nowe z Forever) | Blizzard Game Data API (`static-forever-eu`): `tools/fetch_sources.py` | Lista receptur i składniki według Forever. Skill, trenerzy z ceną, przedmioty-receptury, questy, narzędzia i stanowiska z Classic-DB, gdy receptura istniała w vanilli (1234 z 2494). Dla 1260 nowych receptur Forever addon uczy się trenerów i receptur w grze. |
 | Przedmioty, których Web API nie podaje (większość nowego lootu z bossów Forever i część vanilla) | Klient gry: `ItemCache.lua` czyta je po zalogowaniu (`C_Item`, tooltip) i zapisuje w SavedVariables | Wyszukiwarka i `/item/{id}` API Forever zwracają tylko ok. 7300 przedmiotów. Lista ID do wczytania jest w `ns.ExtraItems`. `/fif items` pokazuje postęp, `/fif items rescan` sprawdza pominięte jeszcze raz. |
 | Loot bossów z Twojej grupy | Zapis w grze (`Learn.lua`, historia lootu grupy) | Zastępuje wpis z bazy i pokazuje własną szansę (ile razy wypadło na ile zabić). |
 
@@ -140,7 +158,8 @@ python3 tools/extra_item_ids.py --classicdb ../classic-db/Full_DB/ClassicDB_1_12
     --loot data/loot_dcf.json --loot data/droptables.json  # -> data/extra_item_ids.txt
 python3 tools/build_sources.py --classicdb ../classic-db/Full_DB/ClassicDB_1_12_1_z2815.sql.gz \
     --api data/sources_api.json --loot-dcf data/loot_dcf.json --droptables data/droptables.json \
-    --extra-items data/extra_item_ids.txt                  # -> ForeverItemsFinder/Data/Sources.lua
+    --extra-items data/extra_item_ids.txt \
+    --recipes-out ForeverItemsFinder/Data/Recipes.lua      # -> Data/Sources.lua i Data/Recipes.lua
 ```
 
 `Data/Sources.lua` zawiera dane pochodne z Classic-DB i Dungeon Crawler Forever (GPL-3.0) oraz
@@ -176,6 +195,7 @@ ForeverItemsFinder/      addon (Lua 5.1)
   UI/Detail.lua          panel szczegółów przedmiotu
   UI/SearchTab.lua       zakładka Search z panelem filtrów
   UI/BestTab.lua         zakładka Best gear
+  UI/RecipesTab.lua      zakładka Recipes (lista, filtry, szczegóły receptury, mapa)
   UI/Main.lua            okno główne, zakładki, zapis ustawień, /fif
   Sources.lua            źródła przedmiotu (dane + to, czego addon nauczył się w grze)
   MapPins.lua            pinezki na mapie świata, waypointy (Blizzard + TomTom)
@@ -184,18 +204,21 @@ ForeverItemsFinder/      addon (Lua 5.1)
   Journal.lua            Encounter Journal klienta (w Forever wyłączony, zostaje na przyszłość)
   ItemCache.lua          przedmioty spoza Web API, czytane z klienta gry
   SourcesUI.lua          okno źródeł, tooltipy, Alt-klik, komendy /fif where|track, przyciski w wynikach
+  Recipes.lua            receptury: kategorie, skąd się ich nauczyć, filtry, znane receptury i trenerzy z gry
   Data/Items.lua         generowana baza przedmiotów
   Data/Sources.lua       generowana baza źródeł
+  Data/Recipes.lua       generowana baza receptur
 tools/
   fetch_items.py         pobieranie z Blizzard API (OAuth client credentials)
   normalize.py, stats.py zamiana odpowiedzi API na płaskie statystyki (też z opisów "Equip: ...")
   build_lua.py           data/items.json -> Data/Items.lua
   fetch_sources.py       receptury (i Encounter Journal, pusty na Forever) z Blizzard API
   classicdb.py, build_sources.py  Classic-DB + API -> Data/Sources.lua
+  recipes.py             łączenie receptur z API z Classic-DB (dla --recipes-out)
 tests/                   testy Pythona (w tym fałszywe API) i Lua
 ```
 
-Testy: `python3 -m unittest discover -s tests`, `lua5.1 tests/test_addon.lua`, `lua5.1 tests/test_ui_smoke.lua`, `lua5.1 tests/test_sources_addon.lua`, `lua5.1 tests/test_integration.lua`.
+Testy: `python3 -m unittest discover -s tests`, `lua5.1 tests/test_addon.lua`, `lua5.1 tests/test_ui_smoke.lua`, `lua5.1 tests/test_sources_addon.lua`, `lua5.1 tests/test_integration.lua`, `lua5.1 tests/test_recipes.lua`.
 
 ## Rozszerzenia UI
 

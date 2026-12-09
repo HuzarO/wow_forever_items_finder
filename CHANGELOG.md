@@ -1,9 +1,12 @@
 # Gearscout Forever
 
-## Unreleased
+## v1.1.0
 
-- The minimap button now sits at the top right of the minimap. At the old spot on the left edge other minimap elements could cover it. If you never moved it, it moves there once by itself.
-- `/fif minimap reset` shows the button again and puts it back at the top right.
+New Recipes tab with all 2494 profession recipes on WoW: Forever, sorted by profession and category. Each recipe shows its reagents and how many you carry, the skill it needs, tools and crafting station, and where to learn it: the closest trainers of your faction with their price, the recipe item with its vendors and drop chances, or the quest that teaches it. Every source has a map pin and a waypoint, and the recipe item can be tracked like any other item. /fif recipes opens the tab.
+
+The addon now remembers the recipes you know and your profession skill when you open the profession window, what each trainer teaches, and recipe items you see at vendors or in loot. Recipes added by Forever that no database knows yet get their trainer or source this way.
+
+The minimap button now sits at the top right of the minimap, where nothing covers it. If you never moved it, it moves there once by itself. /fif minimap reset shows it again at that spot.
 
 ## v1.0.0
 
