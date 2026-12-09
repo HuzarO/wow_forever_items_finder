@@ -1,4 +1,4 @@
--- Options panel (Game Menu > Options > AddOns > Forever Items Finder), also opened by
+-- Options panel (Game Menu > Options > AddOns > Hoardseeker), also opened by
 -- right-clicking the minimap button or with /fif options.
 local addonName, ns = ...
 
@@ -8,7 +8,7 @@ ns.Options = O
 local panel, category
 local checks = {}
 
-local function say(msg) print("|cff33ff99Forever Items Finder|r: " .. msg) end
+local function say(msg) print("|cff33ff99Hoardseeker|r: " .. msg) end
 
 local function addCheck(parent, anchor, label, tooltip, get, set)
   local cb = CreateFrame("CheckButton", nil, parent, "UICheckButtonTemplate")
@@ -38,7 +38,7 @@ end
 local function build()
   if panel then return panel end
   panel = CreateFrame("Frame", "ForeverItemsFinderOptionsPanel")
-  panel.name = ns.Minimap and ns.Minimap.TITLE or "Forever Items Finder"
+  panel.name = ns.Minimap and ns.Minimap.TITLE or "Hoardseeker"
 
   local title = panel:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
   title:SetPoint("TOPLEFT", 16, -16)

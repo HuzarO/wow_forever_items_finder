@@ -33,5 +33,6 @@ ignore:
   - README.md
   - CURSEFORGE.md
   - data
+  - media
   - tools
   - tests
