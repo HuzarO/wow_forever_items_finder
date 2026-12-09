@@ -1,10 +1,18 @@
 ## Interface: 16001
 ## Title: Forever Items Finder
-## Notes: Search WoW: Forever armor and weapons by name and stats, find the best gear, see where items drop and track them on the map. /fif
+## Notes: Search WoW: Forever armor and weapons by name and stats, find the best gear for your class and spec, see where items drop and track them on the map. /fif
 ## Author: HuzarO
-## Version: 0.4.1
+## Version: @project-version@
 ## SavedVariables: ForeverItemsFinderDB
 ## IconTexture: Interface\Icons\INV_Misc_Spyglass_03
+## X-License: GPL-3.0-or-later
+## X-Website: https://github.com/HuzarO/wow_forever_items_finder
+## X-Curse-Project-ID: 0
+
+Libs\LibStub\LibStub.lua
+Libs\CallbackHandler-1.0\CallbackHandler-1.0.lua
+Libs\LibDataBroker-1.1\LibDataBroker-1.1.lua
+Libs\LibDBIcon-1.0\LibDBIcon-1.0.lua
 
 Core.lua
 UIHooks.lua
@@ -25,3 +33,5 @@ Learn.lua
 Journal.lua
 ItemCache.lua
 SourcesUI.lua
+Minimap.lua
+Options.lua

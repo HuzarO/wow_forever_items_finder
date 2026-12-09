@@ -1,0 +1,41 @@
+# Builds the addon zip with the BigWigsMods packager and uploads it to CurseForge
+# and to a GitHub release when a version tag (for example v1.0.0) is pushed.
+# Needs the repository secret CF_API_KEY and the CurseForge project id in the TOC
+# (## X-Curse-Project-ID). Without them it still builds the GitHub release.
+name: release
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # the packager needs the history and tags for the version and changelog
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y lua5.1
+      - name: Tests
+        run: |
+          python3 -m unittest discover -s tests -p "test_*.py"
+          for t in tests/test_*.lua; do lua5.1 "$t"; done
+      - name: Package and upload
+        uses: BigWigsMods/packager@v2
+        with:
+          # -d (no upload) when started by hand, so a manual run only builds the zip
+          args: ${{ github.event_name == 'workflow_dispatch' && '-d' || '' }}
+        env:
+          CF_API_KEY: ${{ secrets.CF_API_KEY }}
+          GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ForeverItemsFinder
+          path: .release/*.zip

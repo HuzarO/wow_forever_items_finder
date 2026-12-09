@@ -1,0 +1,37 @@
+# BigWigsMods packager config: https://github.com/BigWigsMods/packager
+package-as: ForeverItemsFinder
+
+# The addon lives in the ForeverItemsFinder/ subfolder of the repo; make it the zip root.
+move-folders:
+  ForeverItemsFinder/ForeverItemsFinder: ForeverItemsFinder
+
+externals:
+  ForeverItemsFinder/Libs/LibStub: https://repos.curseforge.com/wow/libstub/trunk
+  ForeverItemsFinder/Libs/CallbackHandler-1.0: https://repos.curseforge.com/wow/callbackhandler/trunk/CallbackHandler-1.0
+  ForeverItemsFinder/Libs/LibDataBroker-1.1: https://github.com/tekkub/libdatabroker-1-1
+  ForeverItemsFinder/Libs/LibDBIcon-1.0: https://repos.curseforge.com/wow/libdbicon-1-0/trunk/LibDBIcon-1.0
+
+embedded-libraries:
+  - libstub
+  - callbackhandler
+  - libdatabroker-1-1
+  - libdbicon-1-0
+
+enable-nolib-creation: no
+
+license-output: LICENSE
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
+
+# Only the addon folder goes into the zip: no data-build scripts, raw data, tests or docs.
+ignore:
+  - .github
+  - .gitignore
+  - .pkgmeta
+  - README.md
+  - CURSEFORGE.md
+  - data
+  - tools
+  - tests
