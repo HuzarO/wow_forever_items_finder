@@ -10,6 +10,6 @@ jobs:
           python-version: "3.12"
       - run: sudo apt-get update && sudo apt-get install -y lua5.1
       - run: python3 -m unittest discover -s tests -p "test_*.py"
-      - run: luac5.1 -p ForeverItemsFinder/*.lua ForeverItemsFinder/Data/*.lua
+      - run: luac5.1 -p ForeverItemsFinder/*.lua ForeverItemsFinder/UI/*.lua ForeverItemsFinder/Data/*.lua
       - run: lua5.1 tests/test_addon.lua
       - run: lua5.1 tests/test_ui_smoke.lua

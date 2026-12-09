@@ -47,7 +47,29 @@ Skopiuj folder `ForeverItemsFinder` do `Interface\AddOns` klienta WoW: Forever i
 
 `/fif` otwiera okno (lub `/fif <zapytanie>` od razu szuka).
 
-**Zakładka Search.** W polu wpisujesz słowa z nazwy i/lub filtry (najedź myszką na pole, żeby zobaczyć ściągę):
+**Zakładka Search.** Okno ma pole wyszukiwania na górze, panel filtrów po lewej i tabelę wyników po prawej.
+Okno można przesuwać (za pasek tytułu) i powiększać (uchwyt w prawym dolnym rogu); pozycja i rozmiar się zapisują.
+`/fif resetpos` przywraca je na środek ekranu.
+
+Filtry (wszystkie łączą się ze sobą i z tekstem w polu wyszukiwania):
+
+- **Slot**, **Armor type**, **Weapon type**, **Quality**: listy wielokrotnego wyboru (np. Head + Shoulder, Cloth + Leather).
+- **Required level** i **Item level**: zakres od–do.
+- **Class and spec**: klasa ukrywa przedmioty, których nie może założyć; spec dodaje kolumnę *Score*
+  (wagi z `Classes.lua`) i sortuje po niej. **Use my character** ustawia twoją klasę i poziom.
+- **Stats**: **+ Add stat filter** dodaje wiersz „statystyka >= minimum” (puste minimum = dowolna wartość), do 6 wierszy.
+
+Sortowanie: lista **Sort by** (najlepsze dopasowanie, score, item level, wymagany poziom, jakość, nazwa
+albo dowolna statystyka), przycisk ze strzałką odwraca kolejność, można też klikać nagłówki kolumn.
+**Clear** czyści tekst, **Reset (n)** zeruje wszystkie filtry i sortowanie (n = liczba aktywnych filtrów).
+
+Wyniki: ikona z ramką w kolorze jakości, nazwa, slot i typ, wymagany poziom, item level i wartość
+sortowanej statystyki lub score. Najechanie pokazuje tooltip gry, klik otwiera panel szczegółów obok okna
+(statystyki, obrażenia broni, efekty, przyciski Link / Preview), Shift-klik wstawia link do czatu,
+Ctrl-klik pokazuje podgląd, prawy klik otwiera menu. Listy rozwijane zamykają się po kliknięciu obok,
+klawiszem Esc, po zmianie zakładki i po zamknięciu okna.
+
+Tekstowa składnia nadal działa dla zaawansowanych (ściąga pod przyciskiem **?**):
 
 | Przykład | Znaczenie |
 |---|---|
@@ -61,11 +83,9 @@ Skopiuj folder `ForeverItemsFinder` do `Interface\AddOns` klienta WoW: Forever i
 
 Skróty statystyk: `str agi sta int spi sp dmg heal shadow fire frost arcane nature holy hit crit
 spellhit spellcrit ap rap def dodge parry block mp5 hp5 armor dps fr nr sr ar`.
-Przycisk **Add stat** dodaje filtr z listy. Opcja **Only items my character can use** filtruje po
-klasie i poziomie postaci. Shift-klik wstawia link do czatu, Ctrl-klik pokazuje podgląd.
 
 **Zakładka Best gear.** Wybierasz klasę, spec i poziom (albo **My character**), a addon pokazuje
-3 najlepsze przedmioty na każdy slot, licząc wynik z wag statystyk. Uwzględnia wymagany poziom,
+najlepsze przedmioty na każdy slot (liczba do wyboru w **Per slot**), licząc wynik z wag statystyk. Uwzględnia wymagany poziom,
 typy zbroi (np. plate dla wojownika/paladyna od 40, mail dla huntera/szamana od 40), dostępne bronie,
 dual wield i przedmioty tylko dla jednej klasy. Wagi są w `ForeverItemsFinder/Classes.lua`,
 to punkt startowy do dostrojenia.
@@ -77,7 +97,13 @@ ForeverItemsFinder/      addon (Lua 5.1)
   Core.lua               stałe: sloty, typy, aliasy
   Classes.lua            proficiencje klas i wagi statystyk per spec
   Search.lua             parser zapytań, filtrowanie, ocena gearu (bez API WoW, testowalne)
-  UI.lua                 okno, zakładki, lista wyników
+  UIHooks.lua            punkty rozszerzeń UI dla innych modułów (przyciski w wierszach, menu, sekcje szczegółów)
+  UI/Widgets.lua         listy rozwijane, przyciski, pola liczbowe, wspólne menu
+  UI/ResultList.lua      tabela wyników (kolumny, ikony, tooltipy, przewijanie)
+  UI/Detail.lua          panel szczegółów przedmiotu
+  UI/SearchTab.lua       zakładka Search z panelem filtrów
+  UI/BestTab.lua         zakładka Best gear
+  UI/Main.lua            okno główne, zakładki, zapis ustawień, /fif
   Data/Items.lua         generowana baza przedmiotów
 tools/
   fetch_items.py         pobieranie z Blizzard API (OAuth client credentials)
@@ -87,3 +113,19 @@ tests/                   testy Pythona (w tym fałszywe API) i Lua
 ```
 
 Testy: `python3 -m unittest discover -s tests`, `lua5.1 tests/test_addon.lua`, `lua5.1 tests/test_ui_smoke.lua`.
+
+## Rozszerzenia UI
+
+Inne moduły (np. źródła przedmiotów, śledzenie) podpinają się przez `ns.UI` z `UIHooks.lua`,
+bez edycji plików UI:
+
+```lua
+ns.UI.AddRowButton{ key = "track", icon = "Interface\\Icons\\...", tooltip = "Track",
+  onClick = function(id, item) end, isShown = function(id, item) return true end,
+  isActive = function(id, item) return false end }
+ns.UI.AddMenuAction{ key = "sources", text = "Where to get it", onClick = function(id, item) end }
+ns.UI.AddDetailSection{ key = "sources", title = "Where to get it", order = 50,
+  create = function(parent) return CreateFrame("Frame", nil, parent) end,
+  update = function(frame, id, item) return 60 end } -- wysokość w pikselach, 0 ukrywa sekcję
+ns.UI.Refresh() -- przerysowuje widoczne wiersze i panel szczegółów
+```
