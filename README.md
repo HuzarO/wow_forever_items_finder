@@ -47,6 +47,12 @@ Skopiuj folder `ForeverItemsFinder` do `Interface\AddOns` klienta WoW: Forever i
 
 `/fif` otwiera okno (lub `/fif <zapytanie>` od razu szuka).
 
+**Przycisk przy minimapie** (lupa): lewy klik otwiera/zamyka okno, prawy klik otwiera opcje, przeciągnięcie
+przesuwa go wokół minimapy. `/fif minimap` chowa/pokazuje przycisk, `/fif options` otwiera opcje
+(Menu gry > Options > AddOns > Forever Items Finder: pokaż/zablokuj przycisk, źródła w tooltipach).
+Wersja z CurseForge używa LibDBIcon (przycisk widać też w Titan Panel, ChocolateBar itp.);
+w kopii z gita, bez folderu `Libs`, addon rysuje własny przycisk, który działa tak samo.
+
 **Zakładka Search.** Okno ma pole wyszukiwania na górze, panel filtrów po lewej i tabelę wyników po prawej.
 Okno można przesuwać (za pasek tytułu) i powiększać (uchwyt w prawym dolnym rogu); pozycja i rozmiar się zapisują.
 `/fif resetpos` przywraca je na środek ekranu.
@@ -135,6 +141,21 @@ python3 tools/build_sources.py --classicdb ../classic-db/Full_DB/ClassicDB_1_12_
 `Data/Sources.lua` zawiera dane pochodne z Classic-DB i Dungeon Crawler Forever (GPL-3.0) oraz
 szanse z Forever Drop Tables (CC BY-SA 4.0). Szczegóły i wymagane podziękowania:
 `ForeverItemsFinder/Data/LICENSE-data.txt`.
+
+## Wydanie na CurseForge
+
+Paczkę buduje [BigWigsMods packager](https://github.com/BigWigsMods/packager) (`.pkgmeta`,
+`.github/workflows/release.yml`): bierze tylko folder `ForeverItemsFinder`, dociąga biblioteki do `Libs/`
+(LibStub, CallbackHandler, LibDataBroker, LibDBIcon), wstawia wersję z taga w miejsce `@project-version@`
+i wysyła zip na CurseForge oraz jako GitHub Release.
+
+Jednorazowo: założyć projekt na CurseForge, wpisać jego ID w `## X-Curse-Project-ID` w obu plikach TOC
+i dodać sekret repozytorium `CF_API_KEY` (token z <https://legacy.curseforge.com/account/api-tokens>).
+Nowa wersja: dopisać zmiany do `CHANGELOG.md`, potem `git tag v1.0.1 && git push origin v1.0.1`.
+Opis strony projektu jest w `CURSEFORGE.md`.
+
+Licencja: GPL-3.0-or-later (`LICENSE`). Dane z Forever Drop Tables są dodatkowo na CC BY-SA 4.0,
+która pozwala dalej udostępniać adaptację na GPLv3.
 
 ## Struktura
 
