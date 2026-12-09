@@ -1,6 +1,6 @@
-# Hoardseeker
+# Gearscout
 
-Nazwa wyświetlana w grze i na CurseForge to **Hoardseeker** (wcześniej Forever Items Finder). Folder addonu,
+Nazwa wyświetlana w grze i na CurseForge to **Gearscout** (wcześniej Forever Items Finder). Folder addonu,
 plik TOC i SavedVariables nadal nazywają się `ForeverItemsFinder`, żeby zapisane dane i ustawienia zostały.
 
 Addon do **World of Warcraft: Forever** (klient 1.60, `## Interface: 16001`), który przeszukuje
@@ -50,11 +50,11 @@ Skopiuj folder `ForeverItemsFinder` do `Interface\AddOns` klienta WoW: Forever i
 
 `/fif` otwiera okno (lub `/fif <zapytanie>` od razu szuka).
 
-`/hoard` działa tak samo jak `/fif`.
+`/gearscout` działa tak samo jak `/fif`.
 
-**Przycisk przy minimapie** (lupa nad skarbem): lewy klik otwiera/zamyka okno, prawy klik otwiera opcje, przeciągnięcie
+**Przycisk przy minimapie** (tarcza z lupą): lewy klik otwiera/zamyka okno, prawy klik otwiera opcje, przeciągnięcie
 przesuwa go wokół minimapy. `/fif minimap` chowa/pokazuje przycisk, `/fif options` otwiera opcje
-(Menu gry > Options > AddOns > Hoardseeker: pokaż/zablokuj przycisk, źródła w tooltipach).
+(Menu gry > Options > AddOns > Gearscout: pokaż/zablokuj przycisk, źródła w tooltipach).
 Wersja z CurseForge używa LibDBIcon (przycisk widać też w Titan Panel, ChocolateBar itp.);
 w kopii z gita, bez folderu `Libs`, addon rysuje własny przycisk, który działa tak samo.
 

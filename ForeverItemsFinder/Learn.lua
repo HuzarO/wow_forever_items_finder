@@ -247,7 +247,7 @@ ev:SetScript("OnEvent", function(_, event, ...)
     else onQuest() end
   end)
   if not ok and ForeverItemsFinderDB and ForeverItemsFinderDB.debug then
-    print("|cff33ff99Hoardseeker|r learn error: " .. tostring(err))
+    print("|cff33ff99Gearscout|r learn error: " .. tostring(err))
   end
 end)
 

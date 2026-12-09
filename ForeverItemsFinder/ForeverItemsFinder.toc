@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: Hoardseeker
+## Title: Gearscout
 ## Notes: Find any armor or weapon on WoW: Forever, the best gear for your spec and where it drops. /fif
 ## Author: HuzarO
 ## Version: @project-version@

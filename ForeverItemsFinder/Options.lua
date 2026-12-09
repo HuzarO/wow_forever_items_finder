@@ -1,4 +1,4 @@
--- Options panel (Game Menu > Options > AddOns > Hoardseeker), also opened by
+-- Options panel (Game Menu > Options > AddOns > Gearscout), also opened by
 -- right-clicking the minimap button or with /fif options.
 local addonName, ns = ...
 
@@ -8,7 +8,7 @@ ns.Options = O
 local panel, category
 local checks = {}
 
-local function say(msg) print("|cff33ff99Hoardseeker|r: " .. msg) end
+local function say(msg) print("|cff33ff99Gearscout|r: " .. msg) end
 
 local function addCheck(parent, anchor, label, tooltip, get, set)
   local cb = CreateFrame("CheckButton", nil, parent, "UICheckButtonTemplate")
@@ -38,7 +38,7 @@ end
 local function build()
   if panel then return panel end
   panel = CreateFrame("Frame", "ForeverItemsFinderOptionsPanel")
-  panel.name = ns.Minimap and ns.Minimap.TITLE or "Hoardseeker"
+  panel.name = ns.Minimap and ns.Minimap.TITLE or "Gearscout"
 
   local title = panel:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
   title:SetPoint("TOPLEFT", 16, -16)
@@ -51,7 +51,7 @@ local function build()
   sub:SetText((version and ("Version " .. version .. ".  ") or "") .. "Type /fif to open the window.")
 
   local c1 = addCheck(panel, nil, "Show minimap button",
-    "Shows the spyglass button at the edge of the minimap. /fif minimap toggles it too.",
+    "Shows the Gearscout button at the edge of the minimap. /fif minimap toggles it too.",
     function() return ns.Minimap.IsShown() end,
     function(v) ns.Minimap.SetShown(v) end)
   local c2 = addCheck(panel, c1, "Lock minimap button",

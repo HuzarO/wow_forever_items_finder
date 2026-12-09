@@ -8,7 +8,7 @@ local M = {}
 ns.Minimap = M
 
 M.ICON = "Interface\\AddOns\\" .. addonName .. "\\Media\\Icon"
-M.TITLE = "Hoardseeker"
+M.TITLE = "Gearscout"
 
 local LDB_NAME = "ForeverItemsFinder"
 
