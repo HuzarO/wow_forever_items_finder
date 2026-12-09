@@ -147,18 +147,19 @@ ForeverItemsFinder/      addon (Lua 5.1)
   MapPins.lua            pinezki na mapie świata, waypointy (Blizzard + TomTom)
   Tracker.lua            śledzenie przedmiotów jak questów
   Learn.lua              zapisywanie dropów, vendorów i nagród z questów na Forever
+  SourcesUI.lua          okno źródeł, tooltipy, Alt-klik, komendy /fif where|track, przyciski w wynikach
   Data/Items.lua         generowana baza przedmiotów
   Data/Sources.lua       generowana baza źródeł
 tools/
   fetch_items.py         pobieranie z Blizzard API (OAuth client credentials)
   normalize.py, stats.py zamiana odpowiedzi API na płaskie statystyki (też z opisów "Equip: ...")
   build_lua.py           data/items.json -> Data/Items.lua
-  fetch_sources.py       bossowie (Encounter Journal) i receptury z Blizzard API
+  fetch_sources.py       receptury (i Encounter Journal, pusty na Forever) z Blizzard API
   classicdb.py, build_sources.py  Classic-DB + API -> Data/Sources.lua
 tests/                   testy Pythona (w tym fałszywe API) i Lua
 ```
 
-Testy: `python3 -m unittest discover -s tests`, `lua5.1 tests/test_addon.lua`, `lua5.1 tests/test_ui_smoke.lua`.
+Testy: `python3 -m unittest discover -s tests`, `lua5.1 tests/test_addon.lua`, `lua5.1 tests/test_ui_smoke.lua`, `lua5.1 tests/test_sources_addon.lua`, `lua5.1 tests/test_integration.lua`.
 
 ## Rozszerzenia UI
 
