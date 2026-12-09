@@ -128,7 +128,11 @@ local function setRowButtons(list, row, e)
     end
     b.def = def
     b.icon:SetTexture(def.icon)
-    local active = not def.isActive or def.isActive(e.id, e.item)
+    local active = true
+    if def.isActive then
+      local ok, res = pcall(def.isActive, e.id, e.item)
+      active = ok and res and true or false
+    end
     b.icon:SetDesaturated(not active)
     b.icon:SetAlpha(active and 1 or 0.6)
     b:ClearAllPoints()

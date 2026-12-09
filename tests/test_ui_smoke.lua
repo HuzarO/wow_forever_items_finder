@@ -102,6 +102,20 @@ button("Reset (5)").scripts.OnClick()
 assert(next(ForeverItemsFinderDB.filters.slots) == nil and #ForeverItemsFinderDB.filters.stats == 0)
 assert(#ns.SearchTab.list.entries == 0)
 
+-- adding a stat through the "+ Add stat filter" menu refreshes the results
+local menuFrame
+for _, fr in ipairs(allFrames) do if rawget(fr, "rows") and fr.scripts.OnKeyDown then menuFrame = fr end end
+local addBtn = button("+ Add stat filter")
+addBtn.scripts.OnClick(addBtn)
+for _, fr in ipairs(allFrames) do if rawget(fr, "rows") and fr.scripts.OnKeyDown then menuFrame = fr end end
+local mpRow
+for _, r in ipairs(menuFrame.rows) do if r.option and r.option.value == "mp5" then mpRow = r end end
+assert(mpRow, "mp5 in the stat menu")
+mpRow.scripts.OnClick(mpRow)
+assert(#ForeverItemsFinderDB.filters.stats == 1, "stat added")
+assert(#ns.SearchTab.list.entries == 1 and ns.SearchTab.list.entries[1].id == 90010, "results refreshed after adding a stat")
+button("Reset (1)").scripts.OnClick()
+
 -- clicking a row opens the detail panel, row hook buttons call back
 SlashCmdList.FOREVERITEMSFINDER("hood")
 local row = ns.SearchTab.list.rows[1]

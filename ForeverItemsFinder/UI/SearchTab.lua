@@ -178,9 +178,12 @@ function S.UpdateReset()
   S.reset:SetText(n > 0 and ("Reset (" .. n .. ")") or "Reset")
 end
 
+-- A discrete change (menu pick, add/remove stat, reset) searches right away; only typing is debounced.
+-- The search runs before the controls are redrawn so a redraw problem can never block the results.
 local function Changed()
-  RefreshControls()
-  S.Schedule()
+  S.Run()
+  local ok, err = pcall(RefreshControls)
+  if not ok and geterrorhandler then geterrorhandler()(err) end
 end
 
 local function setter(key) return function(v) F()[key] = v; Changed() end end
@@ -425,13 +428,24 @@ function S.Create(parent)
   })
   S.sortDrop:SetPoint("LEFT", sortLabel, "RIGHT", 6, 0)
   controls[#controls + 1] = S.sortDrop
-  local dir = W.Button(p, "", 30, function()
+  -- Scroll-bar arrow buttons: the arrow art is centered in the texture, unlike inline text arrows.
+  local dir = CreateFrame("Button", nil, p)
+  dir:SetSize(24, 24)
+  dir:SetScript("OnClick", function()
     local q = S.lastQuery
     local asc = q and q.ascUsed or false
     F().asc = not asc
     S.Run()
   end)
-  dir:SetPoint("LEFT", S.sortDrop, "RIGHT", 4, 0)
+  dir:SetPoint("LEFT", S.sortDrop, "RIGHT", 2, 0)
+  function dir:SetAscending(asc)
+    local base = asc and "Interface\\Buttons\\UI-ScrollBar-ScrollUpButton-" or "Interface\\Buttons\\UI-ScrollBar-ScrollDownButton-"
+    self:SetNormalTexture(base .. "Up")
+    self:SetPushedTexture(base .. "Down")
+    self:SetDisabledTexture(base .. "Disabled")
+    self:SetHighlightTexture(base .. "Highlight", "ADD")
+  end
+  dir:SetAscending(false)
   W.Tooltip(dir, "Reverse sort order")
   S.dir = dir
 
@@ -478,7 +492,7 @@ function S.Run()
   origRun()
   if S.dir then
     local asc = S.lastQuery and S.lastQuery.ascUsed
-    S.dir:SetText(asc and W.UP or W.DOWN)
+    S.dir:SetAscending(asc)
   end
 end
 
