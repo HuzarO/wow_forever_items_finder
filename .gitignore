@@ -2,3 +2,7 @@
 .env
 __pycache__/
 *.pyc
+
+# libraries are fetched by the packager (.pkgmeta externals)
+ForeverItemsFinder/Libs/
+.release/

@@ -72,7 +72,8 @@ for line in io.lines("ForeverItemsFinder/ForeverItemsFinder_Forever.toc") do
     path = path:gsub("\\", "/")
     if path == "Data/Items.lua" then path = "../tests/fixtures/Items.lua" end
     if path == "Data/Sources.lua" then path = "../tests/fixtures/Sources.lua" end
-    assert(loadfile("ForeverItemsFinder/" .. path))("ForeverItemsFinder", ns)
+    -- Libs\ come from .pkgmeta externals and exist only in the packaged zip
+    if not path:find("^Libs/") then assert(loadfile("ForeverItemsFinder/" .. path))("ForeverItemsFinder", ns) end
   end
 end
 for _, f in ipairs(allFrames) do

@@ -15,3 +15,4 @@ jobs:
       - run: lua5.1 tests/test_ui_smoke.lua
       - run: lua5.1 tests/test_sources_addon.lua
       - run: lua5.1 tests/test_integration.lua
+      - run: lua5.1 tests/test_minimap.lua
