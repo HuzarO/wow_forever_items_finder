@@ -6258,7 +6258,7 @@ T[-59485]={n="Satchel of Copper Bombs",p=202,pn="Engineering",r={4360,20,2318,6,
 T[-59093]={n="Dented Goggles",p=202,pn="Engineering",r={5507,1,4389,1,3860,2},tier="Engineering"}
 T[-59092]={n="Stuckbutton Goggles",p=202,pn="Engineering",r={5507,1,4389,1,4234,8},tier="Engineering"}
 T[-59091]={n="Bent Goggles",p=202,pn="Engineering",r={5507,1,4389,1,4234,8},tier="Engineering"}
-T[-59090]={n="Floppy Goggles",p=202,pn="Engineering",r={5507,1,4389,1,4339,4},tier="Engineering"}
+T[-59090]={n="Floppy Goggles",p=202,pn="Engineering",r={5507,1,4389,1,4339,2},tier="Engineering"}
 T[-59088]={n="Clanking Cord",p=202,pn="Engineering",r={4371,2,4363,1,2319,4},tier="Engineering"}
 T[-59087]={n="Gizmo Girdle",p=202,pn="Engineering",r={4375,2,4382,1,2319,4},tier="Engineering"}
 T[-59086]={n="Whimsical Waistwrap",p=202,pn="Engineering",r={4382,2,4375,1,4305,2},tier="Engineering"}
@@ -6398,119 +6398,119 @@ T[-55543]={n="Earthenweave Leggings",p=197,pn="Tailoring",r={14048,6,7076,2,1434
 T[-55542]={n="Runecloth Cuffs",p=197,pn="Tailoring",r={14048,5,14227,1,14341,1},tier="Tailoring"}
 T[-55541]={n="Earthenweave Vest",p=197,pn="Tailoring",r={14048,8,7076,1,14341,1},tier="Tailoring"}
 T[-55540]={n="Earthenweave Mantle",p=197,pn="Tailoring",r={14048,6,7076,1,14341,1},tier="Tailoring"}
-T[-55539]={n="Radiant Sandals",p=197,pn="Tailoring",r={14048,10,8343,4,249430,10,249409,6,11178,14,249427,4},tier="Tailoring"}
-T[-55538]={n="Golden Sandals",p=197,pn="Tailoring",r={14048,10,8343,4,249430,10,249409,6,13926,14,249427,4},tier="Tailoring"}
-T[-55537]={n="Black Sandals",p=197,pn="Tailoring",r={14048,10,8343,4,249430,10,249409,6,7971,14,249427,4},tier="Tailoring"}
-T[-55536]={n="Fiery Sandals",p=197,pn="Tailoring",r={14048,10,8343,4,249430,10,249409,6,7077,14,249427,4},tier="Tailoring"}
-T[-55535]={n="Frothing Sandals",p=197,pn="Tailoring",r={14048,10,8343,4,249430,10,249409,6,7079,14,249427,4},tier="Tailoring"}
-T[-55534]={n="Gilded Sandals",p=197,pn="Tailoring",r={14048,10,8343,4,249430,10,249409,6,3577,14,249427,4},tier="Tailoring"}
-T[-55533]={n="Radiant Gloves",p=197,pn="Tailoring",r={14048,8,8343,4,249430,4,249409,4,11178,4},tier="Tailoring"}
-T[-55532]={n="Golden Gloves",p=197,pn="Tailoring",r={14048,8,8343,4,249430,4,249409,4,13926,4},tier="Tailoring"}
-T[-55531]={n="Black Gloves",p=197,pn="Tailoring",r={14048,8,8343,4,249430,4,249409,4,7971,4},tier="Tailoring"}
-T[-55530]={n="Fiery Gloves",p=197,pn="Tailoring",r={14048,8,8343,4,249430,4,249409,4,7077,4},tier="Tailoring"}
-T[-55529]={n="Frothing Gloves",p=197,pn="Tailoring",r={14048,8,8343,4,249430,4,249409,4,7079,4},tier="Tailoring"}
-T[-55528]={n="Gilded Gloves",p=197,pn="Tailoring",r={14048,8,8343,4,249430,4,249409,4,3577,4},tier="Tailoring"}
+T[-55539]={n="Radiant Sandals",p=197,pn="Tailoring",r={14048,6,8343,4,249430,6,249409,4,11178,2,249427,4},tier="Tailoring"}
+T[-55538]={n="Golden Sandals",p=197,pn="Tailoring",r={14048,6,8343,4,249430,6,249409,4,13926,2,249427,4},tier="Tailoring"}
+T[-55537]={n="Black Sandals",p=197,pn="Tailoring",r={14048,6,8343,4,249430,6,249409,4,7971,6,249427,4},tier="Tailoring"}
+T[-55536]={n="Fiery Sandals",p=197,pn="Tailoring",r={14048,6,8343,4,249430,6,249409,4,7077,6,249427,4},tier="Tailoring"}
+T[-55535]={n="Frothing Sandals",p=197,pn="Tailoring",r={14048,6,8343,4,249430,6,249409,4,7079,6,249427,4},tier="Tailoring"}
+T[-55534]={n="Gilded Sandals",p=197,pn="Tailoring",r={14048,6,8343,4,249430,6,249409,4,3577,6,249427,4},tier="Tailoring"}
+T[-55533]={n="Radiant Gloves",p=197,pn="Tailoring",r={14048,8,8343,4,249430,2,249409,2,11178,1},tier="Tailoring"}
+T[-55532]={n="Golden Gloves",p=197,pn="Tailoring",r={14048,8,8343,4,249430,2,249409,2,13926,1},tier="Tailoring"}
+T[-55531]={n="Black Gloves",p=197,pn="Tailoring",r={14048,8,8343,4,249430,2,249409,2,7971,4},tier="Tailoring"}
+T[-55530]={n="Fiery Gloves",p=197,pn="Tailoring",r={14048,8,8343,4,249430,2,249409,2,7077,4},tier="Tailoring"}
+T[-55529]={n="Frothing Gloves",p=197,pn="Tailoring",r={14048,8,8343,4,249430,2,249409,2,7079,2},tier="Tailoring"}
+T[-55528]={n="Gilded Gloves",p=197,pn="Tailoring",r={14048,8,8343,4,249430,2,249409,2,3577,2},tier="Tailoring"}
 T[-55527]={n="Earthenweave Boots",p=197,pn="Tailoring",r={14048,4,7076,2,8170,2,14341,1},tier="Tailoring"}
-T[-55526]={n="Radiant Waistcord",p=197,pn="Tailoring",r={14048,8,8343,4,249430,8,249409,5,11178,12},tier="Tailoring"}
-T[-55525]={n="Golden Waistcord",p=197,pn="Tailoring",r={14048,8,8343,4,249430,8,249409,5,13926,12},tier="Tailoring"}
-T[-55524]={n="Black Waistcord",p=197,pn="Tailoring",r={14048,8,8343,4,249430,8,249409,5,7971,12},tier="Tailoring"}
-T[-55523]={n="Fiery Waistcord",p=197,pn="Tailoring",r={14048,8,8343,4,249430,8,249409,5,7077,12},tier="Tailoring"}
-T[-55522]={n="Frothing Waistcord",p=197,pn="Tailoring",r={14048,8,8343,4,249430,8,249409,5,7079,12},tier="Tailoring"}
-T[-55521]={n="Gilded Waistcord",p=197,pn="Tailoring",r={14048,8,8343,4,249430,8,249409,5,3577,12},tier="Tailoring"}
+T[-55526]={n="Radiant Waistcord",p=197,pn="Tailoring",r={14048,4,8343,4,249430,4,249409,4,11178,2},tier="Tailoring"}
+T[-55525]={n="Golden Waistcord",p=197,pn="Tailoring",r={14048,4,8343,4,249430,4,249409,4,13926,2},tier="Tailoring"}
+T[-55524]={n="Black Waistcord",p=197,pn="Tailoring",r={14048,4,8343,4,249430,4,249409,4,7971,6},tier="Tailoring"}
+T[-55523]={n="Fiery Waistcord",p=197,pn="Tailoring",r={14048,4,8343,4,249430,4,249409,4,7077,6},tier="Tailoring"}
+T[-55522]={n="Frothing Waistcord",p=197,pn="Tailoring",r={14048,4,8343,4,249430,4,249409,4,7079,6},tier="Tailoring"}
+T[-55521]={n="Gilded Waistcord",p=197,pn="Tailoring",r={14048,4,8343,4,249430,4,249409,4,3577,6},tier="Tailoring"}
 T[-55519]={n="Earthenweave Cord",p=197,pn="Tailoring",r={14048,4,7076,2,14341,1},tier="Tailoring"}
 T[-55518]={n="Earthenweave Gloves",p=197,pn="Tailoring",r={14048,6,7076,1,14341,1},tier="Tailoring"}
 T[-55517]={n="Ghostweave Cord",p=197,pn="Tailoring",r={14048,4,9210,1,14227,1,14341,1},tier="Tailoring"}
-T[-55516]={n="Netherlight Cuffs",p=197,pn="Tailoring",r={4339,18,8343,3,249430,6,249409,4,11178,10,11175,4},tier="Tailoring"}
-T[-55515]={n="Nethershine Cuffs",p=197,pn="Tailoring",r={4339,18,8343,3,249430,6,249409,4,13926,10,11175,4},tier="Tailoring"}
-T[-55514]={n="Netherpearl Cuffs",p=197,pn="Tailoring",r={4339,18,8343,3,249430,6,249409,4,7971,10,11175,4},tier="Tailoring"}
-T[-55513]={n="Netherflame Cuffs",p=197,pn="Tailoring",r={4339,18,8343,3,249430,6,249409,4,7077,10,11175,4},tier="Tailoring"}
-T[-55512]={n="Netherfroth Cuffs",p=197,pn="Tailoring",r={4339,18,8343,3,249430,6,249409,4,7079,10,11175,4},tier="Tailoring"}
-T[-55511]={n="Nethergeld Cuffs",p=197,pn="Tailoring",r={4339,18,8343,3,249430,6,249409,4,3577,10,11175,4},tier="Tailoring"}
-T[-55510]={n="Netherlight Shoulders",p=197,pn="Tailoring",r={4339,16,8343,3,249430,4,249409,3,11178,8,11175,2},tier="Tailoring"}
-T[-55509]={n="Nethershine Shoulders",p=197,pn="Tailoring",r={4339,16,8343,3,249430,4,249409,3,13926,8,11175,2},tier="Tailoring"}
-T[-55508]={n="Netherpearl Shoulders",p=197,pn="Tailoring",r={4339,16,8343,3,249430,4,249409,3,7971,8,11175,2},tier="Tailoring"}
-T[-55507]={n="Netherflame Shoulders",p=197,pn="Tailoring",r={4339,16,8343,3,249430,4,249409,3,7077,8,11175,2},tier="Tailoring"}
-T[-55506]={n="Netherfroth Shoulders",p=197,pn="Tailoring",r={4339,16,8343,3,249430,4,249409,3,7079,8,11175,2},tier="Tailoring"}
-T[-55505]={n="Nethergeld Shoulders",p=197,pn="Tailoring",r={4339,16,8343,3,249430,4,249409,3,3577,8,11175,2},tier="Tailoring"}
-T[-55504]={n="Radiant Cord",p=197,pn="Tailoring",r={4339,28,8343,4,249430,6,249409,4,11178,12},tier="Tailoring"}
-T[-55503]={n="Golden Cord",p=197,pn="Tailoring",r={4339,28,8343,4,249430,6,249409,4,13926,12},tier="Tailoring"}
-T[-55502]={n="Black Cord",p=197,pn="Tailoring",r={4339,28,8343,4,249430,6,249409,4,7971,12},tier="Tailoring"}
-T[-55501]={n="Fiery Cord",p=197,pn="Tailoring",r={4339,28,8343,4,249430,6,249409,4,7077,12},tier="Tailoring"}
-T[-55500]={n="Frothing Cord",p=197,pn="Tailoring",r={4339,28,8343,4,249430,6,249409,4,7079,12},tier="Tailoring"}
-T[-55499]={n="Gilded Cord",p=197,pn="Tailoring",r={4339,28,8343,4,249430,6,249409,4,3577,12},tier="Tailoring"}
+T[-55516]={n="Netherlight Cuffs",p=197,pn="Tailoring",r={4339,10,8343,3,249430,4,249409,2,11178,2,11175,0},tier="Tailoring"}
+T[-55515]={n="Nethershine Cuffs",p=197,pn="Tailoring",r={4339,10,8343,3,249430,4,249409,2,13926,1,11175,0},tier="Tailoring"}
+T[-55514]={n="Netherpearl Cuffs",p=197,pn="Tailoring",r={4339,10,8343,3,249430,4,249409,2,7971,6,11175,0},tier="Tailoring"}
+T[-55513]={n="Netherflame Cuffs",p=197,pn="Tailoring",r={4339,10,8343,3,249430,4,249409,2,7077,6,11175,0},tier="Tailoring"}
+T[-55512]={n="Netherfroth Cuffs",p=197,pn="Tailoring",r={4339,10,8343,3,249430,4,249409,2,7079,6,11175,0},tier="Tailoring"}
+T[-55511]={n="Nethergeld Cuffs",p=197,pn="Tailoring",r={4339,10,8343,3,249430,4,249409,2,3577,6,11175,0},tier="Tailoring"}
+T[-55510]={n="Netherlight Shoulders",p=197,pn="Tailoring",r={4339,8,8343,3,249430,2,249409,2,11178,2,11175,0},tier="Tailoring"}
+T[-55509]={n="Nethershine Shoulders",p=197,pn="Tailoring",r={4339,8,8343,3,249430,2,249409,2,13926,1,11175,0},tier="Tailoring"}
+T[-55508]={n="Netherpearl Shoulders",p=197,pn="Tailoring",r={4339,8,8343,3,249430,2,249409,2,7971,4,11175,0},tier="Tailoring"}
+T[-55507]={n="Netherflame Shoulders",p=197,pn="Tailoring",r={4339,8,8343,3,249430,2,249409,2,7077,4,11175,0},tier="Tailoring"}
+T[-55506]={n="Netherfroth Shoulders",p=197,pn="Tailoring",r={4339,8,8343,3,249430,2,249409,2,7079,4,11175,0},tier="Tailoring"}
+T[-55505]={n="Nethergeld Shoulders",p=197,pn="Tailoring",r={4339,8,8343,3,249430,2,249409,2,3577,4,11175,0},tier="Tailoring"}
+T[-55504]={n="Radiant Cord",p=197,pn="Tailoring",r={4339,8,8343,4,249430,3,249409,2,11178,2},tier="Tailoring"}
+T[-55503]={n="Golden Cord",p=197,pn="Tailoring",r={4339,8,8343,4,249430,3,249409,2,13926,1},tier="Tailoring"}
+T[-55502]={n="Black Cord",p=197,pn="Tailoring",r={4339,8,8343,4,249430,3,249409,2,7971,6},tier="Tailoring"}
+T[-55501]={n="Fiery Cord",p=197,pn="Tailoring",r={4339,8,8343,4,249430,3,249409,2,7077,6},tier="Tailoring"}
+T[-55500]={n="Frothing Cord",p=197,pn="Tailoring",r={4339,8,8343,4,249430,3,249409,2,7079,6},tier="Tailoring"}
+T[-55499]={n="Gilded Cord",p=197,pn="Tailoring",r={4339,8,8343,4,249430,3,249409,2,3577,6},tier="Tailoring"}
 T[-55497]={n="Earthen Silk Shoulders",p=197,pn="Tailoring",r={4305,6,7067,2,4291,3},tier="Tailoring"}
-T[-55496]={n="Radiant Handwraps",p=197,pn="Tailoring",r={4339,12,8343,4,249430,2,249409,1,11178,4},tier="Tailoring"}
-T[-55495]={n="Golden Handwraps",p=197,pn="Tailoring",r={4339,12,8343,4,249430,2,249409,1,13926,4},tier="Tailoring"}
-T[-55494]={n="Black Handwraps",p=197,pn="Tailoring",r={4339,12,8343,4,249430,2,249409,1,7971,4},tier="Tailoring"}
-T[-55493]={n="Fiery Handwraps",p=197,pn="Tailoring",r={4339,12,8343,4,249430,2,249409,1,7077,4},tier="Tailoring"}
-T[-55492]={n="Frothing Handwraps",p=197,pn="Tailoring",r={4339,12,8343,4,249430,2,249409,1,7079,4},tier="Tailoring"}
-T[-55491]={n="Gilded Handwraps",p=197,pn="Tailoring",r={4339,12,8343,4,249430,2,249409,1,3577,4},tier="Tailoring"}
+T[-55496]={n="Radiant Handwraps",p=197,pn="Tailoring",r={4339,6,8343,4,249430,2,249409,1,11178,2},tier="Tailoring"}
+T[-55495]={n="Golden Handwraps",p=197,pn="Tailoring",r={4339,6,8343,4,249430,2,249409,1,13926,1},tier="Tailoring"}
+T[-55494]={n="Black Handwraps",p=197,pn="Tailoring",r={4339,6,8343,4,249430,2,249409,1,7971,2},tier="Tailoring"}
+T[-55493]={n="Fiery Handwraps",p=197,pn="Tailoring",r={4339,6,8343,4,249430,2,249409,1,7077,2},tier="Tailoring"}
+T[-55492]={n="Frothing Handwraps",p=197,pn="Tailoring",r={4339,6,8343,4,249430,2,249409,1,7079,2},tier="Tailoring"}
+T[-55491]={n="Gilded Handwraps",p=197,pn="Tailoring",r={4339,6,8343,4,249430,2,249409,1,3577,4},tier="Tailoring"}
 T[-55490]={n="Earthen Silk Cuffs",p=197,pn="Tailoring",r={4305,4,7067,1,4291,1},tier="Tailoring"}
 T[-55489]={n="Earthen Silk Gloves",p=197,pn="Tailoring",r={4305,5,7067,2,4291,2},tier="Tailoring"}
 T[-55488]={n="Earthen Silk Hood",p=197,pn="Tailoring",r={4305,4,7067,2,2321,2},tier="Tailoring"}
 T[-55487]={n="Earthen Silk Slippers",p=197,pn="Tailoring",r={4305,4,7067,1,2321,2,4234,2},tier="Tailoring"}
-T[-55486]={n="Radiant Slippers",p=197,pn="Tailoring",r={4339,8,8343,4,249430,2,249409,2,11178,2},tier="Tailoring"}
-T[-55485]={n="Golden Slippers",p=197,pn="Tailoring",r={4339,8,8343,4,249430,2,249409,2,13926,2},tier="Tailoring"}
-T[-55484]={n="Black Slippers",p=197,pn="Tailoring",r={4339,8,8343,4,249430,2,249409,2,7971,2},tier="Tailoring"}
-T[-55483]={n="Fiery Slippers",p=197,pn="Tailoring",r={4339,8,8343,4,249430,2,249409,2,7077,2},tier="Tailoring"}
-T[-55482]={n="Frothing Slippers",p=197,pn="Tailoring",r={4339,8,8343,4,249430,2,249409,2,7079,2},tier="Tailoring"}
-T[-55481]={n="Gilded Slippers",p=197,pn="Tailoring",r={4339,8,8343,4,249430,2,249409,2,3577,2},tier="Tailoring"}
+T[-55486]={n="Radiant Slippers",p=197,pn="Tailoring",r={4339,8,8343,4,249430,1,249409,1,11178,1},tier="Tailoring"}
+T[-55485]={n="Golden Slippers",p=197,pn="Tailoring",r={4339,8,8343,4,249430,1,249409,1,13926,1},tier="Tailoring"}
+T[-55484]={n="Black Slippers",p=197,pn="Tailoring",r={4339,8,8343,4,249430,1,249409,1,7971,2},tier="Tailoring"}
+T[-55483]={n="Fiery Slippers",p=197,pn="Tailoring",r={4339,8,8343,4,249430,2,249409,1,7077,2},tier="Tailoring"}
+T[-55482]={n="Frothing Slippers",p=197,pn="Tailoring",r={4339,8,8343,4,249430,1,249409,1,7079,1},tier="Tailoring"}
+T[-55481]={n="Gilded Slippers",p=197,pn="Tailoring",r={4339,8,8343,4,249430,1,249409,1,3577,1},tier="Tailoring"}
 T[-55480]={n="Earthen Leggings",p=197,pn="Tailoring",r={4305,4,7067,1,2321,2},tier="Tailoring"}
-T[-55479]={n="Shining Leggings",p=197,pn="Tailoring",r={4305,14,2321,3,249409,8,249391,8,2842,2,11082,3},tier="Tailoring"}
-T[-55478]={n="Pearly Leggings",p=197,pn="Tailoring",r={4305,14,2321,3,249409,8,5498,8,2842,2,11082,3},tier="Tailoring"}
-T[-55477]={n="Shadow Leggings",p=197,pn="Tailoring",r={4305,14,2321,3,249409,8,1210,8,2842,2,11082,3},tier="Tailoring"}
-T[-55476]={n="Flame Leggings",p=197,pn="Tailoring",r={4305,14,2321,3,249409,8,6371,8,2842,2,11082,3},tier="Tailoring"}
-T[-55475]={n="Silky Leggings",p=197,pn="Tailoring",r={4305,14,2321,3,249409,8,3182,8,2842,2,11082,3},tier="Tailoring"}
-T[-55474]={n="Pristine Leggings",p=197,pn="Tailoring",r={4305,14,2321,3,249409,8,249427,8,2842,2,11082,3},tier="Tailoring"}
-T[-55473]={n="Filigreed Shining Circlet",p=197,pn="Tailoring",r={4305,8,2321,4,249409,2,249391,6},tier="Tailoring"}
-T[-55472]={n="Filigreed Pearly Circlet",p=197,pn="Tailoring",r={4305,8,2321,4,249409,2,5498,6},tier="Tailoring"}
-T[-55471]={n="Filigreed Shadow Circlet",p=197,pn="Tailoring",r={4305,8,2321,4,249409,2,1210,6},tier="Tailoring"}
-T[-55470]={n="Filigreed Flame Circlet",p=197,pn="Tailoring",r={4305,8,2321,4,249409,2,6371,6},tier="Tailoring"}
-T[-55469]={n="Filigreed Silky Circlet",p=197,pn="Tailoring",r={4305,8,2321,4,249409,2,3182,6},tier="Tailoring"}
-T[-55468]={n="Filigreed Pristine Circlet",p=197,pn="Tailoring",r={4305,8,2321,4,249409,2,249427,6},tier="Tailoring"}
-T[-55466]={n="Shining Gown",p=197,pn="Tailoring",r={4305,12,4291,2,249409,6,249391,6,2842,2,11082,2},tier="Tailoring"}
-T[-55465]={n="Pearly Gown",p=197,pn="Tailoring",r={4305,12,4291,2,249409,6,5498,6,2842,2,11082,2},tier="Tailoring"}
-T[-55464]={n="Shadow Gown",p=197,pn="Tailoring",r={4305,12,4291,2,249409,6,1210,6,2842,2,11082,2},tier="Tailoring"}
-T[-55463]={n="Flame Gown",p=197,pn="Tailoring",r={4305,12,4291,2,249409,6,6371,6,2842,2,11082,2},tier="Tailoring"}
-T[-55462]={n="Silky Gown",p=197,pn="Tailoring",r={4305,12,4291,2,249409,6,3182,6,2842,2,11082,2},tier="Tailoring"}
-T[-55461]={n="Pristine Gown",p=197,pn="Tailoring",r={4305,12,4291,2,249409,6,249427,6,2842,2,11082,2},tier="Tailoring"}
-T[-55460]={n="Shining Circlet",p=197,pn="Tailoring",r={4305,10,4291,2,249409,4,249391,4,2842,1,11082,2},tier="Tailoring"}
-T[-55459]={n="Pearly Circlet",p=197,pn="Tailoring",r={4305,10,4291,2,249409,4,5498,4,2842,1,11082,2},tier="Tailoring"}
-T[-55458]={n="Shadow Circlet",p=197,pn="Tailoring",r={4305,10,4291,2,249409,4,1210,4,2842,1,11082,2},tier="Tailoring"}
-T[-55457]={n="Flame Circlet",p=197,pn="Tailoring",r={4305,10,4291,2,249409,4,6371,4,2842,1,11082,2},tier="Tailoring"}
-T[-55456]={n="Silky Circlet",p=197,pn="Tailoring",r={4305,10,4291,2,249409,4,3182,4,2842,1,11082,2},tier="Tailoring"}
-T[-55455]={n="Pristine Circlet",p=197,pn="Tailoring",r={4305,10,4291,2,249409,4,249427,4,2842,1,11082,2},tier="Tailoring"}
-T[-55454]={n="Filigreed Shining Leggings",p=197,pn="Tailoring",r={4305,8,2321,4,249409,2,249391,4},tier="Tailoring"}
-T[-55453]={n="Filigreed Pearly Leggings",p=197,pn="Tailoring",r={4305,8,2321,4,249409,2,5498,4},tier="Tailoring"}
-T[-55452]={n="Filigreed Shadow Leggings",p=197,pn="Tailoring",r={4305,8,2321,4,249409,2,1210,4},tier="Tailoring"}
-T[-55451]={n="Filigreed Flame Leggings",p=197,pn="Tailoring",r={4305,8,2321,4,249409,2,6371,4},tier="Tailoring"}
-T[-55450]={n="Filigreed Silky Leggings",p=197,pn="Tailoring",r={4305,8,2321,4,249409,2,3182,4},tier="Tailoring"}
-T[-55449]={n="Filigreed Pristine Leggings",p=197,pn="Tailoring",r={4305,8,2321,4,249409,2,249427,4},tier="Tailoring"}
-T[-55448]={n="Shining Sash",p=197,pn="Tailoring",r={4305,8,2321,4,249409,3,249391,3},tier="Tailoring"}
-T[-55447]={n="Pearly Sash",p=197,pn="Tailoring",r={4305,8,2321,4,249409,3,5498,3},tier="Tailoring"}
-T[-55446]={n="Shadow Sash",p=197,pn="Tailoring",r={4305,8,2321,4,249409,3,1210,3},tier="Tailoring"}
-T[-55445]={n="Flame Sash",p=197,pn="Tailoring",r={4305,8,2321,4,249409,3,6371,3},tier="Tailoring"}
-T[-55444]={n="Silky Sash",p=197,pn="Tailoring",r={4305,8,2321,4,249409,3,3182,3},tier="Tailoring"}
-T[-55443]={n="Pristine Sash",p=197,pn="Tailoring",r={4305,8,2321,4,249409,3,249427,3},tier="Tailoring"}
-T[-55442]={n="Shining Gloves",p=197,pn="Tailoring",r={2997,6,2321,4,249409,3,249391,2},tier="Tailoring"}
-T[-55441]={n="Pearly Gloves",p=197,pn="Tailoring",r={2997,6,2321,4,249409,3,5498,2},tier="Tailoring"}
-T[-55440]={n="Shadow Gloves",p=197,pn="Tailoring",r={2997,6,2321,4,249409,3,1210,2},tier="Tailoring"}
-T[-55439]={n="Flame Gloves",p=197,pn="Tailoring",r={2997,6,2321,4,249409,3,6371,2},tier="Tailoring"}
-T[-55438]={n="Silky Gloves",p=197,pn="Tailoring",r={2997,6,2321,4,249409,3,3182,2},tier="Tailoring"}
-T[-55437]={n="Pristine Gloves",p=197,pn="Tailoring",r={2997,6,2321,4,249409,3,249427,2},tier="Tailoring"}
-T[-55436]={n="Filigreed Shining Gown",p=197,pn="Tailoring",r={2997,8,2321,4,249409,2,249391,2},tier="Tailoring"}
-T[-55435]={n="Filigreed Pearly Gown",p=197,pn="Tailoring",r={2997,8,2321,4,249409,2,5498,2},tier="Tailoring"}
-T[-55434]={n="Filigreed Shadow Gown",p=197,pn="Tailoring",r={2997,8,2321,4,249409,2,1210,2},tier="Tailoring"}
-T[-55433]={n="Filigreed Flame Gown",p=197,pn="Tailoring",r={2997,8,2321,4,249409,2,6371,2},tier="Tailoring"}
-T[-55432]={n="Filigreed Silky Gown",p=197,pn="Tailoring",r={2997,8,2321,4,249409,2,3182,2},tier="Tailoring"}
-T[-55431]={n="Filigreed Pristine Gown",p=197,pn="Tailoring",r={2997,8,2321,4,249409,2,249427,2},tier="Tailoring"}
+T[-55479]={n="Shining Leggings",p=197,pn="Tailoring",r={4305,8,2321,3,249409,4,249391,8,2842,2,11082,0},tier="Tailoring"}
+T[-55478]={n="Pearly Leggings",p=197,pn="Tailoring",r={4305,8,2321,3,249409,4,5498,8,2842,2,11082,0},tier="Tailoring"}
+T[-55477]={n="Shadow Leggings",p=197,pn="Tailoring",r={4305,8,2321,3,249409,4,1210,8,2842,2,11082,0},tier="Tailoring"}
+T[-55476]={n="Flame Leggings",p=197,pn="Tailoring",r={4305,8,2321,3,249409,4,6371,8,2842,2,11082,0},tier="Tailoring"}
+T[-55475]={n="Silky Leggings",p=197,pn="Tailoring",r={4305,8,2321,3,249409,4,3182,8,2842,2,11082,0},tier="Tailoring"}
+T[-55474]={n="Pristine Leggings",p=197,pn="Tailoring",r={4305,8,2321,3,249409,4,249427,8,2842,2,11082,0},tier="Tailoring"}
+T[-55473]={n="Filigreed Shining Circlet",p=197,pn="Tailoring",r={4305,8,2321,4,249409,1,249391,6},tier="Tailoring"}
+T[-55472]={n="Filigreed Pearly Circlet",p=197,pn="Tailoring",r={4305,8,2321,4,249409,1,5498,6},tier="Tailoring"}
+T[-55471]={n="Filigreed Shadow Circlet",p=197,pn="Tailoring",r={4305,8,2321,4,249409,1,1210,6},tier="Tailoring"}
+T[-55470]={n="Filigreed Flame Circlet",p=197,pn="Tailoring",r={4305,8,2321,4,249409,1,6371,6},tier="Tailoring"}
+T[-55469]={n="Filigreed Silky Circlet",p=197,pn="Tailoring",r={4305,8,2321,4,249409,1,3182,6},tier="Tailoring"}
+T[-55468]={n="Filigreed Pristine Circlet",p=197,pn="Tailoring",r={4305,8,2321,4,249409,1,249427,6},tier="Tailoring"}
+T[-55466]={n="Shining Gown",p=197,pn="Tailoring",r={4305,6,4291,2,249409,4,249391,6,2842,2,11082,0},tier="Tailoring"}
+T[-55465]={n="Pearly Gown",p=197,pn="Tailoring",r={4305,6,4291,2,249409,4,5498,6,2842,2,11082,0},tier="Tailoring"}
+T[-55464]={n="Shadow Gown",p=197,pn="Tailoring",r={4305,6,4291,2,249409,4,1210,6,2842,2,11082,0},tier="Tailoring"}
+T[-55463]={n="Flame Gown",p=197,pn="Tailoring",r={4305,6,4291,2,249409,4,6371,6,2842,2,11082,0},tier="Tailoring"}
+T[-55462]={n="Silky Gown",p=197,pn="Tailoring",r={4305,6,4291,2,249409,4,3182,6,2842,2,11082,0},tier="Tailoring"}
+T[-55461]={n="Pristine Gown",p=197,pn="Tailoring",r={4305,6,4291,2,249409,4,249427,6,2842,2,11082,0},tier="Tailoring"}
+T[-55460]={n="Shining Circlet",p=197,pn="Tailoring",r={4305,6,4291,2,249409,2,249391,4,2842,1,11082,0},tier="Tailoring"}
+T[-55459]={n="Pearly Circlet",p=197,pn="Tailoring",r={4305,6,4291,2,249409,2,5498,4,2842,1,11082,0},tier="Tailoring"}
+T[-55458]={n="Shadow Circlet",p=197,pn="Tailoring",r={4305,6,4291,2,249409,2,1210,4,2842,1,11082,0},tier="Tailoring"}
+T[-55457]={n="Flame Circlet",p=197,pn="Tailoring",r={4305,6,4291,2,249409,2,6371,4,2842,1,11082,0},tier="Tailoring"}
+T[-55456]={n="Silky Circlet",p=197,pn="Tailoring",r={4305,6,4291,2,249409,2,3182,4,2842,1,11082,0},tier="Tailoring"}
+T[-55455]={n="Pristine Circlet",p=197,pn="Tailoring",r={4305,6,4291,2,249409,2,249427,4,2842,1,11082,0},tier="Tailoring"}
+T[-55454]={n="Filigreed Shining Leggings",p=197,pn="Tailoring",r={4305,8,2321,4,249409,1,249391,4},tier="Tailoring"}
+T[-55453]={n="Filigreed Pearly Leggings",p=197,pn="Tailoring",r={4305,8,2321,4,249409,1,5498,4},tier="Tailoring"}
+T[-55452]={n="Filigreed Shadow Leggings",p=197,pn="Tailoring",r={4305,8,2321,4,249409,1,1210,4},tier="Tailoring"}
+T[-55451]={n="Filigreed Flame Leggings",p=197,pn="Tailoring",r={4305,8,2321,4,249409,1,6371,4},tier="Tailoring"}
+T[-55450]={n="Filigreed Silky Leggings",p=197,pn="Tailoring",r={4305,8,2321,4,249409,1,3182,4},tier="Tailoring"}
+T[-55449]={n="Filigreed Pristine Leggings",p=197,pn="Tailoring",r={4305,8,2321,4,249409,1,249427,4},tier="Tailoring"}
+T[-55448]={n="Shining Sash",p=197,pn="Tailoring",r={4305,4,2321,4,249409,2,249391,3},tier="Tailoring"}
+T[-55447]={n="Pearly Sash",p=197,pn="Tailoring",r={4305,4,2321,4,249409,2,5498,3},tier="Tailoring"}
+T[-55446]={n="Shadow Sash",p=197,pn="Tailoring",r={4305,4,2321,4,249409,2,1210,3},tier="Tailoring"}
+T[-55445]={n="Flame Sash",p=197,pn="Tailoring",r={4305,4,2321,4,249409,2,6371,3},tier="Tailoring"}
+T[-55444]={n="Silky Sash",p=197,pn="Tailoring",r={4305,4,2321,4,249409,2,3182,3},tier="Tailoring"}
+T[-55443]={n="Pristine Sash",p=197,pn="Tailoring",r={4305,4,2321,4,249409,2,249427,3},tier="Tailoring"}
+T[-55442]={n="Shining Gloves",p=197,pn="Tailoring",r={2997,6,2321,4,249409,2,249391,2},tier="Tailoring"}
+T[-55441]={n="Pearly Gloves",p=197,pn="Tailoring",r={2997,6,2321,4,249409,2,5498,2},tier="Tailoring"}
+T[-55440]={n="Shadow Gloves",p=197,pn="Tailoring",r={2997,6,2321,4,249409,2,1210,2},tier="Tailoring"}
+T[-55439]={n="Flame Gloves",p=197,pn="Tailoring",r={2997,6,2321,4,249409,2,6371,2},tier="Tailoring"}
+T[-55438]={n="Silky Gloves",p=197,pn="Tailoring",r={2997,6,2321,4,249409,2,3182,2},tier="Tailoring"}
+T[-55437]={n="Pristine Gloves",p=197,pn="Tailoring",r={2997,6,2321,4,249409,2,249427,2},tier="Tailoring"}
+T[-55436]={n="Filigreed Shining Gown",p=197,pn="Tailoring",r={2997,8,2321,4,249409,1,249391,2},tier="Tailoring"}
+T[-55435]={n="Filigreed Pearly Gown",p=197,pn="Tailoring",r={2997,8,2321,4,249409,1,5498,2},tier="Tailoring"}
+T[-55434]={n="Filigreed Shadow Gown",p=197,pn="Tailoring",r={2997,8,2321,4,249409,1,1210,2},tier="Tailoring"}
+T[-55433]={n="Filigreed Flame Gown",p=197,pn="Tailoring",r={2997,8,2321,4,249409,1,6371,2},tier="Tailoring"}
+T[-55432]={n="Filigreed Silky Gown",p=197,pn="Tailoring",r={2997,8,2321,4,249409,1,3182,2},tier="Tailoring"}
+T[-55431]={n="Filigreed Pristine Gown",p=197,pn="Tailoring",r={2997,8,2321,4,249409,1,249427,2},tier="Tailoring"}
 T[-55430]={n="Shining Boots",p=197,pn="Tailoring",r={2997,8,2321,2,249409,2,249391,1},tier="Tailoring"}
 T[-55429]={n="Pearly Boots",p=197,pn="Tailoring",r={2997,8,2321,2,249409,2,5498,1},tier="Tailoring"}
 T[-55428]={n="Shadow Boots",p=197,pn="Tailoring",r={2997,8,2321,2,249409,2,1210,1},tier="Tailoring"}
 T[-55427]={n="Flame Boots",p=197,pn="Tailoring",r={2997,8,2321,2,249409,2,6371,1},tier="Tailoring"}
 T[-55426]={n="Silky Boots",p=197,pn="Tailoring",r={2997,8,2321,2,249409,2,3182,1},tier="Tailoring"}
 T[-55425]={n="Pristine Boots",p=197,pn="Tailoring",r={2997,8,2321,2,249409,2,249427,1},tier="Tailoring"}
-T[-55424]={n="Novice Ardent's Sash",p=197,pn="Tailoring",r={2996,12,2321,2,118,2},tier="Tailoring"}
+T[-55424]={n="Novice Ardent's Sash",p=197,pn="Tailoring",r={2996,8,2321,2,118,2},tier="Tailoring"}
 T[-55423]={n="Novice Arcanist's Sash",p=197,pn="Tailoring",r={2996,8,2321,2,2455,2},tier="Tailoring"}
 T[-55349]={n="Invulnerable Mail",p=165,pn="Leatherworking",r={249427,20,12810,30,12364,6,12800,6,249429,10,14341,2},tier="Leatherworking",s=300,rc=12728}
 T[-55348]={n="Heavy Timbermaw Boots",p=165,pn="Leatherworking",r={8170,20,7076,6,12803,6,14341,1},tier="Leatherworking",s=300,rc=19204}
@@ -6537,45 +6537,45 @@ T[-55192]={n="Wisdom's Leather Armor",p=165,pn="Leatherworking",r={2318,16,4231,
 T[-55191]={n="Brawler's Leather Gloves",p=165,pn="Leatherworking",r={2318,12,4231,3,249427,2,2321,1,1210,2},tier="Leatherworking"}
 T[-55190]={n="Trapper's Leather Gloves",p=165,pn="Leatherworking",r={2318,12,4231,3,249427,2,2321,1,6470,2},tier="Leatherworking"}
 T[-55189]={n="Defender's Leather Gloves",p=165,pn="Leatherworking",r={2318,12,4231,3,249427,2,2321,1,2458,2},tier="Leatherworking"}
-T[-55188]={n="Totemic Leather Gloves",p=165,pn="Leatherworking",r={2318,12,4231,3,249427,2,2321,1,249410,2},tier="Leatherworking"}
-T[-55187]={n="Stormrider's Leather Gloves",p=165,pn="Leatherworking",r={2318,12,4231,3,249427,2,2321,1,249409,2},tier="Leatherworking"}
+T[-55188]={n="Totemic Leather Gloves",p=165,pn="Leatherworking",r={2318,12,4231,3,249427,2,2321,1,249410,1},tier="Leatherworking"}
+T[-55187]={n="Stormrider's Leather Gloves",p=165,pn="Leatherworking",r={2318,12,4231,3,249427,2,2321,1,249409,1},tier="Leatherworking"}
 T[-55186]={n="Wisdom's Leather Gloves",p=165,pn="Leatherworking",r={2318,12,4231,3,249427,2,2321,1,5498,2},tier="Leatherworking"}
 T[-55182]={n="Brawler's Leather Boots",p=165,pn="Leatherworking",r={2318,14,4231,4,249427,3,2321,1,1210,3},tier="Leatherworking"}
 T[-55181]={n="Trapper's Leather Boots",p=165,pn="Leatherworking",r={2318,14,4231,4,249427,3,2321,1,6470,3},tier="Leatherworking"}
 T[-55180]={n="Defender's Leather Boots",p=165,pn="Leatherworking",r={2318,14,4231,4,249427,3,2321,1,2458,3},tier="Leatherworking"}
-T[-55179]={n="Totemic Leather Boots",p=165,pn="Leatherworking",r={2318,14,4231,4,249427,3,2321,1,249410,3},tier="Leatherworking"}
-T[-55178]={n="Stormrider's Leather Boots",p=165,pn="Leatherworking",r={2318,14,4231,4,249427,3,2321,1,249409,3},tier="Leatherworking"}
+T[-55179]={n="Totemic Leather Boots",p=165,pn="Leatherworking",r={2318,14,4231,4,249427,3,2321,1,249410,2},tier="Leatherworking"}
+T[-55178]={n="Stormrider's Leather Boots",p=165,pn="Leatherworking",r={2318,14,4231,4,249427,3,2321,1,249409,1},tier="Leatherworking"}
 T[-55177]={n="Wisdom's Leather Boots",p=165,pn="Leatherworking",r={2318,14,4231,4,249427,3,2321,1,5498,3},tier="Leatherworking"}
 T[-55176]={n="Brawler's Leather Pants",p=165,pn="Leatherworking",r={2319,8,4231,4,1210,2},tier="Leatherworking"}
 T[-55175]={n="Trapper's Leather Pants",p=165,pn="Leatherworking",r={2319,8,4231,4,6470,2},tier="Leatherworking"}
 T[-55174]={n="Defender's Leather Pants",p=165,pn="Leatherworking",r={2319,8,4231,4,2458,2},tier="Leatherworking"}
 T[-55173]={n="Totemic Leather Pants",p=165,pn="Leatherworking",r={2319,8,4231,4,249410,2},tier="Leatherworking"}
-T[-55172]={n="Stormrider's Leather Pants",p=165,pn="Leatherworking",r={2319,8,4231,4,249409,2},tier="Leatherworking"}
+T[-55172]={n="Stormrider's Leather Pants",p=165,pn="Leatherworking",r={2319,8,4231,4,249409,1},tier="Leatherworking"}
 T[-55171]={n="Wisdom's Leather Pants",p=165,pn="Leatherworking",r={2319,8,4231,4,5498,2},tier="Leatherworking"}
 T[-55170]={n="Brawler's Leather Hood",p=165,pn="Leatherworking",r={2319,8,4233,2,249427,4,2321,2,1210,4},tier="Leatherworking"}
 T[-55169]={n="Trapper's Leather Hood",p=165,pn="Leatherworking",r={2319,8,4233,2,249427,4,2321,2,6470,4},tier="Leatherworking"}
 T[-55168]={n="Defender's Leather Hood",p=165,pn="Leatherworking",r={2319,8,4233,2,249427,4,2321,2,2458,4},tier="Leatherworking"}
-T[-55167]={n="Totemic Leather Hood",p=165,pn="Leatherworking",r={2319,8,4233,2,249427,4,2321,2,249410,4},tier="Leatherworking"}
-T[-55166]={n="Stormrider's Leather Hood",p=165,pn="Leatherworking",r={2319,8,4233,2,249427,4,2321,2,249409,4},tier="Leatherworking"}
+T[-55167]={n="Totemic Leather Hood",p=165,pn="Leatherworking",r={2319,8,4233,2,249427,4,2321,2,249410,2},tier="Leatherworking"}
+T[-55166]={n="Stormrider's Leather Hood",p=165,pn="Leatherworking",r={2319,8,4233,2,249427,4,2321,2,249409,1},tier="Leatherworking"}
 T[-55165]={n="Wisdom's Leather Hood",p=165,pn="Leatherworking",r={2319,8,4233,2,249427,4,2321,2,5498,4},tier="Leatherworking"}
 T[-55164]={n="Hillman's Leather Boots",p=165,pn="Leatherworking",r={4233,1,2319,6,2321,1},tier="Leatherworking"}
 T[-55163]={n="Brawler's Leather Tunic",p=165,pn="Leatherworking",r={2319,10,4233,3,249427,6,2321,3,1210,6},tier="Leatherworking"}
 T[-55162]={n="Trapper's Leather Tunic",p=165,pn="Leatherworking",r={2319,10,4233,3,249427,6,2321,3,6470,6},tier="Leatherworking"}
 T[-55161]={n="Defender's Leather Tunic",p=165,pn="Leatherworking",r={2319,10,4233,3,249427,6,2321,3,2458,6},tier="Leatherworking"}
-T[-55160]={n="Totemic Leather Tunic",p=165,pn="Leatherworking",r={2319,10,4233,3,249427,6,2321,3,249410,6},tier="Leatherworking"}
-T[-55159]={n="Stormrider's Leather Tunic",p=165,pn="Leatherworking",r={2319,10,4233,3,249427,6,2321,3,249409,6},tier="Leatherworking"}
+T[-55160]={n="Totemic Leather Tunic",p=165,pn="Leatherworking",r={2319,10,4233,3,249427,6,2321,3,249410,3},tier="Leatherworking"}
+T[-55159]={n="Stormrider's Leather Tunic",p=165,pn="Leatherworking",r={2319,10,4233,3,249427,6,2321,3,249409,1},tier="Leatherworking"}
 T[-55158]={n="Wisdom's Leather Tunic",p=165,pn="Leatherworking",r={2319,10,4233,3,249427,6,2321,3,5498,6},tier="Leatherworking"}
 T[-55154]={n="Brawler's Leather Helm",p=165,pn="Leatherworking",r={2319,12,4233,2,1210,3},tier="Leatherworking"}
 T[-55153]={n="Trapper's Leather Helm",p=165,pn="Leatherworking",r={2319,12,4233,2,6470,3},tier="Leatherworking"}
 T[-55152]={n="Defender's Leather Helm",p=165,pn="Leatherworking",r={2319,12,4233,2,2458,3},tier="Leatherworking"}
 T[-55151]={n="Totemic Leather Helm",p=165,pn="Leatherworking",r={2319,12,4233,2,249410,3},tier="Leatherworking"}
-T[-55150]={n="Stormrider's Leather Helm",p=165,pn="Leatherworking",r={2319,12,4233,2,249409,3},tier="Leatherworking"}
+T[-55150]={n="Stormrider's Leather Helm",p=165,pn="Leatherworking",r={2319,12,4233,2,249409,1},tier="Leatherworking"}
 T[-55149]={n="Wisdom's Leather Helm",p=165,pn="Leatherworking",r={2319,12,4233,2,5498,3},tier="Leatherworking"}
 T[-55148]={n="Brawler's Leather Legguards",p=165,pn="Leatherworking",r={2319,12,4233,4,249427,8,2321,3,1210,8},tier="Leatherworking"}
 T[-55147]={n="Trapper's Leather Legguards",p=165,pn="Leatherworking",r={2319,12,4233,4,249427,8,2321,3,6470,8},tier="Leatherworking"}
 T[-55146]={n="Defender's Leather Kilt",p=165,pn="Leatherworking",r={2319,12,4233,4,249427,8,2321,3,2458,8},tier="Leatherworking"}
-T[-55145]={n="Totemic Leather Leggings",p=165,pn="Leatherworking",r={2319,12,4233,4,249427,8,2321,3,249410,8},tier="Leatherworking"}
-T[-55144]={n="Stormrider's Leather Kilt",p=165,pn="Leatherworking",r={2319,12,4233,4,249427,8,2321,3,249409,8},tier="Leatherworking"}
+T[-55145]={n="Totemic Leather Leggings",p=165,pn="Leatherworking",r={2319,12,4233,4,249427,8,2321,3,249410,4},tier="Leatherworking"}
+T[-55144]={n="Stormrider's Leather Kilt",p=165,pn="Leatherworking",r={2319,12,4233,4,249427,8,2321,3,249409,1},tier="Leatherworking"}
 T[-55143]={n="Wisdom's Leather Leggings",p=165,pn="Leatherworking",r={2319,12,4233,4,249427,8,2321,3,5498,8},tier="Leatherworking"}
 T[-55142]={n="Prowler's Leather Belt",p=165,pn="Leatherworking",r={4234,8,4233,2,1529,1},tier="Leatherworking"}
 T[-55141]={n="Skulker's Leather Belt",p=165,pn="Leatherworking",r={4234,8,4233,2,3182,1},tier="Leatherworking"}
@@ -6586,10 +6586,10 @@ T[-55137]={n="Skycaller's Leather Belt",p=165,pn="Leatherworking",r={4234,8,4233
 T[-55136]={n="Mender's Leather Belt",p=165,pn="Leatherworking",r={4234,8,4233,2,5500,1},tier="Leatherworking"}
 T[-55132]={n="Prowler's Leather Gloves",p=165,pn="Leatherworking",r={4234,16,4236,2,249428,2,4291,2,1529,2,249427,1},tier="Leatherworking"}
 T[-55131]={n="Skulker's Leather Gloves",p=165,pn="Leatherworking",r={4234,16,4236,2,249428,2,4291,2,3182,2,249427,1},tier="Leatherworking"}
-T[-55130]={n="Stalker's Leather Gloves",p=165,pn="Leatherworking",r={4234,16,4236,2,249428,2,4291,2,7069,2,249427,1},tier="Leatherworking"}
-T[-55129]={n="Warden's Leather Gloves",p=165,pn="Leatherworking",r={4234,16,4236,2,249428,2,4291,2,7067,2,249427,1},tier="Leatherworking"}
+T[-55130]={n="Stalker's Leather Gloves",p=165,pn="Leatherworking",r={4234,16,4236,2,249428,2,4291,2,7069,1,249427,1},tier="Leatherworking"}
+T[-55129]={n="Warden's Leather Gloves",p=165,pn="Leatherworking",r={4234,16,4236,2,249428,2,4291,2,7067,1,249427,1},tier="Leatherworking"}
 T[-55128]={n="Skirmisher's Leather Gloves",p=165,pn="Leatherworking",r={4234,16,4236,2,249428,2,4291,2,3864,2,249427,1},tier="Leatherworking"}
-T[-55127]={n="Skycaller's Leather Gloves",p=165,pn="Leatherworking",r={4234,16,4236,2,249428,2,4291,2,7070,2,249427,1},tier="Leatherworking"}
+T[-55127]={n="Skycaller's Leather Gloves",p=165,pn="Leatherworking",r={4234,16,4236,2,249428,2,4291,2,7070,1,249427,1},tier="Leatherworking"}
 T[-55126]={n="Mender's Leather Gloves",p=165,pn="Leatherworking",r={4234,16,4236,2,249428,2,4291,2,5500,2,249427,1},tier="Leatherworking"}
 T[-55125]={n="Prowler's Leather Shoes",p=165,pn="Leatherworking",r={4234,8,4233,2,1529,2},tier="Leatherworking"}
 T[-55124]={n="Skulker's Leather Shoes",p=165,pn="Leatherworking",r={4234,8,4233,2,3182,2},tier="Leatherworking"}
@@ -6598,32 +6598,32 @@ T[-55122]={n="Skycaller's Leather Shoes",p=165,pn="Leatherworking",r={4234,8,423
 T[-55121]={n="Mender's Leather Shoes",p=165,pn="Leatherworking",r={4234,8,4233,2,5500,2},tier="Leatherworking"}
 T[-55120]={n="Prowler's Leather Shoulders",p=165,pn="Leatherworking",r={4304,10,4236,3,249428,4,4291,2,1529,3,249427,2},tier="Leatherworking"}
 T[-55119]={n="Skulker's Leather Shoulders",p=165,pn="Leatherworking",r={4304,10,4236,3,249428,4,4291,2,3182,3,249427,2},tier="Leatherworking"}
-T[-55118]={n="Warden's Leather Shoulders",p=165,pn="Leatherworking",r={4304,10,4236,3,249428,4,4291,2,7067,3,249427,2},tier="Leatherworking"}
-T[-55117]={n="Skycaller's Leather Shoulders",p=165,pn="Leatherworking",r={4304,10,4236,3,249428,4,4291,2,7070,3,249427,2},tier="Leatherworking"}
+T[-55118]={n="Warden's Leather Shoulders",p=165,pn="Leatherworking",r={4304,10,4236,3,249428,4,4291,2,7067,1,249427,2},tier="Leatherworking"}
+T[-55117]={n="Skycaller's Leather Shoulders",p=165,pn="Leatherworking",r={4304,10,4236,3,249428,4,4291,2,7070,1,249427,2},tier="Leatherworking"}
 T[-55116]={n="Mender's Leather Shoulders",p=165,pn="Leatherworking",r={4304,10,4236,3,249428,4,4291,2,5500,3,249427,2},tier="Leatherworking"}
 T[-55115]={n="Prowler's Leather Bracers",p=165,pn="Leatherworking",r={4304,12,4236,4,249428,6,8343,2,1529,4,249427,3},tier="Leatherworking"}
 T[-55114]={n="Skulker's Leather Bracers",p=165,pn="Leatherworking",r={4304,12,4236,4,249428,6,8343,2,3182,4,249427,3},tier="Leatherworking"}
-T[-55113]={n="Warden's Leather Bracers",p=165,pn="Leatherworking",r={4304,12,4236,4,249428,6,8343,2,7067,4,249427,3},tier="Leatherworking"}
-T[-55112]={n="Skycaller's Leather Bracers",p=165,pn="Leatherworking",r={4304,12,4236,4,249428,6,8343,2,7070,4,249427,3},tier="Leatherworking"}
+T[-55113]={n="Warden's Leather Bracers",p=165,pn="Leatherworking",r={4304,12,4236,4,249428,6,8343,2,7067,2,249427,3},tier="Leatherworking"}
+T[-55112]={n="Skycaller's Leather Bracers",p=165,pn="Leatherworking",r={4304,12,4236,4,249428,6,8343,2,7070,2,249427,3},tier="Leatherworking"}
 T[-55111]={n="Mender's Leather Bracers",p=165,pn="Leatherworking",r={4304,12,4236,4,249428,6,8343,2,5500,4,249427,3},tier="Leatherworking"}
 T[-55110]={n="Tooled Leather Belt",p=165,pn="Leatherworking",r={8170,8,14341,1,6261,1},tier="Leatherworking"}
 T[-55109]={n="Blue Suede Shoes",p=165,pn="Leatherworking",r={8170,8,14341,1,6260,1},tier="Leatherworking"}
 T[-55108]={n="Prowler's Leather Boots",p=165,pn="Leatherworking",r={4304,16,8172,2,249428,8,8343,2,1529,6,249427,4},tier="Leatherworking"}
 T[-55107]={n="Skulker's Leather Boots",p=165,pn="Leatherworking",r={4304,16,8172,2,249428,8,8343,2,3182,6,249427,4},tier="Leatherworking"}
-T[-55106]={n="Warden's Leather Boots",p=165,pn="Leatherworking",r={4304,16,8172,2,249428,8,8343,2,7067,6,249427,4},tier="Leatherworking"}
-T[-55105]={n="Skycaller's Leather Boots",p=165,pn="Leatherworking",r={4304,16,8172,2,249428,8,8343,2,7070,6,249427,4},tier="Leatherworking"}
+T[-55106]={n="Warden's Leather Boots",p=165,pn="Leatherworking",r={4304,16,8172,2,249428,8,8343,2,7067,2,249427,4},tier="Leatherworking"}
+T[-55105]={n="Skycaller's Leather Boots",p=165,pn="Leatherworking",r={4304,16,8172,2,249428,8,8343,2,7070,2,249427,4},tier="Leatherworking"}
 T[-55104]={n="Mender's Leather Boots",p=165,pn="Leatherworking",r={4304,16,8172,2,249428,8,8343,2,5500,6,249427,4},tier="Leatherworking"}
 T[-55103]={n="Tooled Leather Boots",p=165,pn="Leatherworking",r={8170,8,14341,1,6261,1},tier="Leatherworking"}
 T[-55102]={n="Blue Suede Gloves",p=165,pn="Leatherworking",r={8170,8,14341,1,6260,1},tier="Leatherworking"}
 T[-55101]={n="Prowler's Leather Gauntlets",p=165,pn="Leatherworking",r={4304,16,8172,2,1529,4},tier="Leatherworking"}
 T[-55100]={n="Skulker's Leather Gauntlets",p=165,pn="Leatherworking",r={4304,16,8172,2,3182,4},tier="Leatherworking"}
-T[-55099]={n="Warden's Leather Gauntlets",p=165,pn="Leatherworking",r={4304,16,8172,2,7067,4},tier="Leatherworking"}
-T[-55098]={n="Skycaller's Leather Gauntlets",p=165,pn="Leatherworking",r={4304,16,8172,2,7070,4},tier="Leatherworking"}
+T[-55099]={n="Warden's Leather Gauntlets",p=165,pn="Leatherworking",r={4304,16,8172,2,7067,2},tier="Leatherworking"}
+T[-55098]={n="Skycaller's Leather Gauntlets",p=165,pn="Leatherworking",r={4304,16,8172,2,7070,2},tier="Leatherworking"}
 T[-55097]={n="Mender's Leather Gauntlets",p=165,pn="Leatherworking",r={4304,16,8172,2,5500,4},tier="Leatherworking"}
 T[-55096]={n="Prowler's Leather Waistguard",p=165,pn="Leatherworking",r={8170,12,8172,4,249428,10,8343,2,1529,8,249427,5},tier="Leatherworking"}
 T[-55095]={n="Skulker's Leather Waistguard",p=165,pn="Leatherworking",r={8170,12,8172,4,249428,10,8343,2,3182,8,249427,5},tier="Leatherworking"}
-T[-55094]={n="Warden's Leather Waistguard",p=165,pn="Leatherworking",r={8170,12,8172,4,249428,10,8343,2,7067,8,249427,5},tier="Leatherworking"}
-T[-55093]={n="Skycaller's Leather Waistguard",p=165,pn="Leatherworking",r={8170,12,8172,4,249428,10,8343,2,7070,8,249427,5},tier="Leatherworking"}
+T[-55094]={n="Warden's Leather Waistguard",p=165,pn="Leatherworking",r={8170,12,8172,4,249428,10,8343,2,7067,3,249427,5},tier="Leatherworking"}
+T[-55093]={n="Skycaller's Leather Waistguard",p=165,pn="Leatherworking",r={8170,12,8172,4,249428,10,8343,2,7070,3,249427,5},tier="Leatherworking"}
 T[-55092]={n="Mender's Leather Waistguard",p=165,pn="Leatherworking",r={8170,12,8172,4,249428,10,8343,2,5500,8,249427,5},tier="Leatherworking"}
 T[-55091]={n="Tooled Leather Armor",p=165,pn="Leatherworking",r={8170,16,14341,1,6261,3,15407,2,13423,6},tier="Leatherworking"}
 T[-55090]={n="Blue Suede Pants",p=165,pn="Leatherworking",r={8170,14,14341,1,6260,3,15407,1},tier="Leatherworking"}
@@ -6648,30 +6648,30 @@ T[-55072]={n="Stalker's Mail Boots",p=165,pn="Leatherworking",r={4234,8,4233,2,7
 T[-55071]={n="Skycaller's Mail Boots",p=165,pn="Leatherworking",r={4234,8,4233,2,7070,2},tier="Leatherworking"}
 T[-55070]={n="Skirmisher's Mail Boots",p=165,pn="Leatherworking",r={4234,8,4233,2,3864,2},tier="Leatherworking"}
 T[-55069]={n="Mender's Mail Boots",p=165,pn="Leatherworking",r={4234,8,4233,2,5500,2},tier="Leatherworking"}
-T[-55068]={n="Stalker's Mail Shoulders",p=165,pn="Leatherworking",r={4304,10,4236,3,249428,4,4291,2,7069,3,249427,2},tier="Leatherworking"}
-T[-55067]={n="Skycaller's Mail Shoulders",p=165,pn="Leatherworking",r={4304,10,4236,3,249428,4,4291,2,7070,3,249427,2},tier="Leatherworking"}
+T[-55068]={n="Stalker's Mail Shoulders",p=165,pn="Leatherworking",r={4304,10,4236,3,249428,4,4291,2,7069,1,249427,2},tier="Leatherworking"}
+T[-55067]={n="Skycaller's Mail Shoulders",p=165,pn="Leatherworking",r={4304,10,4236,3,249428,4,4291,2,7070,1,249427,2},tier="Leatherworking"}
 T[-55066]={n="Skirmisher's Mail Shoulders",p=165,pn="Leatherworking",r={4304,10,4236,3,249428,4,4291,2,3864,3,249427,2},tier="Leatherworking"}
 T[-55065]={n="Mender's Mail Shoulders",p=165,pn="Leatherworking",r={4304,10,4236,3,249428,4,4291,2,5500,3,249427,2},tier="Leatherworking"}
-T[-55064]={n="Stalker's Mail Bracers",p=165,pn="Leatherworking",r={4304,12,4236,4,249428,6,8343,2,7069,4,249427,3},tier="Leatherworking"}
-T[-55063]={n="Skycaller's Mail Bracers",p=165,pn="Leatherworking",r={4304,12,4236,4,249428,6,8343,2,7070,4,249427,3},tier="Leatherworking"}
+T[-55064]={n="Stalker's Mail Bracers",p=165,pn="Leatherworking",r={4304,12,4236,4,249428,6,8343,2,7069,1,249427,3},tier="Leatherworking"}
+T[-55063]={n="Skycaller's Mail Bracers",p=165,pn="Leatherworking",r={4304,12,4236,4,249428,6,8343,2,7070,1,249427,3},tier="Leatherworking"}
 T[-55062]={n="Skirmisher's Mail Bracers",p=165,pn="Leatherworking",r={4304,12,4236,4,249428,6,8343,2,3864,4,249427,3},tier="Leatherworking"}
 T[-55061]={n="Mender's Mail Bracers",p=165,pn="Leatherworking",r={4304,12,4236,4,249428,6,8343,2,5500,4,249427,3},tier="Leatherworking"}
 T[-55060]={n="Supple Scorpid Boots",p=165,pn="Leatherworking",r={8170,12,15408,4,14341,1},tier="Leatherworking"}
 T[-55059]={n="Charged Scorpid Belt",p=165,pn="Leatherworking",r={8170,6,15408,6,14341,1},tier="Leatherworking"}
-T[-55058]={n="Stalker's Mail Sabatons",p=165,pn="Leatherworking",r={4304,16,8172,2,249428,8,8343,2,7069,6,249427,4},tier="Leatherworking"}
-T[-55057]={n="Skycaller's Mail Sabatons",p=165,pn="Leatherworking",r={4304,16,8172,2,249428,8,8343,2,7070,6,249427,4},tier="Leatherworking"}
+T[-55058]={n="Stalker's Mail Sabatons",p=165,pn="Leatherworking",r={4304,16,8172,2,249428,8,8343,2,7069,2,249427,4},tier="Leatherworking"}
+T[-55057]={n="Skycaller's Mail Sabatons",p=165,pn="Leatherworking",r={4304,16,8172,2,249428,8,8343,2,7070,2,249427,4},tier="Leatherworking"}
 T[-55056]={n="Skirmisher's Mail Sabatons",p=165,pn="Leatherworking",r={4304,16,8172,2,249428,8,8343,2,3864,6,249427,4},tier="Leatherworking"}
 T[-55055]={n="Mender's Mail Sabatons",p=165,pn="Leatherworking",r={4304,16,8172,2,249428,8,8343,2,5500,6,249427,4},tier="Leatherworking"}
 T[-55054]={n="Supple Scorpid Leggings",p=165,pn="Leatherworking",r={8170,9,15408,4,14341,1},tier="Leatherworking"}
 T[-55053]={n="Charged Scorpid Helm",p=165,pn="Leatherworking",r={8170,4,15408,6,14341,1,7069,2},tier="Leatherworking"}
 T[-55052]={n="Supple Scorpid Bracers",p=165,pn="Leatherworking",r={8170,7,15408,2,14341,1},tier="Leatherworking"}
 T[-55051]={n="Charged Scorpid Shoulders",p=165,pn="Leatherworking",r={8170,4,15408,8,14341,1,7069,2},tier="Leatherworking"}
-T[-55050]={n="Stalker's Mail Gauntlets",p=165,pn="Leatherworking",r={4304,16,8172,2,7069,4},tier="Leatherworking"}
-T[-55049]={n="Skycaller's Mail Gauntlets",p=165,pn="Leatherworking",r={4304,16,8172,2,7070,4},tier="Leatherworking"}
+T[-55050]={n="Stalker's Mail Gauntlets",p=165,pn="Leatherworking",r={4304,16,8172,2,7069,2},tier="Leatherworking"}
+T[-55049]={n="Skycaller's Mail Gauntlets",p=165,pn="Leatherworking",r={4304,16,8172,2,7070,2},tier="Leatherworking"}
 T[-55048]={n="Skirmisher's Mail Gauntlets",p=165,pn="Leatherworking",r={4304,16,8172,2,3864,4},tier="Leatherworking"}
 T[-55047]={n="Mender's Mail Gauntlets",p=165,pn="Leatherworking",r={4304,16,8172,2,5500,4},tier="Leatherworking"}
-T[-55046]={n="Stalker's Mail Belt",p=165,pn="Leatherworking",r={8170,12,8172,4,249428,10,8343,2,7069,8,249427,5},tier="Leatherworking"}
-T[-55045]={n="Skycaller's Mail Belt",p=165,pn="Leatherworking",r={8170,12,8172,4,249428,10,8343,2,7070,8,249427,5},tier="Leatherworking"}
+T[-55046]={n="Stalker's Mail Belt",p=165,pn="Leatherworking",r={8170,12,8172,4,249428,10,8343,2,7069,3,249427,5},tier="Leatherworking"}
+T[-55045]={n="Skycaller's Mail Belt",p=165,pn="Leatherworking",r={8170,12,8172,4,249428,10,8343,2,7070,3,249427,5},tier="Leatherworking"}
 T[-55044]={n="Skirmisher's Mail Belt",p=165,pn="Leatherworking",r={8170,12,8172,4,249428,10,8343,2,3864,8,249427,5},tier="Leatherworking"}
 T[-55043]={n="Mender's Mail Belt",p=165,pn="Leatherworking",r={8170,12,8172,4,249428,10,8343,2,5500,8,249427,5},tier="Leatherworking"}
 T[-55042]={n="Supple Scorpid Shoulders",p=165,pn="Leatherworking",r={8170,9,15408,6,14341,1},tier="Leatherworking"}
@@ -6689,13 +6689,13 @@ T[-55031]={n="Red Dragonscale Leggings",p=165,pn="Leatherworking",r={8170,20,154
 T[-55030]={n="Blue Dragonscale Helm",p=165,pn="Leatherworking",r={8170,20,15415,40,12810,12,15407,6,249429,10,14341,2,248825,20},tier="Leatherworking"}
 T[-55029]={n="Black Dragonscale Helm",p=165,pn="Leatherworking",r={8170,20,15416,40,12810,12,15407,4,249429,10,14341,2,248825,20},tier="Leatherworking"}
 T[-55028]={n="Pristine Scorpid Leggings",p=165,pn="Leatherworking",r={8170,20,15408,40,12810,12,15407,4,249429,10,14341,2,248825,20},tier="Leatherworking"}
-T[-54831]={n="Legionite Glaive",p=164,pn="Blacksmithing",r={251290,15,251291,8,249726,10,248820,4,248822,1},tier="Blacksmithing"}
+T[-54831]={n="Legionite Glaive",p=164,pn="Blacksmithing",r={251290,15,251291,6,249726,10,248820,4,248822,1},tier="Blacksmithing"}
 T[-54830]={n="Bagh Nakh",p=164,pn="Blacksmithing",r={251290,10,251291,10,249726,10,7910,4,12361,4},tier="Blacksmithing"}
 T[-54829]={n="Stormcarver",p=164,pn="Blacksmithing",r={251290,20,249726,10,12644,2},tier="Blacksmithing"}
 T[-54828]={n="Bold Dirk",p=164,pn="Blacksmithing",r={12359,30,7082,4,249726,10,8170,4},tier="Blacksmithing"}
 T[-54827]={n="Thorium Poleaxe",p=164,pn="Blacksmithing",r={12359,20,251291,6,249726,10,12803,4,8170,4},tier="Blacksmithing"}
-T[-54826]={n="Thorium Cestus",p=164,pn="Blacksmithing",r={12359,20,251291,8,7082,4,249726,10,12644,1},tier="Blacksmithing"}
-T[-54825]={n="Thorium Greatmace",p=164,pn="Blacksmithing",r={12359,30,251291,4,7076,4,249726,10,12644,2},tier="Blacksmithing"}
+T[-54826]={n="Thorium Cestus",p=164,pn="Blacksmithing",r={12359,12,251291,6,7082,4,249726,10,12644,1},tier="Blacksmithing"}
+T[-54825]={n="Thorium Greatmace",p=164,pn="Blacksmithing",r={12359,18,251291,4,7076,4,249726,10,12644,2},tier="Blacksmithing"}
 T[-54824]={n="Charged Mithril Battleaxe",p=164,pn="Blacksmithing",r={3860,20,7082,6,7966,4,4234,4},tier="Blacksmithing"}
 T[-54823]={n="Mithril Stiletto",p=164,pn="Blacksmithing",r={3860,16,1210,6,3577,2,7966,1},tier="Blacksmithing"}
 T[-54822]={n="Mithril Claymore",p=164,pn="Blacksmithing",r={3860,16,3577,6,7966,2,4234,4},tier="Blacksmithing"}
@@ -6711,9 +6711,9 @@ T[-54813]={n="Breastplate of Salvation",p=164,pn="Blacksmithing",r={251290,12,12
 T[-54812]={n="Martyr's Legplates",p=164,pn="Blacksmithing",r={251290,12,251291,20,7078,10,13511,2},tier="Blacksmithing"}
 T[-54811]={n="Stalwart Helm",p=164,pn="Blacksmithing",r={251290,12,12359,80,7910,10,12800,4,7971,20},tier="Blacksmithing"}
 T[-54810]={n="Champion's Legplates",p=164,pn="Blacksmithing",r={251290,12,251291,20,7082,10,13512,2},tier="Blacksmithing"}
-T[-54809]={n="Enriched Thorium Helm",p=164,pn="Blacksmithing",r={251290,6,251291,16,7078,6,249726,3},tier="Blacksmithing"}
-T[-54808]={n="Enriched Thorium Leggings",p=164,pn="Blacksmithing",r={251290,10,251291,20,7082,6,249726,3},tier="Blacksmithing"}
-T[-54807]={n="Enriched Thorium Breastplate",p=164,pn="Blacksmithing",r={251290,8,251291,24,7082,4,7078,4,249726,4},tier="Blacksmithing"}
+T[-54809]={n="Enriched Thorium Helm",p=164,pn="Blacksmithing",r={251290,6,251291,10,7078,6,249726,3},tier="Blacksmithing"}
+T[-54808]={n="Enriched Thorium Leggings",p=164,pn="Blacksmithing",r={251290,10,251291,12,7082,6,249726,3},tier="Blacksmithing"}
+T[-54807]={n="Enriched Thorium Breastplate",p=164,pn="Blacksmithing",r={251290,8,251291,16,7082,4,7078,4,249726,4},tier="Blacksmithing"}
 T[-54806]={n="Blessed Plate Chest",p=164,pn="Blacksmithing",r={12359,36,12361,2},tier="Blacksmithing"}
 T[-54805]={n="Blessed Plate Helm",p=164,pn="Blacksmithing",r={12359,30,12361,2},tier="Blacksmithing"}
 T[-54804]={n="Blessed Plate Belt",p=164,pn="Blacksmithing",r={12359,18,12361,1,7071,1,8170,6},tier="Blacksmithing"}
@@ -6723,43 +6723,43 @@ T[-54801]={n="Imperial Plate Gauntlets",p=164,pn="Blacksmithing",r={12359,24,791
 T[-54800]={n="Blessed Plate Gauntlet",p=164,pn="Blacksmithing",r={12359,20,12361,2},tier="Blacksmithing"}
 T[-54799]={n="Blessed Plate Boots",p=164,pn="Blacksmithing",r={12359,24,12361,1,8170,6},tier="Blacksmithing"}
 T[-54798]={n="Blessed Plate Pauldrons",p=164,pn="Blacksmithing",r={12359,20,12361,1,8170,6},tier="Blacksmithing"}
-T[-54797]={n="Justicar's Wristguards",p=164,pn="Blacksmithing",r={12359,16,7966,2,249432,6,249410,4,7079,6,11139,1},tier="Blacksmithing"}
-T[-54796]={n="Prefect's Wristguards",p=164,pn="Blacksmithing",r={12359,16,7966,2,249432,6,249410,4,13926,6,11139,1},tier="Blacksmithing"}
-T[-54795]={n="Warder's Wristguards",p=164,pn="Blacksmithing",r={12359,16,7966,2,249432,6,249410,4,7971,6,11139,1},tier="Blacksmithing"}
-T[-54794]={n="Sentinel's Wristguards",p=164,pn="Blacksmithing",r={12359,16,7966,2,249432,6,249410,4,8831,6,11139,1},tier="Blacksmithing"}
-T[-54793]={n="Officer's Wristguards",p=164,pn="Blacksmithing",r={12359,16,7966,2,249432,6,249410,4,1529,6,11139,1},tier="Blacksmithing"}
-T[-54792]={n="Justicar's Pauldrons",p=164,pn="Blacksmithing",r={3860,20,7966,2,249432,6,249410,4,7079,8,11139,1},tier="Blacksmithing"}
-T[-54791]={n="Prefect's Pauldrons",p=164,pn="Blacksmithing",r={3860,20,7966,2,249432,6,249410,4,13926,8,11139,1},tier="Blacksmithing"}
-T[-54790]={n="Warder's Pauldrons",p=164,pn="Blacksmithing",r={3860,20,7966,2,249432,6,249410,4,7971,8,11139,1},tier="Blacksmithing"}
-T[-54789]={n="Sentinel's Pauldrons",p=164,pn="Blacksmithing",r={3860,20,7966,2,249432,6,249410,4,8831,8,11139,1},tier="Blacksmithing"}
-T[-54788]={n="Officer's Pauldrons",p=164,pn="Blacksmithing",r={3860,20,7966,2,249432,6,249410,4,1529,8,11139,1},tier="Blacksmithing"}
-T[-54787]={n="Justicar's Waistguard",p=164,pn="Blacksmithing",r={12359,24,7966,4,249432,6,249410,6,7079,10},tier="Blacksmithing"}
-T[-54786]={n="Prefect's Waistguard",p=164,pn="Blacksmithing",r={12359,24,7966,4,249432,6,249410,6,13926,10},tier="Blacksmithing"}
-T[-54785]={n="Warder's Waistguard",p=164,pn="Blacksmithing",r={12359,24,7966,4,249432,6,249410,6,7971,10},tier="Blacksmithing"}
-T[-54784]={n="Sentinel's Waistguard",p=164,pn="Blacksmithing",r={12359,24,7966,4,249432,6,249410,6,8831,10},tier="Blacksmithing"}
-T[-54783]={n="Officer's Waistguard",p=164,pn="Blacksmithing",r={12359,24,7966,4,249432,6,249410,6,1529,10},tier="Blacksmithing"}
-T[-54782]={n="Justicar's Gauntlet",p=164,pn="Blacksmithing",r={3859,10,3486,4,249432,4,249410,2,7079,4},tier="Blacksmithing"}
-T[-54781]={n="Prefect's Gauntlet",p=164,pn="Blacksmithing",r={3859,10,3486,4,249432,4,249410,2,13926,4},tier="Blacksmithing"}
-T[-54780]={n="Warder's Gauntlet",p=164,pn="Blacksmithing",r={3859,10,3486,4,249432,4,249410,2,7971,4},tier="Blacksmithing"}
+T[-54797]={n="Justicar's Wristguards",p=164,pn="Blacksmithing",r={12359,10,7966,2,249432,6,249410,4,7079,3,11139,1},tier="Blacksmithing"}
+T[-54796]={n="Prefect's Wristguards",p=164,pn="Blacksmithing",r={12359,10,7966,2,249432,6,249410,4,13926,1,11139,1},tier="Blacksmithing"}
+T[-54795]={n="Warder's Wristguards",p=164,pn="Blacksmithing",r={12359,10,7966,2,249432,6,249410,4,7971,3,11139,1},tier="Blacksmithing"}
+T[-54794]={n="Sentinel's Wristguards",p=164,pn="Blacksmithing",r={12359,10,7966,2,249432,6,249410,4,8831,6,11139,1},tier="Blacksmithing"}
+T[-54793]={n="Officer's Wristguards",p=164,pn="Blacksmithing",r={12359,10,7966,2,249432,6,249410,4,1529,6,11139,1},tier="Blacksmithing"}
+T[-54792]={n="Justicar's Pauldrons",p=164,pn="Blacksmithing",r={3860,12,7966,2,249432,6,249410,4,7079,4,11139,1},tier="Blacksmithing"}
+T[-54791]={n="Prefect's Pauldrons",p=164,pn="Blacksmithing",r={3860,12,7966,2,249432,6,249410,4,13926,1,11139,1},tier="Blacksmithing"}
+T[-54790]={n="Warder's Pauldrons",p=164,pn="Blacksmithing",r={3860,12,7966,2,249432,6,249410,4,7971,4,11139,1},tier="Blacksmithing"}
+T[-54789]={n="Sentinel's Pauldrons",p=164,pn="Blacksmithing",r={3860,12,7966,2,249432,6,249410,4,8831,8,11139,1},tier="Blacksmithing"}
+T[-54788]={n="Officer's Pauldrons",p=164,pn="Blacksmithing",r={3860,12,7966,2,249432,6,249410,4,1529,8,11139,1},tier="Blacksmithing"}
+T[-54787]={n="Justicar's Waistguard",p=164,pn="Blacksmithing",r={12359,16,7966,4,249432,6,249410,6,7079,5},tier="Blacksmithing"}
+T[-54786]={n="Prefect's Waistguard",p=164,pn="Blacksmithing",r={12359,16,7966,4,249432,6,249410,6,13926,1},tier="Blacksmithing"}
+T[-54785]={n="Warder's Waistguard",p=164,pn="Blacksmithing",r={12359,16,7966,4,249432,6,249410,6,7971,5},tier="Blacksmithing"}
+T[-54784]={n="Sentinel's Waistguard",p=164,pn="Blacksmithing",r={12359,16,7966,4,249432,6,249410,6,8831,10},tier="Blacksmithing"}
+T[-54783]={n="Officer's Waistguard",p=164,pn="Blacksmithing",r={12359,16,7966,4,249432,6,249410,6,1529,10},tier="Blacksmithing"}
+T[-54782]={n="Justicar's Gauntlet",p=164,pn="Blacksmithing",r={3859,10,3486,4,249432,4,249410,2,7079,2},tier="Blacksmithing"}
+T[-54781]={n="Prefect's Gauntlet",p=164,pn="Blacksmithing",r={3859,10,3486,4,249432,4,249410,2,13926,1},tier="Blacksmithing"}
+T[-54780]={n="Warder's Gauntlet",p=164,pn="Blacksmithing",r={3859,10,3486,4,249432,4,249410,2,7971,2},tier="Blacksmithing"}
 T[-54779]={n="Sentinel's Gauntlet",p=164,pn="Blacksmithing",r={3859,10,3486,4,249432,4,249410,2,8831,4},tier="Blacksmithing"}
 T[-54778]={n="Officer's Gauntlet",p=164,pn="Blacksmithing",r={3859,10,3486,4,249432,4,249410,2,1529,4},tier="Blacksmithing"}
-T[-54777]={n="Justicar's Sabatons",p=164,pn="Blacksmithing",r={12359,20,7966,3,249432,4,249410,4,7079,6,249427,4},tier="Blacksmithing"}
-T[-54776]={n="Prefect's Sabatons",p=164,pn="Blacksmithing",r={12359,20,7966,3,249432,4,249410,4,13926,6,249427,4},tier="Blacksmithing"}
-T[-54775]={n="Warder's Sabatons",p=164,pn="Blacksmithing",r={12359,20,7966,3,249432,4,249410,4,7971,6,249427,4},tier="Blacksmithing"}
-T[-54774]={n="Sentinel's Sabatons",p=164,pn="Blacksmithing",r={12359,20,7966,3,249432,4,249410,4,8831,6,249427,4},tier="Blacksmithing"}
-T[-54773]={n="Officer's Sabatons",p=164,pn="Blacksmithing",r={12359,20,7966,3,249432,4,249410,4,1529,6,249427,4},tier="Blacksmithing"}
+T[-54777]={n="Justicar's Sabatons",p=164,pn="Blacksmithing",r={12359,12,7966,3,249432,4,249410,4,7079,3,249427,4},tier="Blacksmithing"}
+T[-54776]={n="Prefect's Sabatons",p=164,pn="Blacksmithing",r={12359,12,7966,3,249432,4,249410,4,13926,1,249427,4},tier="Blacksmithing"}
+T[-54775]={n="Warder's Sabatons",p=164,pn="Blacksmithing",r={12359,12,7966,3,249432,4,249410,4,7971,3,249427,4},tier="Blacksmithing"}
+T[-54774]={n="Sentinel's Sabatons",p=164,pn="Blacksmithing",r={12359,12,7966,3,249432,4,249410,4,8831,6,249427,4},tier="Blacksmithing"}
+T[-54773]={n="Officer's Sabatons",p=164,pn="Blacksmithing",r={12359,12,7966,3,249432,4,249410,4,1529,6,249427,4},tier="Blacksmithing"}
 T[-54772]={n="Justicar's Belt",p=164,pn="Blacksmithing",r={3575,6,3486,2,7079,2},tier="Blacksmithing"}
-T[-54771]={n="Prefect's Belt",p=164,pn="Blacksmithing",r={3575,6,3486,2,13926,2},tier="Blacksmithing"}
+T[-54771]={n="Prefect's Belt",p=164,pn="Blacksmithing",r={3575,6,3486,2,13926,1},tier="Blacksmithing"}
 T[-54770]={n="Warder's Belt",p=164,pn="Blacksmithing",r={3575,6,3486,2,7971,2},tier="Blacksmithing"}
 T[-54769]={n="Sentinel's Belt",p=164,pn="Blacksmithing",r={3575,6,3486,2,8831,2},tier="Blacksmithing"}
 T[-54768]={n="Officer's Belt",p=164,pn="Blacksmithing",r={3575,6,3486,2,1529,2},tier="Blacksmithing"}
 T[-54767]={n="Justicar's Gloves",p=164,pn="Blacksmithing",r={12359,8,7966,4,7079,4},tier="Blacksmithing"}
-T[-54766]={n="Prefect's Gloves",p=164,pn="Blacksmithing",r={12359,8,7966,4,13926,4},tier="Blacksmithing"}
+T[-54766]={n="Prefect's Gloves",p=164,pn="Blacksmithing",r={12359,8,7966,4,13926,1},tier="Blacksmithing"}
 T[-54765]={n="Warder's Gloves",p=164,pn="Blacksmithing",r={12359,8,7966,4,7971,4},tier="Blacksmithing"}
 T[-54764]={n="Sentinel's Gloves",p=164,pn="Blacksmithing",r={12359,8,7966,4,8831,4},tier="Blacksmithing"}
 T[-54763]={n="Officer's Gloves",p=164,pn="Blacksmithing",r={12359,8,7966,4,1529,4},tier="Blacksmithing"}
 T[-54762]={n="Justicar's Boots",p=164,pn="Blacksmithing",r={3859,4,3486,4,7079,4},tier="Blacksmithing"}
-T[-54761]={n="Prefect's Boots",p=164,pn="Blacksmithing",r={3859,4,3486,4,13926,4},tier="Blacksmithing"}
+T[-54761]={n="Prefect's Boots",p=164,pn="Blacksmithing",r={3859,4,3486,4,13926,1},tier="Blacksmithing"}
 T[-54760]={n="Warder's Boots",p=164,pn="Blacksmithing",r={3859,4,3486,4,7971,4},tier="Blacksmithing"}
 T[-54759]={n="Sentinel's Boots",p=164,pn="Blacksmithing",r={3859,4,3486,4,8831,4},tier="Blacksmithing"}
 T[-54758]={n="Officer's Boots",p=164,pn="Blacksmithing",r={3859,4,3486,4,1529,4},tier="Blacksmithing"}
@@ -6831,9 +6831,9 @@ T[-54693]={n="Strange Copper Boots",p=164,pn="Blacksmithing",r={2840,2,10940,4,2
 T[-54692]={n="Gemmed Copper Boots",p=164,pn="Blacksmithing",r={2840,2,818,2,774,2,2318,4},tier="Blacksmithing"}
 T[-54473]={n="Peace Tea",p=185,pn="Cooking",r={159,1,2447,2},tier="Cooking"}
 T[-54447]={n="Brilliant Wand",p=333,pn="Enchanting",r={16203,1,16204,3,14344,2,11291,1},tier="Enchanting"}
-T[-54445]={n="Totem of Thunder",p=333,pn="Enchanting",r={14344,1,16203,8,16204,10,249431,8,249430,4,249409,2,11291,4},tier="Enchanting"}
-T[-54444]={n="Libram of Holy Alacrity",p=333,pn="Enchanting",r={14344,4,16203,3,16204,4,249431,8,249430,4,249409,2,10308,4},tier="Enchanting"}
-T[-54443]={n="Idol of the Dream",p=333,pn="Enchanting",r={14344,2,16203,4,16204,6,249431,8,249430,4,249409,2,11291,4},tier="Enchanting"}
+T[-54445]={n="Totem of Thunder",p=333,pn="Enchanting",r={14344,1,16203,8,16204,10,249431,4,249430,2,249409,2,11291,4},tier="Enchanting"}
+T[-54444]={n="Libram of Holy Alacrity",p=333,pn="Enchanting",r={14344,4,16203,3,16204,4,249431,4,249430,2,249409,2,10308,4},tier="Enchanting"}
+T[-54443]={n="Idol of the Dream",p=333,pn="Enchanting",r={14344,2,16203,4,16204,6,249431,4,249430,2,249409,2,11291,4},tier="Enchanting"}
 T[-54438]={n="Greater Eternal Wand",p=333,pn="Enchanting",r={16203,2,16204,1,11291,1},tier="Enchanting"}
 T[-54437]={n="Dormant Heart of the Mountain",p=333,pn="Enchanting",r={11382,1,7080,1,14343,3},tier="Enchanting"}
 T[-54436]={n="Molten Heart of the Mountain",p=333,pn="Enchanting",r={11382,1,7076,1,14343,3},tier="Enchanting"}
@@ -6841,11 +6841,11 @@ T[-54435]={n="Frozen Heart of the Mountain",p=333,pn="Enchanting",r={11382,1,128
 T[-54433]={n="Lesser Eternal Wand",p=333,pn="Enchanting",r={16202,1,11176,1,11291,1},tier="Enchanting"}
 T[-54430]={n="Dreambough Wand",p=333,pn="Enchanting",r={11174,2,11137,1,11291,1},tier="Enchanting"}
 T[-54427]={n="Twisting Essence Jar",p=333,pn="Enchanting",r={6037,4,11175,12,11135,12,249409,1,249430,2},tier="Enchanting"}
-T[-54426]={n="Truesilver Conduit",p=333,pn="Enchanting",r={11178,3,11177,1,11291,2,11175,2,11176,3,249409,1,249430,2},tier="Enchanting"}
-T[-54425]={n="Dreamstaff",p=333,pn="Enchanting",r={11178,4,11177,4,11291,4,11175,6,11176,8,249409,2,249430,4},tier="Enchanting"}
-T[-54424]={n="Radiant Staff",p=333,pn="Enchanting",r={11178,6,11177,2,11291,4,11175,4,11176,6,249409,2,249430,4},tier="Enchanting"}
-T[-54417]={n="Totem of Ancestral Protection",p=333,pn="Enchanting",r={11178,4,11175,2,11176,2,249432,4,249410,2,11291,2},tier="Enchanting"}
-T[-54416]={n="Libram of Invocation",p=333,pn="Enchanting",r={11178,3,11175,3,11176,4,249430,2,249409,1,2289,4},tier="Enchanting"}
+T[-54426]={n="Truesilver Conduit",p=333,pn="Enchanting",r={11178,3,11177,2,11291,2,11175,2,11176,3,249409,1,249430,2},tier="Enchanting"}
+T[-54425]={n="Dreamstaff",p=333,pn="Enchanting",r={11178,4,11177,2,11291,4,11175,6,11176,8,249409,2,249430,2},tier="Enchanting"}
+T[-54424]={n="Radiant Staff",p=333,pn="Enchanting",r={11178,4,11177,2,11291,4,11175,4,11176,6,249409,2,249430,2},tier="Enchanting"}
+T[-54417]={n="Totem of Ancestral Protection",p=333,pn="Enchanting",r={11178,2,11175,2,11176,2,249432,4,249410,2,11291,2},tier="Enchanting"}
+T[-54416]={n="Libram of Invocation",p=333,pn="Enchanting",r={11178,2,11175,3,11176,4,249430,2,249409,1,2289,4},tier="Enchanting"}
 T[-54415]={n="Talons of Wrath",p=333,pn="Enchanting",r={11178,2,11175,4,11176,6,249430,2,249409,1,11291,1},tier="Enchanting"}
 T[-54413]={n="Twisted Nether Wand",p=333,pn="Enchanting",r={11174,1,11176,1,11291,1},tier="Enchanting"}
 T[-54412]={n="Orb of Souls",p=333,pn="Enchanting",r={10978,2,11082,2,11083,2},tier="Enchanting"}
