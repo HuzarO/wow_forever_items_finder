@@ -2,7 +2,7 @@
 "namespace": "static-forever-eu",
 "region": "eu",
 "locale": "en_US",
-"generated": "2026-12-08",
+"generated": "2026-12-10",
 "items": [
 {
 "id": 25,
@@ -1905,7 +1905,7 @@
 "stats": {},
 "bind": "ON_USE",
 "fx": [
-"Use: Hurls a fiery ball that causes 126 to 181 Fire damage and an additional 2 Fire damage over 4 sec. (30 Sec Cooldown)"
+"Use: Hurls a fiery ball that causes 167 to 168 Fire damage and an additional 2 Fire damage over 4 sec. (30 Sec Cooldown)"
 ]
 },
 {
@@ -17233,7 +17233,7 @@
 "slot": "TRINKET",
 "stats": {},
 "fx": [
-"Use: Dispels Polymorph effects on a friendly target.  Also restores 203 to 338 Health and 96 to 160 Mana. (5 Min Cooldown)"
+"Use: Dispels Polymorph effects on a friendly target.  Also restores 254 to 423 Health and 96 to 160 Mana. (5 Min Cooldown)"
 ]
 },
 {
@@ -29303,7 +29303,7 @@
 "stats": {},
 "bind": "ON_ACQUIRE",
 "fx": [
-"Use: Hurls a fiery ball that causes 147 to 187 Fire damage and an additional 2 Fire damage over 4 sec. (30 Sec Cooldown)"
+"Use: Hurls a fiery ball that causes 170 to 169 Fire damage and an additional 2 Fire damage over 4 sec. (30 Sec Cooldown)"
 ]
 },
 {
@@ -32571,7 +32571,7 @@
 },
 "bind": "ON_EQUIP",
 "fx": [
-"Use: A shield of force protects you from the next 500 damage done over the next 10 min. WARNING:  Force Field may overload when struck temporarily removing the wearer from this dimension. (1 Hr Cooldown)"
+"Use: A shield of force protects you from the next 625 damage done over the next 10 min. WARNING:  Force Field may overload when struck temporarily removing the wearer from this dimension. (1 Hr Cooldown)"
 ]
 },
 {
@@ -38877,7 +38877,7 @@
 ],
 "bind": "ON_ACQUIRE",
 "fx": [
-"Use: Restores 40 health every 3 sec for 30 sec. (30 Min Cooldown)"
+"Use: Restores 50 health every 3 sec for 30 sec. (30 Min Cooldown)"
 ]
 },
 {
@@ -38898,7 +38898,7 @@
 ],
 "bind": "ON_ACQUIRE",
 "fx": [
-"Use: Restores 40 health every 3 sec for 30 sec. (30 Min Cooldown)"
+"Use: Restores 50 health every 3 sec for 30 sec. (30 Min Cooldown)"
 ]
 },
 {
@@ -50385,7 +50385,7 @@
 "slot": "TRINKET",
 "stats": {},
 "fx": [
-"Use: Dispels Polymorph effects on a friendly target.  Also restores 500 to 833 Health and 228 to 380 Mana. (5 Min Cooldown)"
+"Use: Dispels Polymorph effects on a friendly target.  Also restores 625 to 1,041 Health and 228 to 380 Mana. (5 Min Cooldown)"
 ]
 },
 {
@@ -51730,7 +51730,7 @@
 "bind": "ON_ACQUIRE",
 "fx": [
 "Equip: Reduces your damage taken by 6% in the Battle Ring and The Maul.",
-"Use: Absorbs 810 to 1,350 damage.  Lasts 20 sec. (9 Min Cooldown)"
+"Use: Absorbs 1,013 to 1,688 damage.  Lasts 20 sec. (9 Min Cooldown)"
 ]
 },
 {
@@ -53497,7 +53497,7 @@
 ],
 "bind": "ON_ACQUIRE",
 "fx": [
-"Use: Infuses you with Arcane energy, causing your next Arcane Shot fired within 10 sec to detonate at the target. The Arcane Detonation will deal 513 to 520 damage to enemies near the target. (2 Min Cooldown)"
+"Use: Infuses you with Arcane energy, causing your next Arcane Shot fired within 10 sec to detonate at the target. The Arcane Detonation will deal 499 to 559 damage to enemies near the target. (2 Min Cooldown)"
 ]
 },
 {
@@ -57811,7 +57811,7 @@
 },
 "bind": "ON_ACQUIRE",
 "fx": [
-"Use: Absorbs 554 to 678 physical damage.  Lasts 15 sec. (3 Min Cooldown)"
+"Use: Absorbs 693 to 847 physical damage.  Lasts 15 sec. (3 Min Cooldown)"
 ]
 },
 {
@@ -57828,7 +57828,7 @@
 },
 "bind": "ON_ACQUIRE",
 "fx": [
-"Use: Absorbs 554 to 678 physical damage.  Lasts 15 sec. (3 Min Cooldown)"
+"Use: Absorbs 693 to 847 physical damage.  Lasts 15 sec. (3 Min Cooldown)"
 ]
 },
 {
@@ -61948,7 +61948,7 @@
 },
 "bind": "ON_ACQUIRE",
 "fx": [
-"Use: Absorbs 454 to 554 physical damage.  Lasts 15 sec. (3 Min Cooldown)"
+"Use: Absorbs 568 to 692 physical damage.  Lasts 15 sec. (3 Min Cooldown)"
 ]
 },
 {
@@ -61965,7 +61965,7 @@
 },
 "bind": "ON_ACQUIRE",
 "fx": [
-"Use: Absorbs 353 to 431 physical damage.  Lasts 15 sec. (3 Min Cooldown)"
+"Use: Absorbs 442 to 538 physical damage.  Lasts 15 sec. (3 Min Cooldown)"
 ]
 },
 {
@@ -61982,7 +61982,7 @@
 },
 "bind": "ON_ACQUIRE",
 "fx": [
-"Use: Absorbs 454 to 554 physical damage.  Lasts 15 sec. (3 Min Cooldown)"
+"Use: Absorbs 568 to 692 physical damage.  Lasts 15 sec. (3 Min Cooldown)"
 ]
 },
 {
@@ -61999,7 +61999,7 @@
 },
 "bind": "ON_ACQUIRE",
 "fx": [
-"Use: Absorbs 353 to 431 physical damage.  Lasts 15 sec. (3 Min Cooldown)"
+"Use: Absorbs 442 to 538 physical damage.  Lasts 15 sec. (3 Min Cooldown)"
 ]
 },
 {
@@ -62016,7 +62016,7 @@
 },
 "bind": "ON_ACQUIRE",
 "fx": [
-"Use: Absorbs 278 to 338 physical damage.  Lasts 15 sec. (3 Min Cooldown)"
+"Use: Absorbs 347 to 423 physical damage.  Lasts 15 sec. (3 Min Cooldown)"
 ]
 },
 {
@@ -62033,7 +62033,7 @@
 },
 "bind": "ON_ACQUIRE",
 "fx": [
-"Use: Absorbs 278 to 338 physical damage.  Lasts 15 sec. (3 Min Cooldown)"
+"Use: Absorbs 347 to 423 physical damage.  Lasts 15 sec. (3 Min Cooldown)"
 ]
 },
 {

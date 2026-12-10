@@ -1,6 +1,6 @@
 {
 "namespace": "static-forever-eu",
-"generated": "2026-12-09",
+"generated": "2026-12-10",
 "instances": [],
 "encounters": [],
 "recipes": [
@@ -1880,7 +1880,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 2
+"count": 1
 },
 {
 "id": 249427,
@@ -1910,7 +1910,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 2
+"count": 1
 },
 {
 "id": 3182,
@@ -1940,7 +1940,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 2
+"count": 1
 },
 {
 "id": 6371,
@@ -1970,7 +1970,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 2
+"count": 1
 },
 {
 "id": 1210,
@@ -2000,7 +2000,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 2
+"count": 1
 },
 {
 "id": 5498,
@@ -2030,7 +2030,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 2
+"count": 1
 },
 {
 "id": 249391,
@@ -2050,7 +2050,7 @@
 {
 "id": 4305,
 "name": "Bolt of Silk Cloth",
-"count": 12
+"count": 6
 },
 {
 "id": 4291,
@@ -2060,7 +2060,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 6
+"count": 4
 },
 {
 "id": 249427,
@@ -2075,7 +2075,7 @@
 {
 "id": 11082,
 "name": "Greater Astral Essence",
-"count": 2
+"count": 0
 }
 ]
 },
@@ -2090,7 +2090,7 @@
 {
 "id": 4305,
 "name": "Bolt of Silk Cloth",
-"count": 12
+"count": 6
 },
 {
 "id": 4291,
@@ -2100,7 +2100,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 6
+"count": 4
 },
 {
 "id": 3182,
@@ -2115,7 +2115,7 @@
 {
 "id": 11082,
 "name": "Greater Astral Essence",
-"count": 2
+"count": 0
 }
 ]
 },
@@ -2130,7 +2130,7 @@
 {
 "id": 4305,
 "name": "Bolt of Silk Cloth",
-"count": 12
+"count": 6
 },
 {
 "id": 4291,
@@ -2140,7 +2140,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 6
+"count": 4
 },
 {
 "id": 6371,
@@ -2155,7 +2155,7 @@
 {
 "id": 11082,
 "name": "Greater Astral Essence",
-"count": 2
+"count": 0
 }
 ]
 },
@@ -2170,7 +2170,7 @@
 {
 "id": 4305,
 "name": "Bolt of Silk Cloth",
-"count": 12
+"count": 6
 },
 {
 "id": 4291,
@@ -2180,7 +2180,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 6
+"count": 4
 },
 {
 "id": 1210,
@@ -2195,7 +2195,7 @@
 {
 "id": 11082,
 "name": "Greater Astral Essence",
-"count": 2
+"count": 0
 }
 ]
 },
@@ -2210,7 +2210,7 @@
 {
 "id": 4305,
 "name": "Bolt of Silk Cloth",
-"count": 12
+"count": 6
 },
 {
 "id": 4291,
@@ -2220,7 +2220,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 6
+"count": 4
 },
 {
 "id": 5498,
@@ -2235,7 +2235,7 @@
 {
 "id": 11082,
 "name": "Greater Astral Essence",
-"count": 2
+"count": 0
 }
 ]
 },
@@ -2250,7 +2250,7 @@
 {
 "id": 4305,
 "name": "Bolt of Silk Cloth",
-"count": 12
+"count": 6
 },
 {
 "id": 4291,
@@ -2260,7 +2260,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 6
+"count": 4
 },
 {
 "id": 249391,
@@ -2275,7 +2275,7 @@
 {
 "id": 11082,
 "name": "Greater Astral Essence",
-"count": 2
+"count": 0
 }
 ]
 },
@@ -3180,17 +3180,17 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 2
+"count": 1
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 2
+"count": 1
 },
 {
 "id": 3577,
 "name": "Gold Bar",
-"count": 2
+"count": 1
 }
 ]
 },
@@ -3215,17 +3215,17 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 2
+"count": 1
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 2
+"count": 1
 },
 {
 "id": 7079,
 "name": "Globe of Water",
-"count": 2
+"count": 1
 }
 ]
 },
@@ -3255,7 +3255,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 2
+"count": 1
 },
 {
 "id": 7077,
@@ -3285,12 +3285,12 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 2
+"count": 1
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 2
+"count": 1
 },
 {
 "id": 7971,
@@ -3320,17 +3320,17 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 2
+"count": 1
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 2
+"count": 1
 },
 {
 "id": 13926,
 "name": "Golden Pearl",
-"count": 2
+"count": 1
 }
 ]
 },
@@ -3355,17 +3355,17 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 2
+"count": 1
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 2
+"count": 1
 },
 {
 "id": 11178,
 "name": "Large Radiant Shard",
-"count": 2
+"count": 1
 }
 ]
 },
@@ -3440,7 +3440,7 @@
 {
 "id": 14048,
 "name": "Bolt of Runecloth",
-"count": 10
+"count": 6
 },
 {
 "id": 8343,
@@ -3450,17 +3450,17 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 10
+"count": 6
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 6
+"count": 4
 },
 {
 "id": 3577,
 "name": "Gold Bar",
-"count": 14
+"count": 6
 },
 {
 "id": 249427,
@@ -3480,7 +3480,7 @@
 {
 "id": 14048,
 "name": "Bolt of Runecloth",
-"count": 10
+"count": 6
 },
 {
 "id": 8343,
@@ -3490,17 +3490,17 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 10
+"count": 6
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 6
+"count": 4
 },
 {
 "id": 7079,
 "name": "Globe of Water",
-"count": 14
+"count": 6
 },
 {
 "id": 249427,
@@ -3520,7 +3520,7 @@
 {
 "id": 14048,
 "name": "Bolt of Runecloth",
-"count": 10
+"count": 6
 },
 {
 "id": 8343,
@@ -3530,17 +3530,17 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 10
+"count": 6
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 6
+"count": 4
 },
 {
 "id": 7077,
 "name": "Heart of Fire",
-"count": 14
+"count": 6
 },
 {
 "id": 249427,
@@ -3560,7 +3560,7 @@
 {
 "id": 14048,
 "name": "Bolt of Runecloth",
-"count": 10
+"count": 6
 },
 {
 "id": 8343,
@@ -3570,17 +3570,17 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 10
+"count": 6
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 6
+"count": 4
 },
 {
 "id": 7971,
 "name": "Black Pearl",
-"count": 14
+"count": 6
 },
 {
 "id": 249427,
@@ -3600,7 +3600,7 @@
 {
 "id": 14048,
 "name": "Bolt of Runecloth",
-"count": 10
+"count": 6
 },
 {
 "id": 8343,
@@ -3610,17 +3610,17 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 10
+"count": 6
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 6
+"count": 4
 },
 {
 "id": 13926,
 "name": "Golden Pearl",
-"count": 14
+"count": 2
 },
 {
 "id": 249427,
@@ -3640,7 +3640,7 @@
 {
 "id": 14048,
 "name": "Bolt of Runecloth",
-"count": 10
+"count": 6
 },
 {
 "id": 8343,
@@ -3650,17 +3650,17 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 10
+"count": 6
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 6
+"count": 4
 },
 {
 "id": 11178,
 "name": "Large Radiant Shard",
-"count": 14
+"count": 2
 },
 {
 "id": 249427,
@@ -5190,7 +5190,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 3
+"count": 2
 },
 {
 "id": 249427,
@@ -5220,7 +5220,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 3
+"count": 2
 },
 {
 "id": 3182,
@@ -5250,7 +5250,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 3
+"count": 2
 },
 {
 "id": 6371,
@@ -5280,7 +5280,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 3
+"count": 2
 },
 {
 "id": 1210,
@@ -5310,7 +5310,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 3
+"count": 2
 },
 {
 "id": 5498,
@@ -5340,7 +5340,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 3
+"count": 2
 },
 {
 "id": 249391,
@@ -5385,7 +5385,7 @@
 {
 "id": 4339,
 "name": "Bolt of Mageweave",
-"count": 12
+"count": 6
 },
 {
 "id": 8343,
@@ -5420,7 +5420,7 @@
 {
 "id": 4339,
 "name": "Bolt of Mageweave",
-"count": 12
+"count": 6
 },
 {
 "id": 8343,
@@ -5440,7 +5440,7 @@
 {
 "id": 7079,
 "name": "Globe of Water",
-"count": 4
+"count": 2
 }
 ]
 },
@@ -5455,7 +5455,7 @@
 {
 "id": 4339,
 "name": "Bolt of Mageweave",
-"count": 12
+"count": 6
 },
 {
 "id": 8343,
@@ -5475,7 +5475,7 @@
 {
 "id": 7077,
 "name": "Heart of Fire",
-"count": 4
+"count": 2
 }
 ]
 },
@@ -5490,7 +5490,7 @@
 {
 "id": 4339,
 "name": "Bolt of Mageweave",
-"count": 12
+"count": 6
 },
 {
 "id": 8343,
@@ -5510,7 +5510,7 @@
 {
 "id": 7971,
 "name": "Black Pearl",
-"count": 4
+"count": 2
 }
 ]
 },
@@ -5525,7 +5525,7 @@
 {
 "id": 4339,
 "name": "Bolt of Mageweave",
-"count": 12
+"count": 6
 },
 {
 "id": 8343,
@@ -5545,7 +5545,7 @@
 {
 "id": 13926,
 "name": "Golden Pearl",
-"count": 4
+"count": 1
 }
 ]
 },
@@ -5560,7 +5560,7 @@
 {
 "id": 4339,
 "name": "Bolt of Mageweave",
-"count": 12
+"count": 6
 },
 {
 "id": 8343,
@@ -5580,7 +5580,7 @@
 {
 "id": 11178,
 "name": "Large Radiant Shard",
-"count": 4
+"count": 2
 }
 ]
 },
@@ -5630,17 +5630,17 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 3577,
 "name": "Gold Bar",
-"count": 4
+"count": 2
 }
 ]
 },
@@ -5665,17 +5665,17 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 7079,
 "name": "Globe of Water",
-"count": 4
+"count": 2
 }
 ]
 },
@@ -5700,12 +5700,12 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 7077,
@@ -5735,12 +5735,12 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 7971,
@@ -5770,17 +5770,17 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 13926,
 "name": "Golden Pearl",
-"count": 4
+"count": 1
 }
 ]
 },
@@ -5805,17 +5805,17 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 11178,
 "name": "Large Radiant Shard",
-"count": 4
+"count": 1
 }
 ]
 },
@@ -6190,7 +6190,7 @@
 {
 "id": 4339,
 "name": "Bolt of Mageweave",
-"count": 18
+"count": 10
 },
 {
 "id": 8343,
@@ -6200,22 +6200,22 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 6
+"count": 4
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 3577,
 "name": "Gold Bar",
-"count": 10
+"count": 6
 },
 {
 "id": 11175,
 "name": "Greater Nether Essence",
-"count": 4
+"count": 0
 }
 ]
 },
@@ -6230,7 +6230,7 @@
 {
 "id": 4339,
 "name": "Bolt of Mageweave",
-"count": 18
+"count": 10
 },
 {
 "id": 8343,
@@ -6240,22 +6240,22 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 6
+"count": 4
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 7079,
 "name": "Globe of Water",
-"count": 10
+"count": 6
 },
 {
 "id": 11175,
 "name": "Greater Nether Essence",
-"count": 4
+"count": 0
 }
 ]
 },
@@ -6270,7 +6270,7 @@
 {
 "id": 4339,
 "name": "Bolt of Mageweave",
-"count": 18
+"count": 10
 },
 {
 "id": 8343,
@@ -6280,22 +6280,22 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 6
+"count": 4
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 7077,
 "name": "Heart of Fire",
-"count": 10
+"count": 6
 },
 {
 "id": 11175,
 "name": "Greater Nether Essence",
-"count": 4
+"count": 0
 }
 ]
 },
@@ -6310,7 +6310,7 @@
 {
 "id": 4339,
 "name": "Bolt of Mageweave",
-"count": 18
+"count": 10
 },
 {
 "id": 8343,
@@ -6320,22 +6320,22 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 6
+"count": 4
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 7971,
 "name": "Black Pearl",
-"count": 10
+"count": 6
 },
 {
 "id": 11175,
 "name": "Greater Nether Essence",
-"count": 4
+"count": 0
 }
 ]
 },
@@ -6350,7 +6350,7 @@
 {
 "id": 4339,
 "name": "Bolt of Mageweave",
-"count": 18
+"count": 10
 },
 {
 "id": 8343,
@@ -6360,22 +6360,22 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 6
+"count": 4
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 13926,
 "name": "Golden Pearl",
-"count": 10
+"count": 1
 },
 {
 "id": 11175,
 "name": "Greater Nether Essence",
-"count": 4
+"count": 0
 }
 ]
 },
@@ -6390,7 +6390,7 @@
 {
 "id": 4339,
 "name": "Bolt of Mageweave",
-"count": 18
+"count": 10
 },
 {
 "id": 8343,
@@ -6400,22 +6400,22 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 6
+"count": 4
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 11178,
 "name": "Large Radiant Shard",
-"count": 10
+"count": 2
 },
 {
 "id": 11175,
 "name": "Greater Nether Essence",
-"count": 4
+"count": 0
 }
 ]
 },
@@ -7130,7 +7130,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 2
+"count": 1
 },
 {
 "id": 249427,
@@ -7160,7 +7160,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 2
+"count": 1
 },
 {
 "id": 3182,
@@ -7190,7 +7190,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 2
+"count": 1
 },
 {
 "id": 6371,
@@ -7220,7 +7220,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 2
+"count": 1
 },
 {
 "id": 1210,
@@ -7250,7 +7250,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 2
+"count": 1
 },
 {
 "id": 5498,
@@ -7280,7 +7280,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 2
+"count": 1
 },
 {
 "id": 249391,
@@ -7300,7 +7300,7 @@
 {
 "id": 4305,
 "name": "Bolt of Silk Cloth",
-"count": 14
+"count": 8
 },
 {
 "id": 2321,
@@ -7310,7 +7310,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 8
+"count": 4
 },
 {
 "id": 249427,
@@ -7325,7 +7325,7 @@
 {
 "id": 11082,
 "name": "Greater Astral Essence",
-"count": 3
+"count": 0
 }
 ]
 },
@@ -7340,7 +7340,7 @@
 {
 "id": 4305,
 "name": "Bolt of Silk Cloth",
-"count": 14
+"count": 8
 },
 {
 "id": 2321,
@@ -7350,7 +7350,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 8
+"count": 4
 },
 {
 "id": 3182,
@@ -7365,7 +7365,7 @@
 {
 "id": 11082,
 "name": "Greater Astral Essence",
-"count": 3
+"count": 0
 }
 ]
 },
@@ -7380,7 +7380,7 @@
 {
 "id": 4305,
 "name": "Bolt of Silk Cloth",
-"count": 14
+"count": 8
 },
 {
 "id": 2321,
@@ -7390,7 +7390,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 8
+"count": 4
 },
 {
 "id": 6371,
@@ -7405,7 +7405,7 @@
 {
 "id": 11082,
 "name": "Greater Astral Essence",
-"count": 3
+"count": 0
 }
 ]
 },
@@ -7420,7 +7420,7 @@
 {
 "id": 4305,
 "name": "Bolt of Silk Cloth",
-"count": 14
+"count": 8
 },
 {
 "id": 2321,
@@ -7430,7 +7430,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 8
+"count": 4
 },
 {
 "id": 1210,
@@ -7445,7 +7445,7 @@
 {
 "id": 11082,
 "name": "Greater Astral Essence",
-"count": 3
+"count": 0
 }
 ]
 },
@@ -7460,7 +7460,7 @@
 {
 "id": 4305,
 "name": "Bolt of Silk Cloth",
-"count": 14
+"count": 8
 },
 {
 "id": 2321,
@@ -7470,7 +7470,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 8
+"count": 4
 },
 {
 "id": 5498,
@@ -7485,7 +7485,7 @@
 {
 "id": 11082,
 "name": "Greater Astral Essence",
-"count": 3
+"count": 0
 }
 ]
 },
@@ -7500,7 +7500,7 @@
 {
 "id": 4305,
 "name": "Bolt of Silk Cloth",
-"count": 14
+"count": 8
 },
 {
 "id": 2321,
@@ -7510,7 +7510,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 8
+"count": 4
 },
 {
 "id": 249391,
@@ -7525,7 +7525,7 @@
 {
 "id": 11082,
 "name": "Greater Astral Essence",
-"count": 3
+"count": 0
 }
 ]
 },
@@ -8230,7 +8230,7 @@
 {
 "id": 4339,
 "name": "Bolt of Mageweave",
-"count": 16
+"count": 8
 },
 {
 "id": 8343,
@@ -8240,22 +8240,22 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 3
+"count": 2
 },
 {
 "id": 3577,
 "name": "Gold Bar",
-"count": 8
+"count": 4
 },
 {
 "id": 11175,
 "name": "Greater Nether Essence",
-"count": 2
+"count": 0
 }
 ]
 },
@@ -8270,7 +8270,7 @@
 {
 "id": 4339,
 "name": "Bolt of Mageweave",
-"count": 16
+"count": 8
 },
 {
 "id": 8343,
@@ -8280,22 +8280,22 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 3
+"count": 2
 },
 {
 "id": 7079,
 "name": "Globe of Water",
-"count": 8
+"count": 4
 },
 {
 "id": 11175,
 "name": "Greater Nether Essence",
-"count": 2
+"count": 0
 }
 ]
 },
@@ -8310,7 +8310,7 @@
 {
 "id": 4339,
 "name": "Bolt of Mageweave",
-"count": 16
+"count": 8
 },
 {
 "id": 8343,
@@ -8320,22 +8320,22 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 3
+"count": 2
 },
 {
 "id": 7077,
 "name": "Heart of Fire",
-"count": 8
+"count": 4
 },
 {
 "id": 11175,
 "name": "Greater Nether Essence",
-"count": 2
+"count": 0
 }
 ]
 },
@@ -8350,7 +8350,7 @@
 {
 "id": 4339,
 "name": "Bolt of Mageweave",
-"count": 16
+"count": 8
 },
 {
 "id": 8343,
@@ -8360,22 +8360,22 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 3
+"count": 2
 },
 {
 "id": 7971,
 "name": "Black Pearl",
-"count": 8
+"count": 4
 },
 {
 "id": 11175,
 "name": "Greater Nether Essence",
-"count": 2
+"count": 0
 }
 ]
 },
@@ -8390,7 +8390,7 @@
 {
 "id": 4339,
 "name": "Bolt of Mageweave",
-"count": 16
+"count": 8
 },
 {
 "id": 8343,
@@ -8400,22 +8400,22 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 3
+"count": 2
 },
 {
 "id": 13926,
 "name": "Golden Pearl",
-"count": 8
+"count": 1
 },
 {
 "id": 11175,
 "name": "Greater Nether Essence",
-"count": 2
+"count": 0
 }
 ]
 },
@@ -8430,7 +8430,7 @@
 {
 "id": 4339,
 "name": "Bolt of Mageweave",
-"count": 16
+"count": 8
 },
 {
 "id": 8343,
@@ -8440,22 +8440,22 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 3
+"count": 2
 },
 {
 "id": 11178,
 "name": "Large Radiant Shard",
-"count": 8
+"count": 2
 },
 {
 "id": 11175,
 "name": "Greater Nether Essence",
-"count": 2
+"count": 0
 }
 ]
 },
@@ -9130,7 +9130,7 @@
 {
 "id": 4305,
 "name": "Bolt of Silk Cloth",
-"count": 10
+"count": 6
 },
 {
 "id": 4291,
@@ -9140,7 +9140,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 249427,
@@ -9155,7 +9155,7 @@
 {
 "id": 11082,
 "name": "Greater Astral Essence",
-"count": 2
+"count": 0
 }
 ]
 },
@@ -9170,7 +9170,7 @@
 {
 "id": 4305,
 "name": "Bolt of Silk Cloth",
-"count": 10
+"count": 6
 },
 {
 "id": 4291,
@@ -9180,7 +9180,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 3182,
@@ -9195,7 +9195,7 @@
 {
 "id": 11082,
 "name": "Greater Astral Essence",
-"count": 2
+"count": 0
 }
 ]
 },
@@ -9210,7 +9210,7 @@
 {
 "id": 4305,
 "name": "Bolt of Silk Cloth",
-"count": 10
+"count": 6
 },
 {
 "id": 4291,
@@ -9220,7 +9220,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 6371,
@@ -9235,7 +9235,7 @@
 {
 "id": 11082,
 "name": "Greater Astral Essence",
-"count": 2
+"count": 0
 }
 ]
 },
@@ -9250,7 +9250,7 @@
 {
 "id": 4305,
 "name": "Bolt of Silk Cloth",
-"count": 10
+"count": 6
 },
 {
 "id": 4291,
@@ -9260,7 +9260,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 1210,
@@ -9275,7 +9275,7 @@
 {
 "id": 11082,
 "name": "Greater Astral Essence",
-"count": 2
+"count": 0
 }
 ]
 },
@@ -9290,7 +9290,7 @@
 {
 "id": 4305,
 "name": "Bolt of Silk Cloth",
-"count": 10
+"count": 6
 },
 {
 "id": 4291,
@@ -9300,7 +9300,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 5498,
@@ -9315,7 +9315,7 @@
 {
 "id": 11082,
 "name": "Greater Astral Essence",
-"count": 2
+"count": 0
 }
 ]
 },
@@ -9330,7 +9330,7 @@
 {
 "id": 4305,
 "name": "Bolt of Silk Cloth",
-"count": 10
+"count": 6
 },
 {
 "id": 4291,
@@ -9340,7 +9340,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 249391,
@@ -9355,7 +9355,7 @@
 {
 "id": 11082,
 "name": "Greater Astral Essence",
-"count": 2
+"count": 0
 }
 ]
 },
@@ -9380,7 +9380,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 2
+"count": 1
 },
 {
 "id": 249427,
@@ -9410,7 +9410,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 2
+"count": 1
 },
 {
 "id": 3182,
@@ -9440,7 +9440,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 2
+"count": 1
 },
 {
 "id": 6371,
@@ -9470,7 +9470,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 2
+"count": 1
 },
 {
 "id": 1210,
@@ -9500,7 +9500,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 2
+"count": 1
 },
 {
 "id": 5498,
@@ -9530,7 +9530,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 2
+"count": 1
 },
 {
 "id": 249391,
@@ -10090,7 +10090,7 @@
 {
 "id": 2996,
 "name": "Bolt of Linen Cloth",
-"count": 12
+"count": 8
 },
 {
 "id": 2321,
@@ -10115,7 +10115,7 @@
 {
 "id": 4305,
 "name": "Bolt of Silk Cloth",
-"count": 8
+"count": 4
 },
 {
 "id": 2321,
@@ -10125,7 +10125,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 3
+"count": 2
 },
 {
 "id": 249427,
@@ -10145,7 +10145,7 @@
 {
 "id": 4305,
 "name": "Bolt of Silk Cloth",
-"count": 8
+"count": 4
 },
 {
 "id": 2321,
@@ -10155,7 +10155,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 3
+"count": 2
 },
 {
 "id": 3182,
@@ -10175,7 +10175,7 @@
 {
 "id": 4305,
 "name": "Bolt of Silk Cloth",
-"count": 8
+"count": 4
 },
 {
 "id": 2321,
@@ -10185,7 +10185,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 3
+"count": 2
 },
 {
 "id": 6371,
@@ -10205,7 +10205,7 @@
 {
 "id": 4305,
 "name": "Bolt of Silk Cloth",
-"count": 8
+"count": 4
 },
 {
 "id": 2321,
@@ -10215,7 +10215,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 3
+"count": 2
 },
 {
 "id": 1210,
@@ -10235,7 +10235,7 @@
 {
 "id": 4305,
 "name": "Bolt of Silk Cloth",
-"count": 8
+"count": 4
 },
 {
 "id": 2321,
@@ -10245,7 +10245,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 3
+"count": 2
 },
 {
 "id": 5498,
@@ -10265,7 +10265,7 @@
 {
 "id": 4305,
 "name": "Bolt of Silk Cloth",
-"count": 8
+"count": 4
 },
 {
 "id": 2321,
@@ -10275,7 +10275,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 3
+"count": 2
 },
 {
 "id": 249391,
@@ -10295,7 +10295,7 @@
 {
 "id": 4339,
 "name": "Bolt of Mageweave",
-"count": 28
+"count": 8
 },
 {
 "id": 8343,
@@ -10305,17 +10305,17 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 6
+"count": 3
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 3577,
 "name": "Gold Bar",
-"count": 12
+"count": 6
 }
 ]
 },
@@ -10330,7 +10330,7 @@
 {
 "id": 4339,
 "name": "Bolt of Mageweave",
-"count": 28
+"count": 8
 },
 {
 "id": 8343,
@@ -10340,17 +10340,17 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 6
+"count": 3
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 7079,
 "name": "Globe of Water",
-"count": 12
+"count": 6
 }
 ]
 },
@@ -10365,7 +10365,7 @@
 {
 "id": 4339,
 "name": "Bolt of Mageweave",
-"count": 28
+"count": 8
 },
 {
 "id": 8343,
@@ -10375,17 +10375,17 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 6
+"count": 3
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 7077,
 "name": "Heart of Fire",
-"count": 12
+"count": 6
 }
 ]
 },
@@ -10400,7 +10400,7 @@
 {
 "id": 4339,
 "name": "Bolt of Mageweave",
-"count": 28
+"count": 8
 },
 {
 "id": 8343,
@@ -10410,17 +10410,17 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 6
+"count": 3
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 7971,
 "name": "Black Pearl",
-"count": 12
+"count": 6
 }
 ]
 },
@@ -10435,7 +10435,7 @@
 {
 "id": 4339,
 "name": "Bolt of Mageweave",
-"count": 28
+"count": 8
 },
 {
 "id": 8343,
@@ -10445,17 +10445,17 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 6
+"count": 3
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 13926,
 "name": "Golden Pearl",
-"count": 12
+"count": 1
 }
 ]
 },
@@ -10470,7 +10470,7 @@
 {
 "id": 4339,
 "name": "Bolt of Mageweave",
-"count": 28
+"count": 8
 },
 {
 "id": 8343,
@@ -10480,17 +10480,17 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 6
+"count": 3
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 11178,
 "name": "Large Radiant Shard",
-"count": 12
+"count": 2
 }
 ]
 },
@@ -10560,7 +10560,7 @@
 {
 "id": 14048,
 "name": "Bolt of Runecloth",
-"count": 8
+"count": 4
 },
 {
 "id": 8343,
@@ -10570,17 +10570,17 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 8
+"count": 4
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 5
+"count": 4
 },
 {
 "id": 3577,
 "name": "Gold Bar",
-"count": 12
+"count": 6
 }
 ]
 },
@@ -10595,7 +10595,7 @@
 {
 "id": 14048,
 "name": "Bolt of Runecloth",
-"count": 8
+"count": 4
 },
 {
 "id": 8343,
@@ -10605,17 +10605,17 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 8
+"count": 4
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 5
+"count": 4
 },
 {
 "id": 7079,
 "name": "Globe of Water",
-"count": 12
+"count": 6
 }
 ]
 },
@@ -10630,7 +10630,7 @@
 {
 "id": 14048,
 "name": "Bolt of Runecloth",
-"count": 8
+"count": 4
 },
 {
 "id": 8343,
@@ -10640,17 +10640,17 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 8
+"count": 4
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 5
+"count": 4
 },
 {
 "id": 7077,
 "name": "Heart of Fire",
-"count": 12
+"count": 6
 }
 ]
 },
@@ -10665,7 +10665,7 @@
 {
 "id": 14048,
 "name": "Bolt of Runecloth",
-"count": 8
+"count": 4
 },
 {
 "id": 8343,
@@ -10675,17 +10675,17 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 8
+"count": 4
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 5
+"count": 4
 },
 {
 "id": 7971,
 "name": "Black Pearl",
-"count": 12
+"count": 6
 }
 ]
 },
@@ -10700,7 +10700,7 @@
 {
 "id": 14048,
 "name": "Bolt of Runecloth",
-"count": 8
+"count": 4
 },
 {
 "id": 8343,
@@ -10710,17 +10710,17 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 8
+"count": 4
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 5
+"count": 4
 },
 {
 "id": 13926,
 "name": "Golden Pearl",
-"count": 12
+"count": 2
 }
 ]
 },
@@ -10735,7 +10735,7 @@
 {
 "id": 14048,
 "name": "Bolt of Runecloth",
-"count": 8
+"count": 4
 },
 {
 "id": 8343,
@@ -10745,17 +10745,17 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 8
+"count": 4
 },
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 5
+"count": 4
 },
 {
 "id": 11178,
 "name": "Large Radiant Shard",
-"count": 12
+"count": 2
 }
 ]
 },
@@ -11146,16 +11146,6 @@
 "id": 14341,
 "name": "Rune Thread",
 "count": 1
-},
-{
-"id": 249430,
-"name": "Magenta Dye",
-"count": 4
-},
-{
-"id": 249409,
-"name": "Cerulean Dye",
-"count": 2
 }
 ]
 },
@@ -11820,7 +11810,7 @@
 {
 "id": 4339,
 "name": "Bolt of Mageweave",
-"count": 4
+"count": 2
 },
 {
 "id": 8343,
@@ -11850,7 +11840,7 @@
 {
 "id": 14048,
 "name": "Bolt of Runecloth",
-"count": 5
+"count": 4
 },
 {
 "id": 8170,
@@ -11925,7 +11915,7 @@
 {
 "id": 14342,
 "name": "Mooncloth",
-"count": 12
+"count": 4
 },
 {
 "id": 14344,
@@ -16765,7 +16755,7 @@
 {
 "id": 7070,
 "name": "Elemental Water",
-"count": 6
+"count": 2
 },
 {
 "id": 249427,
@@ -16805,7 +16795,7 @@
 {
 "id": 7067,
 "name": "Elemental Earth",
-"count": 6
+"count": 2
 },
 {
 "id": 249427,
@@ -17135,7 +17125,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 3
+"count": 1
 }
 ]
 },
@@ -17170,7 +17160,7 @@
 {
 "id": 249410,
 "name": "Sulfuric Acid",
-"count": 3
+"count": 2
 }
 ]
 },
@@ -18430,7 +18420,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 8
+"count": 1
 }
 ]
 },
@@ -18465,7 +18455,7 @@
 {
 "id": 249410,
 "name": "Sulfuric Acid",
-"count": 8
+"count": 4
 }
 ]
 },
@@ -18620,7 +18610,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 2
+"count": 1
 }
 ]
 },
@@ -20940,7 +20930,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 6
+"count": 1
 }
 ]
 },
@@ -20975,7 +20965,7 @@
 {
 "id": 249410,
 "name": "Sulfuric Acid",
-"count": 6
+"count": 3
 }
 ]
 },
@@ -22125,7 +22115,7 @@
 {
 "id": 7070,
 "name": "Elemental Water",
-"count": 4
+"count": 2
 }
 ]
 },
@@ -22150,7 +22140,7 @@
 {
 "id": 7067,
 "name": "Elemental Earth",
-"count": 4
+"count": 2
 }
 ]
 },
@@ -22300,7 +22290,7 @@
 {
 "id": 7070,
 "name": "Elemental Water",
-"count": 2
+"count": 1
 },
 {
 "id": 249427,
@@ -22380,7 +22370,7 @@
 {
 "id": 7067,
 "name": "Elemental Earth",
-"count": 2
+"count": 1
 },
 {
 "id": 249427,
@@ -22420,7 +22410,7 @@
 {
 "id": 7069,
 "name": "Elemental Air",
-"count": 2
+"count": 1
 },
 {
 "id": 249427,
@@ -22575,7 +22565,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 2
+"count": 1
 }
 ]
 },
@@ -22610,7 +22600,7 @@
 {
 "id": 249410,
 "name": "Sulfuric Acid",
-"count": 2
+"count": 1
 }
 ]
 },
@@ -23820,7 +23810,7 @@
 {
 "id": 7070,
 "name": "Elemental Water",
-"count": 8
+"count": 3
 },
 {
 "id": 249427,
@@ -23860,7 +23850,7 @@
 {
 "id": 7067,
 "name": "Elemental Earth",
-"count": 8
+"count": 3
 },
 {
 "id": 249427,
@@ -25055,7 +25045,7 @@
 {
 "id": 7070,
 "name": "Elemental Water",
-"count": 3
+"count": 1
 },
 {
 "id": 249427,
@@ -25095,7 +25085,7 @@
 {
 "id": 7067,
 "name": "Elemental Earth",
-"count": 3
+"count": 1
 },
 {
 "id": 249427,
@@ -25905,7 +25895,7 @@
 {
 "id": 7070,
 "name": "Elemental Water",
-"count": 4
+"count": 2
 },
 {
 "id": 249427,
@@ -25945,7 +25935,7 @@
 {
 "id": 7067,
 "name": "Elemental Earth",
-"count": 4
+"count": 2
 },
 {
 "id": 249427,
@@ -26760,7 +26750,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 3
+"count": 1
 }
 ]
 },
@@ -26930,7 +26920,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 4
+"count": 1
 }
 ]
 },
@@ -26965,7 +26955,7 @@
 {
 "id": 249410,
 "name": "Sulfuric Acid",
-"count": 4
+"count": 2
 }
 ]
 },
@@ -27590,7 +27580,7 @@
 {
 "id": 7070,
 "name": "Elemental Water",
-"count": 4
+"count": 2
 }
 ]
 },
@@ -27615,7 +27605,7 @@
 {
 "id": 7069,
 "name": "Elemental Air",
-"count": 4
+"count": 2
 }
 ]
 },
@@ -28730,7 +28720,7 @@
 {
 "id": 7070,
 "name": "Elemental Water",
-"count": 4
+"count": 1
 },
 {
 "id": 249427,
@@ -28770,7 +28760,7 @@
 {
 "id": 7069,
 "name": "Elemental Air",
-"count": 4
+"count": 1
 },
 {
 "id": 249427,
@@ -29320,7 +29310,7 @@
 {
 "id": 7070,
 "name": "Elemental Water",
-"count": 6
+"count": 2
 },
 {
 "id": 249427,
@@ -29360,7 +29350,7 @@
 {
 "id": 7069,
 "name": "Elemental Air",
-"count": 6
+"count": 2
 },
 {
 "id": 249427,
@@ -30425,7 +30415,7 @@
 {
 "id": 7070,
 "name": "Elemental Water",
-"count": 3
+"count": 1
 },
 {
 "id": 249427,
@@ -30465,7 +30455,7 @@
 {
 "id": 7069,
 "name": "Elemental Air",
-"count": 3
+"count": 1
 },
 {
 "id": 249427,
@@ -30780,7 +30770,7 @@
 {
 "id": 7070,
 "name": "Elemental Water",
-"count": 8
+"count": 3
 },
 {
 "id": 249427,
@@ -30820,7 +30810,7 @@
 {
 "id": 7069,
 "name": "Elemental Air",
-"count": 8
+"count": 3
 },
 {
 "id": 249427,
@@ -35453,7 +35443,7 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 249410,
@@ -35744,7 +35734,7 @@
 {
 "id": 248819,
 "name": "Fel Crystal",
-"count": 4
+"count": 2
 },
 {
 "id": 16203,
@@ -35764,7 +35754,7 @@
 {
 "id": 20725,
 "name": "Nexus Crystal",
-"count": 4
+"count": 2
 },
 {
 "id": 248820,
@@ -36678,12 +36668,12 @@
 {
 "id": 13180,
 "name": "Stratholme Holy Water",
-"count": 5
+"count": 2
 },
 {
 "id": 12735,
 "name": "Frayed Abomination Stitching",
-"count": 2
+"count": 1
 }
 ]
 },
@@ -36707,7 +36697,7 @@
 {
 "id": 12753,
 "name": "Skin of Shadow",
-"count": 2
+"count": 1
 }
 ]
 },
@@ -36774,7 +36764,7 @@
 {
 "id": 7076,
 "name": "Essence of Earth",
-"count": 4
+"count": 2
 }
 ]
 },
@@ -38760,7 +38750,7 @@
 {
 "id": 11178,
 "name": "Large Radiant Shard",
-"count": 3
+"count": 2
 },
 {
 "id": 11175,
@@ -38800,7 +38790,7 @@
 {
 "id": 11178,
 "name": "Large Radiant Shard",
-"count": 4
+"count": 2
 },
 {
 "id": 11175,
@@ -38855,12 +38845,12 @@
 {
 "id": 249431,
 "name": "Viridian Dye",
-"count": 8
+"count": 4
 },
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 249409,
@@ -38900,12 +38890,12 @@
 {
 "id": 249431,
 "name": "Viridian Dye",
-"count": 8
+"count": 4
 },
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 249409,
@@ -38945,12 +38935,12 @@
 {
 "id": 249431,
 "name": "Viridian Dye",
-"count": 8
+"count": 4
 },
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 249409,
@@ -39205,7 +39195,7 @@
 {
 "id": 11178,
 "name": "Large Radiant Shard",
-"count": 6
+"count": 4
 },
 {
 "id": 11177,
@@ -39235,7 +39225,7 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 4
+"count": 2
 }
 ]
 },
@@ -39255,7 +39245,7 @@
 {
 "id": 11177,
 "name": "Small Radiant Shard",
-"count": 4
+"count": 2
 },
 {
 "id": 11291,
@@ -39280,7 +39270,7 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 4
+"count": 2
 }
 ]
 },
@@ -39350,7 +39340,7 @@
 {
 "id": 11177,
 "name": "Small Radiant Shard",
-"count": 1
+"count": 2
 },
 {
 "id": 11291,
@@ -39429,7 +39419,7 @@
 {
 "id": 11178,
 "name": "Large Radiant Shard",
-"count": 4
+"count": 2
 },
 {
 "id": 11176,
@@ -39463,7 +39453,7 @@
 {
 "id": 11178,
 "name": "Large Radiant Shard",
-"count": 3
+"count": 2
 },
 {
 "id": 11176,
@@ -39473,12 +39463,12 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 4
+"count": 2
 }
 ]
 },
@@ -39497,7 +39487,7 @@
 {
 "id": 11178,
 "name": "Large Radiant Shard",
-"count": 5
+"count": 2
 },
 {
 "id": 11176,
@@ -39531,7 +39521,7 @@
 {
 "id": 11178,
 "name": "Large Radiant Shard",
-"count": 8
+"count": 2
 },
 {
 "id": 11176,
@@ -39546,7 +39536,7 @@
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 4
+"count": 2
 }
 ]
 },
@@ -39575,12 +39565,12 @@
 {
 "id": 249409,
 "name": "Cerulean Dye",
-"count": 4
+"count": 2
 },
 {
 "id": 249430,
 "name": "Magenta Dye",
-"count": 4
+"count": 2
 }
 ]
 },
@@ -40405,7 +40395,7 @@
 {
 "id": 13926,
 "name": "Golden Pearl",
-"count": 2
+"count": 1
 }
 ]
 },
@@ -45645,7 +45635,7 @@
 {
 "id": 7971,
 "name": "Black Pearl",
-"count": 4
+"count": 2
 }
 ]
 },
@@ -45680,7 +45670,7 @@
 {
 "id": 13926,
 "name": "Golden Pearl",
-"count": 4
+"count": 1
 }
 ]
 },
@@ -45715,7 +45705,7 @@
 {
 "id": 7079,
 "name": "Globe of Water",
-"count": 4
+"count": 2
 }
 ]
 },
@@ -46395,7 +46385,7 @@
 {
 "id": 12359,
 "name": "Thorium Bar",
-"count": 30
+"count": 18
 },
 {
 "id": 251291,
@@ -47435,7 +47425,7 @@
 {
 "id": 3860,
 "name": "Mithril Bar",
-"count": 20
+"count": 12
 },
 {
 "id": 7966,
@@ -47475,7 +47465,7 @@
 {
 "id": 3860,
 "name": "Mithril Bar",
-"count": 20
+"count": 12
 },
 {
 "id": 7966,
@@ -47515,7 +47505,7 @@
 {
 "id": 3860,
 "name": "Mithril Bar",
-"count": 20
+"count": 12
 },
 {
 "id": 7966,
@@ -47535,7 +47525,7 @@
 {
 "id": 7971,
 "name": "Black Pearl",
-"count": 8
+"count": 4
 },
 {
 "id": 11139,
@@ -47555,7 +47545,7 @@
 {
 "id": 3860,
 "name": "Mithril Bar",
-"count": 20
+"count": 12
 },
 {
 "id": 7966,
@@ -47575,7 +47565,7 @@
 {
 "id": 13926,
 "name": "Golden Pearl",
-"count": 8
+"count": 1
 },
 {
 "id": 11139,
@@ -47595,7 +47585,7 @@
 {
 "id": 3860,
 "name": "Mithril Bar",
-"count": 20
+"count": 12
 },
 {
 "id": 7966,
@@ -47615,7 +47605,7 @@
 {
 "id": 7079,
 "name": "Globe of Water",
-"count": 8
+"count": 4
 },
 {
 "id": 11139,
@@ -48225,7 +48215,7 @@
 {
 "id": 13926,
 "name": "Golden Pearl",
-"count": 4
+"count": 1
 }
 ]
 },
@@ -48825,7 +48815,7 @@
 {
 "id": 251291,
 "name": "Heavy Thorium Bar",
-"count": 20
+"count": 12
 },
 {
 "id": 7082,
@@ -49445,7 +49435,7 @@
 {
 "id": 251291,
 "name": "Heavy Thorium Bar",
-"count": 16
+"count": 10
 },
 {
 "id": 7078,
@@ -49945,7 +49935,7 @@
 {
 "id": 251291,
 "name": "Heavy Thorium Bar",
-"count": 24
+"count": 16
 },
 {
 "id": 7082,
@@ -50305,7 +50295,7 @@
 {
 "id": 13926,
 "name": "Golden Pearl",
-"count": 4
+"count": 1
 }
 ]
 },
@@ -50345,7 +50335,7 @@
 {
 "id": 12359,
 "name": "Thorium Bar",
-"count": 20
+"count": 12
 },
 {
 "id": 7966,
@@ -50385,7 +50375,7 @@
 {
 "id": 12359,
 "name": "Thorium Bar",
-"count": 20
+"count": 12
 },
 {
 "id": 7966,
@@ -50425,7 +50415,7 @@
 {
 "id": 12359,
 "name": "Thorium Bar",
-"count": 20
+"count": 12
 },
 {
 "id": 7966,
@@ -50445,7 +50435,7 @@
 {
 "id": 7971,
 "name": "Black Pearl",
-"count": 6
+"count": 3
 },
 {
 "id": 249427,
@@ -50465,7 +50455,7 @@
 {
 "id": 12359,
 "name": "Thorium Bar",
-"count": 20
+"count": 12
 },
 {
 "id": 7966,
@@ -50485,7 +50475,7 @@
 {
 "id": 13926,
 "name": "Golden Pearl",
-"count": 6
+"count": 1
 },
 {
 "id": 249427,
@@ -50505,7 +50495,7 @@
 {
 "id": 12359,
 "name": "Thorium Bar",
-"count": 20
+"count": 12
 },
 {
 "id": 7966,
@@ -50525,7 +50515,7 @@
 {
 "id": 7079,
 "name": "Globe of Water",
-"count": 6
+"count": 3
 },
 {
 "id": 249427,
@@ -51005,7 +50995,7 @@
 {
 "id": 251291,
 "name": "Heavy Thorium Bar",
-"count": 8
+"count": 6
 },
 {
 "id": 249726,
@@ -51150,7 +51140,7 @@
 {
 "id": 12359,
 "name": "Thorium Bar",
-"count": 24
+"count": 16
 },
 {
 "id": 7966,
@@ -51185,7 +51175,7 @@
 {
 "id": 12359,
 "name": "Thorium Bar",
-"count": 24
+"count": 16
 },
 {
 "id": 7966,
@@ -51220,7 +51210,7 @@
 {
 "id": 12359,
 "name": "Thorium Bar",
-"count": 24
+"count": 16
 },
 {
 "id": 7966,
@@ -51240,7 +51230,7 @@
 {
 "id": 7971,
 "name": "Black Pearl",
-"count": 10
+"count": 5
 }
 ]
 },
@@ -51255,7 +51245,7 @@
 {
 "id": 12359,
 "name": "Thorium Bar",
-"count": 24
+"count": 16
 },
 {
 "id": 7966,
@@ -51275,7 +51265,7 @@
 {
 "id": 13926,
 "name": "Golden Pearl",
-"count": 10
+"count": 1
 }
 ]
 },
@@ -51290,7 +51280,7 @@
 {
 "id": 12359,
 "name": "Thorium Bar",
-"count": 24
+"count": 16
 },
 {
 "id": 7966,
@@ -51310,7 +51300,7 @@
 {
 "id": 7079,
 "name": "Globe of Water",
-"count": 10
+"count": 5
 }
 ]
 },
@@ -51510,7 +51500,7 @@
 {
 "id": 12359,
 "name": "Thorium Bar",
-"count": 16
+"count": 10
 },
 {
 "id": 7966,
@@ -51550,7 +51540,7 @@
 {
 "id": 12359,
 "name": "Thorium Bar",
-"count": 16
+"count": 10
 },
 {
 "id": 7966,
@@ -51590,7 +51580,7 @@
 {
 "id": 12359,
 "name": "Thorium Bar",
-"count": 16
+"count": 10
 },
 {
 "id": 7966,
@@ -51610,7 +51600,7 @@
 {
 "id": 7971,
 "name": "Black Pearl",
-"count": 6
+"count": 3
 },
 {
 "id": 11139,
@@ -51630,7 +51620,7 @@
 {
 "id": 12359,
 "name": "Thorium Bar",
-"count": 16
+"count": 10
 },
 {
 "id": 7966,
@@ -51650,7 +51640,7 @@
 {
 "id": 13926,
 "name": "Golden Pearl",
-"count": 6
+"count": 1
 },
 {
 "id": 11139,
@@ -51670,7 +51660,7 @@
 {
 "id": 12359,
 "name": "Thorium Bar",
-"count": 16
+"count": 10
 },
 {
 "id": 7966,
@@ -51690,7 +51680,7 @@
 {
 "id": 7079,
 "name": "Globe of Water",
-"count": 6
+"count": 3
 },
 {
 "id": 11139,
@@ -51865,12 +51855,12 @@
 {
 "id": 12359,
 "name": "Thorium Bar",
-"count": 20
+"count": 12
 },
 {
 "id": 251291,
 "name": "Heavy Thorium Bar",
-"count": 8
+"count": 6
 },
 {
 "id": 7082,
@@ -55968,9 +55958,9 @@
 "count": 1
 },
 {
-"id": 12655,
-"name": "Enchanted Thorium Bar",
-"count": 2
+"id": 12359,
+"name": "Thorium Bar",
+"count": 1
 },
 {
 "id": 15992,
@@ -57880,7 +57870,7 @@
 {
 "id": 4339,
 "name": "Bolt of Mageweave",
-"count": 4
+"count": 2
 }
 ]
 },
@@ -58530,7 +58520,7 @@
 {
 "id": 12359,
 "name": "Thorium Bar",
-"count": 8
+"count": 6
 }
 ]
 },
@@ -58543,29 +58533,19 @@
 "item": 260827,
 "reagents": [
 {
-"id": 7082,
-"name": "Essence of Air",
-"count": 6
+"id": 15994,
+"name": "Thorium Widget",
+"count": 2
 },
 {
 "id": 16204,
 "name": "Illusion Dust",
-"count": 6
-},
-{
-"id": 248820,
-"name": "Torbernite",
 "count": 2
 },
 {
-"id": 251290,
-"name": "Legionite Bar",
+"id": 15992,
+"name": "Dense Blasting Powder",
 "count": 2
-},
-{
-"id": 248823,
-"name": "Marefoil",
-"count": 4
 }
 ]
 },
@@ -58900,7 +58880,7 @@
 {
 "id": 12359,
 "name": "Thorium Bar",
-"count": 3
+"count": 2
 },
 {
 "id": 3860,
