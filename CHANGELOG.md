@@ -1,16 +1,16 @@
 # Gearscout Forever
 
-## v1.2.0
-
-New Materials tab with the 588 reagents that recipes use, by category. Each one shows where to get it: herb and ore nodes with map pins on both continents, creatures to skin, fishing zones, vendors, the recipe that makes it and the mobs that drop it most. It also lists the recipes that need it. Clicking a reagent in the Recipes tab opens it here, and /fif mats opens the tab. Reagent tooltips and /fif where now cover materials too.
-
 ## v1.1.0
 
 New Recipes tab with all 2494 profession recipes on WoW: Forever, sorted by profession and category. Each recipe shows its reagents and how many you carry, the skill it needs, tools and crafting station, and where to learn it: the closest trainers of your faction with their price, the recipe item with its vendors and drop chances, or the quest that teaches it. Every source has a map pin and a waypoint, and the recipe item can be tracked like any other item. /fif recipes opens the tab.
 
+New Materials tab with the 588 reagents that recipes use, by category. Each one shows where to get it: herb and ore nodes with map pins on both continents, creatures to skin, fishing zones, vendors, the recipe that makes it and the mobs that drop it most. It also lists the recipes that need it. Clicking a reagent in the Recipes tab opens it here, and /fif mats opens the tab. Reagent tooltips and /fif where now cover materials too.
+
 The addon now remembers the recipes you know and your profession skill when you open the profession window, what each trainer teaches, and recipe items you see at vendors or in loot. Recipes added by Forever that no database knows yet get their trainer or source this way.
 
 The minimap button now sits at the top right of the minimap, where nothing covers it. If you never moved it, it moves there once by itself. /fif minimap reset shows it again at that spot.
+
+Updated data after the WoW: Forever hotfixes of December 8 and 9: 191 recipes have new reagents (most now need fewer materials), 17 items have new Use effects, and drop chances come from more player submissions.
 
 ## v1.0.0
 
