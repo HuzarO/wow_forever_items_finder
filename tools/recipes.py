@@ -174,6 +174,8 @@ def build(api_recipes: list[dict], classic: dict, item_tpl: dict, items_json: di
         out = {"n": r["name"], "p": prof}
         if made:
             out["c"] = made
+        if r.get("description"):
+            out["d"] = " ".join(r["description"].split())
         reagents = []
         for rg in r.get("reagents", []):
             reagents += [rg["id"], rg["count"]]

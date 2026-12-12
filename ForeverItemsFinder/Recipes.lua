@@ -54,6 +54,7 @@ local function store()
   S.known = S.known or {}       -- [char] = { [recipeKey] = true }
   S.skill = S.skill or {}       -- [char] = { [profession] = {rank, max} }
   S.trainers = S.trainers or {} -- [recipeKey] = { [npcId] = { cost=, s= } } seen on Forever
+  S.effects = S.effects or {}   -- [recipeKey] = description read from the profession window
   S.ui = S.ui or {}
   return S
 end
@@ -85,6 +86,41 @@ function R.Find(itemId, name, spellId)
   if spellId and ns.Recipes and ns.Recipes[spellId] then return spellId end
   if itemId and byItem[itemId] then return byItem[itemId] end
   if name then return byName[norm(name)] end
+end
+
+-------------------------------------------------------------------------------
+-- what a recipe does (enchants and other recipes that make no item)
+-------------------------------------------------------------------------------
+local function clean(text)
+  if type(text) ~= "string" then return nil end
+  text = string.gsub(text, "^%s+", "")
+  text = string.gsub(text, "%s+$", "")
+  return text ~= "" and text or nil
+end
+
+local pendingSpells = {}
+local function spellDescription(id, request)
+  local d
+  if C_Spell and C_Spell.GetSpellDescription then d = C_Spell.GetSpellDescription(id)
+  elseif GetSpellDescription then d = GetSpellDescription(id) end
+  d = clean(d)
+  if not d and request and not pendingSpells[id] and C_Spell and C_Spell.RequestLoadSpellData then
+    pendingSpells[id] = true
+    pcall(C_Spell.RequestLoadSpellData, id)
+  end
+  return d
+end
+
+--- The effect text of a recipe: Blizzard API description, else what the profession window
+--- showed, else the spell description from the game client (vanilla spell ids only).
+--- noRequest skips asking the client to load spell data (used by search).
+function R.Effect(key, noRequest)
+  local r = R.Get(key)
+  if not r then return nil end
+  if r.d then return r.d end
+  local e = store().effects[key]
+  if e then return e end
+  if type(key) == "number" and key > 0 then return spellDescription(key, not noRequest) end
 end
 
 -------------------------------------------------------------------------------
@@ -226,13 +262,24 @@ function R.ScanTradeSkill()
   local n = 0
   if C_TradeSkillUI and C_TradeSkillUI.GetAllRecipeIDs then
     local ok, ids = pcall(C_TradeSkillUI.GetAllRecipeIDs)
+    local S = store()
     for _, rid in ipairs(ok and ids or {}) do
       local info = C_TradeSkillUI.GetRecipeInfo and C_TradeSkillUI.GetRecipeInfo(rid)
-      if info and info.learned then
+      if info then
         local itemId
         if C_TradeSkillUI.GetRecipeItemLink then itemId = idFromLink(C_TradeSkillUI.GetRecipeItemLink(rid)) end
         local key = R.Find(itemId, info.name, rid)
-        if key then markKnown(key); n = n + 1 end
+        if key and info.learned then markKnown(key); n = n + 1 end
+        local r = key and R.Get(key)
+        if r and not r.c and not r.d then
+          local d
+          if C_TradeSkillUI.GetRecipeDescription then
+            local okd, txt = pcall(C_TradeSkillUI.GetRecipeDescription, rid, {})
+            d = okd and clean(txt) or nil
+          end
+          d = d or spellDescription(rid, false)
+          if d then S.effects[key] = d end
+        end
       end
     end
   end
@@ -545,6 +592,10 @@ function R.Filter(f)
     end
     if ok and text then
       local hit = string.find(string.lower(r.n or ""), text, 1, true) ~= nil
+      if not hit and not r.c then
+        local e = R.Effect(key, true)
+        hit = e ~= nil and string.find(string.lower(e), text, 1, true) ~= nil
+      end
       if not hit and r.r then
         for i = 1, #r.r, 2 do
           local n = ns.SourceItemName and ns.SourceItemName(r.r[i])
@@ -751,10 +802,19 @@ end
 if CreateFrame then
   local ev = CreateFrame("Frame")
   for _, e in ipairs({ "PLAYER_LOGIN", "SKILL_LINES_CHANGED", "TRADE_SKILL_SHOW", "TRADE_SKILL_UPDATE",
-    "TRADE_SKILL_LIST_UPDATE", "TRAINER_SHOW", "TRAINER_UPDATE", "LEARNED_SPELL_IN_TAB", "NEW_RECIPE_LEARNED" }) do
+    "TRADE_SKILL_LIST_UPDATE", "TRAINER_SHOW", "TRAINER_UPDATE", "LEARNED_SPELL_IN_TAB", "NEW_RECIPE_LEARNED",
+    "SPELL_DATA_LOAD_RESULT" }) do
     pcall(ev.RegisterEvent, ev, e)
   end
-  ev:SetScript("OnEvent", function(_, event)
+  ev:SetScript("OnEvent", function(_, event, arg1)
+    if event == "SPELL_DATA_LOAD_RESULT" then
+      -- fires for every spell the client loads; only react to the ones asked for above
+      if arg1 and pendingSpells[arg1] then
+        pendingSpells[arg1] = nil
+        if ns.RecipesTab and ns.RecipesTab.OnSpellLoaded then pcall(ns.RecipesTab.OnSpellLoaded, arg1) end
+      end
+      return
+    end
     local ok, err = pcall(function()
       if event == "TRAINER_SHOW" or event == "TRAINER_UPDATE" then R.ScanTrainer()
       elseif event == "TRADE_SKILL_SHOW" or event == "TRADE_SKILL_UPDATE" or event == "TRADE_SKILL_LIST_UPDATE" then

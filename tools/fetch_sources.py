@@ -120,6 +120,9 @@ def fetch_professions(c: Cached, workers: int):
         if not r:
             continue
         rec = {"id": rid, "name": _name(r.get("name"), c.locale), "skill": pid, "profession": pname, "tier": tier}
+        desc = _name(r.get("description"), c.locale)
+        if desc:  # enchants and other recipes that make no item say here what they do
+            rec["description"] = desc
         for key, out in (("crafted_item", "item"), ("alliance_crafted_item", "item_a"), ("horde_crafted_item", "item_h")):
             if r.get(key):
                 rec[out] = r[key]["id"]

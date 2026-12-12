@@ -204,12 +204,55 @@ check(WorldMapFrame.shown, "Map button opens the world map")
 T.detail.mapAll.scripts.OnClick(T.detail.mapAll)
 T.Select(502)
 T.detail.track.scripts.OnClick(T.detail.track)
-check(ns.IsTracked(200), "Track follows the recipe item")
+check(ns.IsRecipeTracked(502), "Track adds the recipe itself to the tracker")
+T.detail.track.scripts.OnClick(T.detail.track)
+check(not ns.IsRecipeTracked(502), "second click untracks it")
+T.Select(3001)
+T.detail.track.scripts.OnClick(T.detail.track)
+check(ns.IsRecipeTracked(3001), "trainer-only recipes can be tracked too")
+ns.Tracker.Refresh()
+ns.Tracker.Untrack(ns.Tracker.RecipeId(3001))
 SlashCmdList.FOREVERITEMSFINDER("recipes enchant")
 check(#T.list.keys == 1 and T.list.keys[1] == 7000, "/fif recipes searches all professions")
 T.profDrop.scripts.OnClick(T.profDrop)
 T.catDrop.scripts.OnClick(T.catDrop)
 button("Reset").scripts.OnClick()
+
+-- what a recipe does: API description, profession window, client spell description
+local requested
+C_Spell = {
+  GetSpellDescription = function(id) if id == 7000 then return "Permanently enchant bracers to increase Stamina by 1. " end return "" end,
+  RequestLoadSpellData = function(id) requested = id end,
+}
+check(R.Effect(7000) == "Permanently enchant bracers to increase Stamina by 1.", "vanilla enchant effect from the client")
+check(R.Effect(2963) == nil and requested == 2963, "missing spell data is requested")
+ns.Recipes[-54406] = { n = "Enchant Weapon - Insight", p = 333, r = { 301, 4 }, new = 1,
+  d = "Permanently enchant a weapon to increase Intellect by 6." }
+R.ResetIndex()
+check(R.Effect(-54406):find("Intellect by 6", 1, true), "API description")
+check(keys({ text = "intellect" }) == "-54406", "search finds enchants by what they do")
+T.Select(-54406)
+local sawHeader, sawEffect = false, false
+for _, l in ipairs(T.detail.pool) do
+  local t = l.shown and rawget(l.text, "text") or ""
+  if t:find("Effect", 1, true) then sawHeader = true end
+  if t:find("Intellect by 6", 1, true) then sawEffect = true end
+end
+check(sawHeader and sawEffect, "detail shows the enchant effect")
+ns.Recipes[-54406].d = nil
+check(R.Effect(-54406) == nil)
+C_TradeSkillUI = {
+  GetAllRecipeIDs = function() return { 99001 } end,
+  GetRecipeInfo = function() return { name = "Enchant Weapon - Insight", learned = false } end,
+  GetRecipeDescription = function() return "Permanently enchant a weapon to increase Intellect by 7." end,
+}
+R.ScanTradeSkill()
+check(R.Effect(-54406) == "Permanently enchant a weapon to increase Intellect by 7.", "effect read from the profession window")
+check(not R.IsKnown(-54406), "seeing a recipe does not mark it known")
+C_TradeSkillUI, C_Spell = nil, nil
+ns.Recipes[-54406] = nil
+R.Store().effects[-54406] = nil
+R.ResetIndex()
 
 -- materials: sources (gathering on both continents, skinning, fishing), categories, tags, filters
 check(R.Material(301) and #R.Material(301).uses == 3, "Silkweed used by three recipes")

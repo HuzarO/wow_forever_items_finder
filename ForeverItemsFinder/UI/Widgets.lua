@@ -60,7 +60,9 @@ function W.Tooltip(widget, title, lines)
   widget:HookScript("OnEnter", function(self)
     GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
     GameTooltip:AddLine(type(title) == "function" and title() or title)
-    for _, l in ipairs(lines or {}) do GameTooltip:AddLine(l, 1, 1, 1, true) end
+    local list = lines
+    if type(list) == "function" then list = list() end
+    for _, l in ipairs(list or {}) do GameTooltip:AddLine(l, 1, 1, 1, true) end
     GameTooltip:Show()
   end)
   widget:HookScript("OnLeave", function() GameTooltip:Hide() end)

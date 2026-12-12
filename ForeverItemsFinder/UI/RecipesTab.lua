@@ -44,8 +44,11 @@ local function showRecipeTooltip(owner, key)
     GameTooltip:SetItemByID(r.c)
   elseif key > 0 and GameTooltip.SetSpellByID then
     GameTooltip:SetSpellByID(key)
+    if r.d then GameTooltip:AddLine(r.d, 1, 1, 1, true) end
   else
     GameTooltip:AddLine(r.n)
+    local effect = RDB().Effect(key)
+    if effect then GameTooltip:AddLine(effect, 1, 1, 1, true) end
   end
   GameTooltip:Show()
 end
@@ -267,8 +270,9 @@ local function CreateDetail(p)
     "and sets a waypoint to the closest one." })
   d.track = W.Button(d, "Track", 80, function() if d.onTrack then d.onTrack() end end)
   d.track:SetPoint("LEFT", d.mapAll, "RIGHT", 4, 0)
-  W.Tooltip(d.track, function() return d.trackTip or "Track" end, { "Adds the item to the tracker like a quest,",
-    "with its sources pinned on the map." })
+  W.Tooltip(d.track, function() return d.trackTip or "Track" end, function()
+    return d.trackLines or { "Adds the item to the tracker like a quest,", "with its sources pinned on the map." }
+  end)
   d.link = W.Button(d, "Link", 60, function()
     local link = d.linkItem and itemLink(d.linkItem)
     if link and ns.ItemUI then ns.ItemUI.InsertLink(link) end
@@ -437,11 +441,12 @@ function T.ShowDetail()
   if not r then return T.RenderDetail(d, nil) end
   d.onMap = function() showOnMap(r.n, RDB().HowToLearn(key), true) end
   d.mapTip = "Where to learn it"
+  local trackId = ns.Tracker and ns.Tracker.RecipeId and ns.Tracker.RecipeId(key)
   d.onTrack = function()
-    local ri = T.RecipeItem(key)
-    if ri and ns.Tracker then ns.Tracker.Toggle(ri); T.ShowDetail() end
+    if trackId then ns.Tracker.Toggle(trackId); T.ShowDetail() end
   end
-  d.trackTip = "Track the recipe item"
+  d.trackTip = "Track this recipe"
+  d.trackLines = { "Adds the recipe to the tracker with the closest", "place to learn it pinned on the map." }
   d.linkItem = r.c
   d.onIconEnter = function(self) showRecipeTooltip(self, key) end
 
@@ -453,12 +458,19 @@ function T.ShowDetail()
   end
   if RDB().IsKnown(key) then bits[#bits + 1] = "|cff40ff40known|r" end
   if r.new then bits[#bits + 1] = "|cff33ff99new in Forever|r" end
-  local ri = T.RecipeItem(key)
-  d.track:SetEnabled(ri ~= nil and ns.Tracker ~= nil)
-  d.track:SetText((ri and ns.IsTracked and ns.IsTracked(ri)) and "Untrack" or "Track")
+  d.track:SetEnabled(trackId ~= nil)
+  d.track:SetText((trackId and ns.IsTracked(trackId)) and "Untrack" or "Track")
   d.link:SetEnabled(r.c ~= nil)
 
   local lines = {}
+  local effect = RDB().Effect(key)
+  if effect and (not r.c or r.d) then
+    lines[#lines + 1] = { header = "Effect" }
+    lines[#lines + 1] = { text = "|cffffffff" .. effect .. "|r" }
+  elseif not r.c and type(key) == "number" and key < 0 then
+    lines[#lines + 1] = { header = "Effect" }
+    lines[#lines + 1] = { text = "|cff999999Not known yet. Open your profession window once and Gearscout reads it from there.|r" }
+  end
   local reagents = RDB().Reagents(key)
   if #reagents > 0 then
     lines[#lines + 1] = { header = "Reagents (click one to see where to get it)" }
@@ -518,6 +530,10 @@ function T.Run()
   if not still then T.selected = keys[1] end
   T.ShowDetail()
   T.list:Refresh()
+end
+
+function T.OnSpellLoaded()
+  if T.detail and T.detail:IsVisible() and T.selected then T.ShowDetail() end
 end
 
 function T.OnDataChanged()
