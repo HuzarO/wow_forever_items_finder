@@ -1,5 +1,13 @@
 # Gearscout Forever
 
+## v1.2.0 (not released yet)
+
+Enchants now show what they do. Picking a recipe like Enchant Weapon - Insight in the Recipes tab shows its effect, the tooltip includes it, and searching for a stat such as intellect finds the enchants that give it. Recipes added by Forever that the data does not describe yet are read from your profession window the first time you open it.
+
+Any recipe can now be tracked, including the ones only a trainer teaches. Track adds the recipe itself to the tracker with the closest place to learn it pinned on the map, and it shows as learned once you know it. Before, the button only worked for recipes that come from a recipe item.
+
+Drop chances come from more player submissions to Forever Drop Tables, and boss loot is updated from Dungeon Crawler Forever.
+
 ## v1.1.0
 
 New Recipes tab with all 2494 profession recipes on WoW: Forever, sorted by profession and category. Each recipe shows its reagents and how many you carry, the skill it needs, tools and crafting station, and where to learn it: the closest trainers of your faction with their price, the recipe item with its vendors and drop chances, or the quest that teaches it. Every source has a map pin and a waypoint, and the recipe item can be tracked like any other item. /fif recipes opens the tab.
