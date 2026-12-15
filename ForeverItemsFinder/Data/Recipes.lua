@@ -14,7 +14,7 @@ ns.RecipeItemPrices = {[728]=200,[2406]=100,[2407]=650,[2408]=500,[2409]=1400,[2
 ns.Recipes = {}
 do local R = ns.Recipes
 R[-60362]={n="Centaur Hoofwarmers",p=165,c=274490,r={4304,12,8343,2},new=1,ic={4,2}}
-R[-59890]={n="Enchant Boots - Speed",p=333,r={11178,2,11176,8,11175,2,12361,1},new=1}
+R[-59890]={n="Enchant Boots - Speed",p=333,d="Permanently enchant boots to increase movement speed by 8%.",r={11178,2,11176,8,11175,2,12361,1},new=1}
 R[-59526]={n="Winter Boots",p=165,c=34086,r={2840,1,2997,1,8170,4,14341,1},new=1,ic={4,5}}
 R[-59525]={n="Red Winter Clothes",p=197,c=34085,r={14048,4,2997,1,2604,2,14341,1},new=1,ic={4,5}}
 R[-59524]={n="Green Winter Clothes",p=197,c=34087,r={14048,4,2997,1,2605,2,14341,1},new=1,ic={4,5}}
@@ -38,9 +38,9 @@ R[-59488]={n="Satchel of Dark Iron Bombs",p=202,c=285278,r={16005,20,8170,6,1056
 R[-59487]={n="Satchel of Iron Bombs",p=202,c=285277,r={4394,20,4304,6,4389,1},new=1,ic={2,16}}
 R[-59486]={n="Satchel of Bronze Bombs",p=202,c=285276,r={4380,20,2319,6,4375,1},new=1,ic={2,16}}
 R[-59485]={n="Satchel of Copper Bombs",p=202,c=285275,r={4360,20,2318,6,4359,4},new=1,ic={2,16}}
-R[-59405]={n="Transmute: Legionite",p=171,c=251290,r={251291,1,248819,1},new=1}
+R[-59405]={n="Transmute: Legionite",p=171,c=251290,d="Transmutes a bar of Heavy Thorium and a Fel Crystal into a Legionite Bar.",r={251291,1,248819,1},new=1}
 R[-59404]={n="Unsanctified Grenade",p=202,c=284869,r={18631,1,12359,1,15992,3,14047,2},new=1}
-R[-59138]={n="Enchant 2H Weapon - Strength",p=333,r={14344,8,16203,10,16204,8,12363,4},new=1}
+R[-59138]={n="Enchant 2H Weapon - Strength",p=333,d="Permanently enchant a two-handed melee weapon to grant +25 Strength.",r={14344,8,16203,10,16204,8,12363,4},new=1}
 R[-59104]={n="Smelt Azerothium",p=186,c=249726,r={249426,2,3857,1},new=1}
 R[-59093]={n="Dented Goggles",p=202,c=280313,r={5507,1,4389,1,3860,2},new=1,ic={4,4}}
 R[-59092]={n="Stuckbutton Goggles",p=202,c=280312,r={5507,1,4389,1,4234,8},new=1,ic={4,3}}
@@ -78,7 +78,7 @@ R[-58880]={n="Totem of Urgency",p=333,c=279249,r={274030,1,20725,1,16203,2,16204
 R[-58879]={n="Libram of Infusion",p=333,c=279248,r={274030,1,20725,1,16203,2,16204,12},new=1,ic={4,7}}
 R[-58878]={n="Steadfast Libram",p=333,c=279247,r={274030,1,20725,1,16203,2,16204,12},new=1,ic={4,7}}
 R[-58877]={n="Torch of Light",p=333,c=279246,r={274030,2,20725,1,14344,6,16202,5},new=1,ic={2,19}}
-R[-58875]={n="Smelt Heavy Thorium",p=186,c=251291,r={248815,1},new=1}
+R[-58875]={n="Smelt Heavy Thorium",p=186,c=251291,d="Allows the miner to smelt a chunk of heavy thorium ore into a heavy thorium bar. Smelting heavy thorium requires a molten foundry.",r={248815,1},new=1}
 R[-58812]={n="Light Leather Reagent Bag",p=165,c=277715,r={2318,8,4231,1,2320,3},new=1}
 R[-58811]={n="Rough Copper Chain Boots",p=164,c=277672,r={2840,9},new=1,ic={4,3}}
 R[-58794]={n="Harvester Override Signalcaster",p=202,c=277132,r={255007,4,4363,2,4405,1},new=1}
@@ -177,7 +177,7 @@ R[-58569]={n="Venomspew Gloves",p=197,c=275604,r={14048,4,14343,1,7082,3,14341,6
 R[-58479]={n="Savory Whimsyfin Delight",p=185,c=251525,r={251524,1,2678,1},new=1}
 R[-58469]={n="Plain Ol' Paletusk",p=185,c=274976,r={769,2,2678,1},new=1}
 R[-58468]={n="Briny Seafood Stew",p=185,c=274971,r={730,2,12206,1,2692,1},new=1}
-R[-58428]={n="Enchant Gloves - Lotus Claw",p=333,r={248822,1,14343,2,16204,12,16202,4},new=1}
+R[-58428]={n="Enchant Gloves - Lotus Claw",p=333,d="Permanently enchant a pair of gloves to give a small chance to acquire Death Lotus when gathering any herb in Hyjal.",r={248822,1,14343,2,16204,12,16202,4},new=1}
 R[-58426]={n="Sweetpaw Jam",p=185,c=267341,r={249796,3,3713,1},new=1}
 R[-58425]={n="Swiftstrike Shot",p=202,c=274388,r={251291,8,12365,8,7067,1},new=1}
 R[-58424]={n="Swiftfeather Arrow",p=202,c=274387,r={251291,8,17056,5,7069,1},new=1}
@@ -254,34 +254,34 @@ R[-58332]={n="Justice Leggings",p=164,c=273908,r={274030,5,12360,4,251291,18,185
 R[-58331]={n="Justice Spaulders",p=164,c=273910,r={274030,3,12360,2,251291,12,18567,1},new=1}
 R[-58330]={n="Justice Gauntlets",p=164,c=273909,r={274030,3,12360,2,251291,12,18567,1},new=1}
 R[-58329]={n="Justice Greaves",p=164,c=273911,r={274030,3,12360,2,251291,12,18567,1},new=1}
-R[-58290]={n="Expert Campfire",p=185,c=279974,r={272941,1},new=1}
+R[-58290]={n="Expert Campfire",p=185,c=279974,d="Craft an Expert Campfire.",r={272941,1},new=1}
 R[-57281]={n="Centaur Banner Deployment Device",p=202,c=269900,r={4387,6,4389,2,10558,4,4234,30},new=1}
 R[-57280]={n="Hoof-Shaped Foot Pedal",p=202,c=269902,r={4387,3,4382,2,4389,1,10558,1,4234,4},new=1}
-R[-57200]={n="Journeyman Campfire",p=185,c=279961,r={11291,1},new=1}
-R[-57042]={n="Loom",p=197,c=279959,r={273131,1,14048,4,4470,4},new=1}
-R[-57040]={n="Molten Foundry",p=186,c=279952,r={12359,5,12365,2,6037,1},new=1}
-R[-57039]={n="Sewing Machine",p=165,c=279945,r={273130,1,8170,5,14341,1},new=1}
-R[-57038]={n="Seed Hybridizer",p=182,c=279947,r={13465,4,8925,1,14047,2},new=1}
-R[-57037]={n="Fishing Hut",p=356,c=279966,r={4470,5,14048,2,273295,1},new=1}
-R[-57036]={n="Plague Doctor's Laboratory",p=129,c=279951,r={4470,2,6453,2,14530,5},new=1}
-R[-57035]={n="Anarchist's Workbench",p=202,c=279989,r={273129,1,15994,2},new=1}
-R[-57034]={n="Arcane Forge",p=333,c=279987,r={273128,1,14344,2,16203,4},new=1}
-R[-57033]={n="Iron Oven",p=185,c=279982,r={10284,10,159,5,3713,4},new=1}
-R[-57032]={n="Master Forge",p=164,c=279955,r={273127,1,12359,5,8170,2},new=1}
-R[-57031]={n="Alchemy Laboratory",p=171,c=279990,r={273125,1,8925,1,13463,2},new=1}
-R[-57029]={n="Trapper's Workbench",p=393,c=279938,r={4470,2,4234,4,3575,1},new=1}
-R[-57026]={n="Greenhouse",p=182,c=279964,r={4470,2,8836,1,8831,1},new=1}
-R[-57025]={n="Fishing Rack",p=356,c=279965,r={4470,2,8925,1,8365,2},new=1}
-R[-57024]={n="Toxin Study",p=129,c=279940,r={6452,1,8544,2,4470,2},new=1}
-R[-57022]={n="Arcane Salvager",p=333,c=279985,r={11137,2,11174,1},new=1}
-R[-57021]={n="Cookie's Feast",p=185,c=279957,r={12037,2,12204,1,3713,1},new=1}
-R[-57020]={n="Anvil",p=164,c=279988,r={2841,5,3478,2,2319,2},new=1}
-R[-57018]={n="Spinning Wheel",p=197,c=279943,r={4470,2,4305,5,2321,3},new=1}
-R[-57017]={n="Field Guide",p=393,c=279969,r={2319,3,5784,2,2321,1},new=1}
-R[-57016]={n="Rock Garden",p=186,c=279948,r={2838,2,2772,1,2842,1},new=1}
-R[-57015]={n="Tanning Rack",p=165,c=279941,r={2319,5,2321,3,4470,2},new=1}
-R[-57011]={n="Repair Bot",p=202,c=279949,r={4375,2,4371,1,4234,1},new=1}
-R[-57006]={n="Fermenter",p=171,c=279970,r={3372,1,3356,1,2452,1},new=1}
+R[-57200]={n="Journeyman Campfire",p=185,c=279961,d="Craft a Journeyman Campfire.",r={11291,1},new=1}
+R[-57042]={n="Loom",p=197,c=279959,d="Craft a Loom.",r={273131,1,14048,4,4470,4},new=1}
+R[-57040]={n="Molten Foundry",p=186,c=279952,d="Craft a Molten Foundry.",r={12359,5,12365,2,6037,1},new=1}
+R[-57039]={n="Sewing Machine",p=165,c=279945,d="Craft a Sewing Machine.",r={273130,1,8170,5,14341,1},new=1}
+R[-57038]={n="Seed Hybridizer",p=182,c=279947,d="Craft a Seed Hybridizer.",r={13465,4,8925,1,14047,2},new=1}
+R[-57037]={n="Fishing Hut",p=356,c=279966,d="Craft a Fishing Hut.",r={4470,5,14048,2,273295,1},new=1}
+R[-57036]={n="Plague Doctor's Laboratory",p=129,c=279951,d="Craft a Plague Doctor's Laboratory.",r={4470,2,6453,2,14530,5},new=1}
+R[-57035]={n="Anarchist's Workbench",p=202,c=279989,d="Craft an Anarchist's Workbench.",r={273129,1,15994,2},new=1}
+R[-57034]={n="Arcane Forge",p=333,c=279987,d="Craft an Arcane Forge.",r={273128,1,14344,2,16203,4},new=1}
+R[-57033]={n="Iron Oven",p=185,c=279982,d="Craft an Iron Oven.",r={10284,10,159,5,3713,4},new=1}
+R[-57032]={n="Master Forge",p=164,c=279955,d="Craft a Master Forge.",r={273127,1,12359,5,8170,2},new=1}
+R[-57031]={n="Alchemy Laboratory",p=171,c=279990,d="Craft an Alchemy Laboratory.",r={273125,1,8925,1,13463,2},new=1}
+R[-57029]={n="Trapper's Workbench",p=393,c=279938,d="Craft a Trapper's Workbench.",r={4470,2,4234,4,3575,1},new=1}
+R[-57026]={n="Greenhouse",p=182,c=279964,d="Craft a Greenhouse.",r={4470,2,8836,1,8831,1},new=1}
+R[-57025]={n="Fishing Rack",p=356,c=279965,d="Craft a Fishing Rack.",r={4470,2,8925,1,8365,2},new=1}
+R[-57024]={n="Toxin Study",p=129,c=279940,d="Craft a Toxin Study.",r={6452,1,8544,2,4470,2},new=1}
+R[-57022]={n="Arcane Salvager",p=333,c=279985,d="Craft an Arcane Salvager.",r={11137,2,11174,1},new=1}
+R[-57021]={n="Cookie's Feast",p=185,c=279957,d="Craft Cookie's Feast.",r={12037,2,12204,1,3713,1},new=1}
+R[-57020]={n="Anvil",p=164,c=279988,d="Craft an Anvil.",r={2841,5,3478,2,2319,2},new=1}
+R[-57018]={n="Spinning Wheel",p=197,c=279943,d="Craft a Spinning Wheel.",r={4470,2,4305,5,2321,3},new=1}
+R[-57017]={n="Field Guide",p=393,c=279969,d="Craft a Field Guide.",r={2319,3,5784,2,2321,1},new=1}
+R[-57016]={n="Rock Garden",p=186,c=279948,d="Craft a Rock Garden.",r={2838,2,2772,1,2842,1},new=1}
+R[-57015]={n="Tanning Rack",p=165,c=279941,d="Craft a Tanning Rack.",r={2319,5,2321,3,4470,2},new=1}
+R[-57011]={n="Repair Bot",p=202,c=279949,d="Craft a Repair Bot.",r={4375,2,4371,1,4234,1},new=1}
+R[-57006]={n="Fermenter",p=171,c=279970,d="Craft a Fermenter.",r={3372,1,3356,1,2452,1},new=1}
 R[-56882]={n="Pincer Bites",p=185,c=263512,r={2675,1,2678,1},new=1}
 R[-56881]={n="Skywall Souffle",p=185,c=263509,r={6889,1,2678,1},new=1}
 R[-56880]={n="Critter Cookie",p=185,c=263507,r={10284,5},new=1}
@@ -325,15 +325,15 @@ R[-56759]={n="EZ-Thro Wrap",p=202,c=260794,r={2592,1,249410,1},new=1}
 R[-56758]={n="SAF-T Copper Bomb",p=202,c=260793,r={2840,1,4359,1,4357,2,2589,1,260784,2},new=1}
 R[-56757]={n="SAF-T Dynamite",p=202,c=260792,r={4357,2,2589,1},new=1}
 R[-56756]={n="SAF-T Tabs",p=202,c=260784,r={2589,1,249409,1},new=1}
-R[-56361]={n="Faction Banner",p=197,c=279973,r={2996,1,2320,1},new=1}
+R[-56361]={n="Faction Banner",p=197,c=279973,d="Craft a Faction Banner.",r={2996,1,2320,1},new=1}
 R[-55748]={n="Potent Anti-Venom",p=129,c=255715,r={255645,1},new=1}
 R[-55747]={n="Simple Poultice",p=129,c=255716,r={3174,1,2678,1,2723,1},new=1}
 R[-55746]={n="Clever Poultice",p=129,c=255717,r={1468,1,3713,1,2686,1},new=1}
 R[-55745]={n="Superior Poultice",p=129,c=255718,r={7070,1,2692,1,2596,1},new=1}
 R[-55744]={n="Powerful Poultice",p=129,c=255719,r={7080,1,2692,1,2594,1},new=1}
-R[-55743]={n="Woolen Tourniquet",p=129,c=255720,r={2592,2,2321,2},new=1}
-R[-55742]={n="Leather Tourniquet",p=129,c=255721,r={4304,2,4291,2},new=1}
-R[-55741]={n="Surgical Tourniquet",p=129,c=255722,r={8170,2,14047,2,8343,2},new=1}
+R[-55743]={n="Woolen Tourniquet",p=129,c=255720,d="Creates a Woolen Tourniquet.",r={2592,2,2321,2},new=1}
+R[-55742]={n="Leather Tourniquet",p=129,c=255721,d="Creates a Leather Tourniquet.",r={4304,2,4291,2},new=1}
+R[-55741]={n="Surgical Tourniquet",p=129,c=255722,d="Creates a Surgical Tourniquet.",r={8170,2,14047,2,8343,2},new=1}
 R[-55550]={n="Bottomless Reagent Bag",p=197,c=254139,r={14048,8,14342,4,14344,2,249427,5,14341,2,249428,5,249429,5},new=1}
 R[-55549]={n="Earthenweave Crown",p=197,c=254137,r={14048,6,7076,3,14341,1},new=1,ic={4,1}}
 R[-55548]={n="Ghostweave Hood",p=197,c=254135,r={14048,6,9210,3,14227,2,14341,1},new=1,ic={4,1}}
@@ -795,19 +795,19 @@ R[-54677]={n="Potion of Elemental Purging",p=171,c=250954,r={4625,2,3819,2,8925,
 R[-54676]={n="Dragonfire Potion",p=171,c=250953,r={13465,2,4625,2,8925,1},new=1}
 R[-54674]={n="Caustic Smog Potion",p=171,c=250951,r={8845,2,3369,2,8925,1},new=1}
 R[-54673]={n="Potion of Venomous Blood",p=171,c=250950,r={8846,3,13466,2,8925,1},new=1}
-R[-54672]={n="Major Mender's Potion",p=171,c=250949,r={13463,3,8838,1,18256,1},new=1}
+R[-54672]={n="Major Mender's Potion",p=171,c=250949,r={13463,2,8838,1,8925,1},new=1}
 R[-54671]={n="Superior Mender's Potion",p=171,c=250948,r={8838,2,8836,1,8925,1},new=1}
 R[-54670]={n="Greater Mender's Potion",p=171,c=250947,r={8836,2,8831,1,8925,1},new=1}
 R[-54669]={n="Mender's Potion",p=171,c=250946,r={3819,2,4625,2,3372,1},new=1}
 R[-54668]={n="Lesser Mender's Potion",p=171,c=250945,r={3356,2,3357,2,3372,1},new=1}
 R[-54667]={n="Minor Mender's Potion",p=171,c=250944,r={785,2,2453,1,3371,1},new=1}
-R[-54666]={n="Major Frenzy Potion",p=171,c=250943,r={13466,3,8839,2,18256,1},new=1}
+R[-54666]={n="Major Frenzy Potion",p=171,c=250943,r={13466,2,8839,2,8925,1},new=1}
 R[-54665]={n="Superior Frenzy Potion",p=171,c=250942,r={8839,3,4625,2,8925,1},new=1}
 R[-54664]={n="Greater Frenzy Potion",p=171,c=250941,r={4625,3,3818,2,3372,1},new=1}
 R[-54663]={n="Frenzy Potion",p=171,c=250940,r={3818,2,2450,2,3372,1},new=1}
 R[-54662]={n="Lesser Frenzy Potion",p=171,c=250939,r={2450,1,2449,2,3371,1},new=1}
 R[-54661]={n="Minor Frenzy Potion",p=171,c=250938,r={2449,1,765,1,3371,1},new=1}
-R[-54660]={n="Major Spellblasting Potion",p=171,c=250937,r={13463,2,13465,1,18256,1},new=1}
+R[-54660]={n="Major Spellblasting Potion",p=171,c=250937,r={13463,2,13465,1,8925,1},new=1}
 R[-54659]={n="Superior Spellblasting Potion",p=171,c=250936,r={3819,2,3358,2,3372,1},new=1}
 R[-54658]={n="Greater Spellblasting Potion",p=171,c=250935,r={3356,2,3818,1,3372,1},new=1}
 R[-54657]={n="Spellblasting Potion",p=171,c=250934,r={3355,1,3369,1,3371,1},new=1}
@@ -815,30 +815,30 @@ R[-54656]={n="Lesser Spellblasting Potion",p=171,c=250933,r={785,1,765,2,3371,1}
 R[-54655]={n="Minor Spellblasting Potion",p=171,c=250932,r={765,1,2447,1,3371,1},new=1}
 R[-54560]={n="Elixir of Intellect",p=171,c=250354,r={3358,3,3372,1},new=1}
 R[-54559]={n="Elixir of Lesser Intellect",p=171,c=250353,r={3356,3,3372,1},new=1}
-R[-54558]={n="Elixir of the Grizzly",p=171,c=250351,r={8846,3,8839,1,8925,1},new=1}
-R[-54557]={n="Elixir of Ferocity",p=171,c=250350,r={8846,3,8845,1,8925,1},new=1}
+R[-54558]={n="Elixir of the Grizzly",p=171,c=250351,r={8846,2,8839,1,8925,1},new=1}
+R[-54557]={n="Elixir of Ferocity",p=171,c=250350,r={8846,2,8845,1,8925,1},new=1}
 R[-54556]={n="Elixir of Strength",p=171,c=250349,r={3355,3,3821,1,3372,1},new=1}
-R[-54555]={n="Elixir of the Whale",p=171,c=250348,r={13463,3,8846,1,8925,1},new=1}
-R[-54554]={n="Elixir of Greater Spirit",p=171,c=250347,r={8836,3,8831,2,8925,1},new=1}
+R[-54555]={n="Elixir of the Whale",p=171,c=250348,r={13463,2,8846,1,8925,1},new=1}
+R[-54554]={n="Elixir of Greater Spirit",p=171,c=250347,r={8836,2,8831,2,8925,1},new=1}
 R[-54553]={n="Elixir of Spirit",p=171,c=250346,r={3358,3,3356,1,3372,1},new=1}
 R[-54552]={n="Elixir of Lesser Spirit",p=171,c=250345,r={3355,2,785,1,3371,1},new=1}
 R[-54551]={n="Elixir of Minor Spirit",p=171,c=250344,r={2449,2,2447,1,3371,1},new=1}
-R[-54550]={n="Elixir of Nature Power",p=171,c=250343,r={13464,4,8838,2,8925,1},new=1}
+R[-54550]={n="Elixir of Nature Power",p=171,c=250343,r={13464,3,8838,1,8925,1},new=1}
 R[-54549]={n="Lesser Arcane Elixir",p=171,c=250342,r={3356,4,3372,1},new=1}
-R[-54548]={n="Greater Mageblood Elixir",p=171,c=250341,r={8839,3,8836,2,8925,1},new=1}
+R[-54548]={n="Greater Mageblood Elixir",p=171,c=250341,r={8839,2,8836,1,8925,1},new=1}
 R[-54547]={n="Lesser Mageblood Elixir",p=171,c=250340,r={3356,3,3371,1},new=1}
 R[-54546]={n="Minor Mageblood Elixir",p=171,c=250339,r={785,2,3371,1},new=1}
-R[-54545]={n="Elixir of Sages",p=171,c=250338,r={13463,4,13464,2,18256,1},new=1}
-R[-54544]={n="Elixir of the Owl",p=171,c=250337,r={13463,4,13465,2,18256,1},new=1}
-R[-54543]={n="Elixir of Wicked Regeneration",p=171,c=250336,r={13464,3,13463,2,8925,1},new=1}
-R[-54542]={n="Elixir of Greater Fortitude",p=171,c=250335,r={8838,4,8925,1},new=1}
+R[-54545]={n="Elixir of Sages",p=171,c=250338,r={13463,3,13464,2,8925,1},new=1}
+R[-54544]={n="Elixir of the Owl",p=171,c=250337,r={13463,3,13465,2,8925,1},new=1}
+R[-54543]={n="Elixir of Wicked Regeneration",p=171,c=250336,r={13464,3,13463,1,8925,1},new=1}
+R[-54542]={n="Elixir of Greater Fortitude",p=171,c=250335,r={8838,3,8925,1},new=1}
 R[-54541]={n="Elixir of Fortitude",p=171,c=250334,r={3821,4,3372,1},new=1}
-R[-54540]={n="Greater Cleric's Elixir",p=171,c=250333,r={8836,3,8831,1,8925,1},new=1}
+R[-54540]={n="Greater Cleric's Elixir",p=171,c=250333,r={8836,2,8831,1,8925,1},new=1}
 R[-54539]={n="Cleric's Elixir",p=171,c=250332,r={3819,2,4625,2,3372,1},new=1}
 R[-54538]={n="Lesser Cleric's Elixir",p=171,c=250331,r={3356,2,3357,2,3372,1},new=1}
 R[-54537]={n="Minor Cleric's Elixir",p=171,c=250330,r={785,2,2453,1,3371,1},new=1}
-R[-54536]={n="Elixir of the Phalanx",p=171,c=250329,r={13464,2,8838,4,8925,1},new=1}
-R[-54535]={n="Elixir of Cunning",p=171,c=250328,r={13463,3,8846,2,8925,1},new=1}
+R[-54536]={n="Elixir of the Phalanx",p=171,c=250329,r={13464,2,8838,2,8925,1},new=1}
+R[-54535]={n="Elixir of Cunning",p=171,c=250328,r={13463,3,8846,1,8925,1},new=1}
 R[-54534]={n="Potion of Predatory Senses",p=171,c=250327,r={3818,2,3821,2,3372,1},new=1}
 R[-54533]={n="Revealing Draught",p=171,c=250326,r={3818,3,3358,1,3372,1},new=1}
 R[-54506]={n="Clam Linguine",p=185,c=250081,r={7974,3,3713,4},new=1}
@@ -875,59 +875,59 @@ R[-54456]={n="Sulfuric Acid",p=171,c=249410,r={249391,2,3371,1},new=1}
 R[-54455]={n="Viridian Dye",p=171,c=249431,r={249274,2,8925,1},new=1}
 R[-54454]={n="Magenta Dye",p=171,c=249430,r={249424,2,3372,1},new=1}
 R[-54453]={n="Cerulean Dye",p=171,c=249409,r={249399,2,3371,1},new=1}
-R[-54452]={n="Enchant Gloves - Superior Strength",p=333,r={20725,4,16203,8,7076,2},new=1}
-R[-54451]={n="Enchant Bracer - Lesser Healing Power",p=333,r={11134,2},new=1}
-R[-54450]={n="Enchant Bracer - Lesser Agility",p=333,r={11134,1},new=1}
-R[-54449]={n="Enchant Bracer - Superior Deflection",p=333,r={14344,3},new=1}
-R[-54448]={n="Enchant Bracer - Superior Intellect",p=333,r={16203,10},new=1}
-R[-54447]={n="Brilliant Wand",p=333,c=249385,r={16203,1,16204,3,14344,2,11291,1},new=1,ic={2,19}}
-R[-54446]={n="Enchant Gloves - Natural Power",p=333,r={20725,2,14344,5,248822,4},new=1}
-R[-54445]={n="Totem of Thunder",p=333,c=228176,r={14344,1,16203,8,16204,10,249431,4,249430,2,249409,2,11291,4},new=1,ic={4,9}}
-R[-54444]={n="Libram of Holy Alacrity",p=333,c=228175,r={14344,4,16203,3,16204,4,249431,4,249430,2,249409,2,10308,4},new=1,ic={4,7}}
-R[-54443]={n="Idol of the Dream",p=333,c=220606,r={14344,2,16203,4,16204,6,249431,4,249430,2,249409,2,11291,4},new=1,ic={4,8}}
-R[-54442]={n="Enchant 2H Weapon - Mighty Healing Power",p=333,r={248819,4,16203,6,249726,4,249274,4,20725,4,248820,4},new=1}
-R[-54441]={n="Enchant 2H Weapon - Mighty Spell Power",p=333,r={248819,2,16203,6,7076,4,12808,4,20725,2,248820,2},new=1}
-R[-54440]={n="Enchant Bracer - Superior Agility",p=333,r={16204,3,16203,3,14344,1},new=1}
-R[-54438]={n="Greater Eternal Wand",p=333,c=249237,r={16203,2,16204,1,11291,1},new=1,ic={2,19}}
+R[-54452]={n="Enchant Gloves - Superior Strength",p=333,d="Permanently enchant gloves to increase Strength by 15.",r={20725,4,16203,8,7076,2},new=1}
+R[-54451]={n="Enchant Bracer - Lesser Healing Power",p=333,d="Permanently enchant bracers to increase healing by up to 16 and damage by up to 6.",r={11134,2},new=1}
+R[-54450]={n="Enchant Bracer - Lesser Agility",p=333,d="Permanently enchant a bracer so it increases the wearer's Agility by 4.",r={11134,1},new=1}
+R[-54449]={n="Enchant Bracer - Superior Deflection",p=333,d="Permanently enchant bracers to give +9 defense skill.",r={14344,3},new=1}
+R[-54448]={n="Enchant Bracer - Superior Intellect",p=333,d="Permanently enchant bracers to give +9 Intellect.",r={16203,10},new=1}
+R[-54447]={n="Brilliant Wand",p=333,c=249385,d="Creates a brilliant wand.",r={16203,1,16204,3,14344,2,11291,1},new=1,ic={2,19}}
+R[-54446]={n="Enchant Gloves - Natural Power",p=333,d="Permanently enchant gloves to increase Nature damage by up to 20.",r={20725,2,14344,5,248822,4},new=1}
+R[-54445]={n="Totem of Thunder",p=333,c=228176,d="Creates a totem of thunder.",r={14344,1,16203,8,16204,10,249431,4,249430,2,249409,2,11291,4},new=1,ic={4,9}}
+R[-54444]={n="Libram of Holy Alacrity",p=333,c=228175,d="Creates a libram of holy alacrity.",r={14344,4,16203,3,16204,4,249431,4,249430,2,249409,2,10308,4},new=1,ic={4,7}}
+R[-54443]={n="Idol of the Dream",p=333,c=220606,d="Creates an idol of the dream.",r={14344,2,16203,4,16204,6,249431,4,249430,2,249409,2,11291,4},new=1,ic={4,8}}
+R[-54442]={n="Enchant 2H Weapon - Mighty Healing Power",p=333,d="Permanently enchant a two-handed melee weapon to increase healing by up to 100 and damage by up to 34.",r={248819,4,16203,6,249726,4,249274,4,20725,4,248820,4},new=1}
+R[-54441]={n="Enchant 2H Weapon - Mighty Spell Power",p=333,d="Permanently enchant a two-handed melee weapon to increase damage and healing by up to 55.",r={248819,2,16203,6,7076,4,12808,4,20725,2,248820,2},new=1}
+R[-54440]={n="Enchant Bracer - Superior Agility",p=333,d="Permanently enchant bracers to give +9 Agility.",r={16204,3,16203,3,14344,1},new=1}
+R[-54438]={n="Greater Eternal Wand",p=333,c=249237,d="Creates a greater eternal wand.",r={16203,2,16204,1,11291,1},new=1,ic={2,19}}
 R[-54437]={n="Dormant Heart of the Mountain",p=333,c=249473,r={11382,1,7080,1,14343,3},new=1,ic={4,0}}
 R[-54436]={n="Molten Heart of the Mountain",p=333,c=249470,r={11382,1,7076,1,14343,3},new=1,ic={4,0}}
 R[-54435]={n="Frozen Heart of the Mountain",p=333,c=249469,r={11382,1,12808,1,14343,3},new=1,ic={4,0}}
-R[-54434]={n="Enchant Gloves - Advanced Skinning",p=333,r={11176,2,15407,1},new=1}
-R[-54433]={n="Lesser Eternal Wand",p=333,c=249232,r={16202,1,11176,1,11291,1},new=1,ic={2,19}}
-R[-54432]={n="Enchant Bracer - Greater Agility",p=333,r={11176,3,11174,1},new=1}
-R[-54431]={n="Enchant 2H Weapon - Lesser Strength",p=333,r={11137,1,11139,1,11174,2},new=1}
-R[-54430]={n="Dreambough Wand",p=333,c=249234,r={11174,2,11137,1,11291,1},new=1,ic={2,19}}
-R[-54429]={n="Enchant 2H Weapon - Lesser Agility",p=333,r={11137,2,11139,1,11174,1},new=1}
-R[-54428]={n="Enchant Chest - Absorption",p=333,r={11176,10,11175,4,11178,2},new=1}
-R[-54427]={n="Twisting Essence Jar",p=333,c=249456,r={6037,4,11175,12,11135,12,249409,1,249430,2},new=1,ic={4,0}}
-R[-54426]={n="Truesilver Conduit",p=333,c=249455,r={11178,3,11177,2,11291,2,11175,2,11176,3,249409,1,249430,2},new=1,ic={4,0}}
-R[-54425]={n="Dreamstaff",p=333,c=249454,r={11178,4,11177,2,11291,4,11175,6,11176,8,249409,2,249430,2},new=1,ic={2,10}}
-R[-54424]={n="Radiant Staff",p=333,c=249453,r={11178,4,11177,2,11291,4,11175,4,11176,6,249409,2,249430,2},new=1,ic={2,10}}
-R[-54423]={n="Enchant Necklace - Deflection",p=333,r={11175,8,11178,2,11176,2,249409,2,249430,2},new=1}
-R[-54422]={n="Enchant Necklace - Agility",p=333,r={11175,2,11178,2,11176,6,249410,4,249430,2},new=1}
-R[-54420]={n="Enchant Necklace - Healing Power",p=333,r={11175,3,11178,2,11176,4,249391,4,249424,4},new=1}
-R[-54419]={n="Enchant Necklace - Spell Power",p=333,r={11175,5,11178,2,11176,8,249409,2,249430,2},new=1}
-R[-54418]={n="Enchant Necklace - Strength",p=333,r={11175,4,11178,2,11176,10,249410,4,249425,4},new=1}
+R[-54434]={n="Enchant Gloves - Advanced Skinning",p=333,d="Permanently enchant gloves to grant +10 skinning skill.",r={11176,2,15407,1},new=1}
+R[-54433]={n="Lesser Eternal Wand",p=333,c=249232,d="Creates a lesser eternal wand.",r={16202,1,11176,1,11291,1},new=1,ic={2,19}}
+R[-54432]={n="Enchant Bracer - Greater Agility",p=333,d="Permanently enchant bracers to give +7 Agility.",r={11176,3,11174,1},new=1}
+R[-54431]={n="Enchant 2H Weapon - Lesser Strength",p=333,d="Permanently enchant a Two-handed Melee Weapon to grant +15 Strength.",r={11137,1,11139,1,11174,2},new=1}
+R[-54430]={n="Dreambough Wand",p=333,c=249234,d="Creates a dreambough wand.",r={11174,2,11137,1,11291,1},new=1,ic={2,19}}
+R[-54429]={n="Enchant 2H Weapon - Lesser Agility",p=333,d="Permanently enchant a Two-handed Melee Weapon to grant +15 Agility.",r={11137,2,11139,1,11174,1},new=1}
+R[-54428]={n="Enchant Chest - Absorption",p=333,d="Enchant a piece of chest armor so it has a 25% chance per hit of giving you 50 points of damage absorption. Cannot occur more often than once every 5 sec.",r={11176,10,11175,4,11178,2},new=1}
+R[-54427]={n="Twisting Essence Jar",p=333,c=249456,d="Creates a twisting essence jar.",r={6037,4,11175,12,11135,12,249409,1,249430,2},new=1,ic={4,0}}
+R[-54426]={n="Truesilver Conduit",p=333,c=249455,d="Creates a truesilver conduit.",r={11178,3,11177,2,11291,2,11175,2,11176,3,249409,1,249430,2},new=1,ic={4,0}}
+R[-54425]={n="Dreamstaff",p=333,c=249454,d="Creates a dreamstaff.",r={11178,4,11177,2,11291,4,11175,6,11176,8,249409,2,249430,2},new=1,ic={2,10}}
+R[-54424]={n="Radiant Staff",p=333,c=249453,d="Creates a radiant staff.",r={11178,4,11177,2,11291,4,11175,4,11176,6,249409,2,249430,2},new=1,ic={2,10}}
+R[-54423]={n="Enchant Necklace - Deflection",p=333,d="Permanently enchant a necklace to increase defense skill by 5.",r={11175,8,11178,2,11176,2,249409,2,249430,2},new=1}
+R[-54422]={n="Enchant Necklace - Agility",p=333,d="Permanently enchant a necklace to increase Agility by 5.",r={11175,2,11178,2,11176,6,249410,4,249430,2},new=1}
+R[-54420]={n="Enchant Necklace - Healing Power",p=333,d="Permanently enchant a necklace to increase healing by up to 11 and spell damage by up to 4.",r={11175,3,11178,2,11176,4,249391,4,249424,4},new=1}
+R[-54419]={n="Enchant Necklace - Spell Power",p=333,d="Permanently enchant a necklace to increase spell damage and healing by up to 6.",r={11175,5,11178,2,11176,8,249409,2,249430,2},new=1}
+R[-54418]={n="Enchant Necklace - Strength",p=333,d="Permanently enchant a necklace to increase Strength by 5.",r={11175,4,11178,2,11176,10,249410,4,249425,4},new=1}
 R[-54417]={n="Totem of Ancestral Protection",p=333,c=249443,r={11178,2,11175,2,11176,2,249432,4,249410,2,11291,2},new=1,ic={4,9}}
-R[-54416]={n="Libram of Invocation",p=333,c=249442,r={11178,2,11175,3,11176,4,249430,2,249409,1,2289,4},new=1,ic={4,7}}
-R[-54415]={n="Talons of Wrath",p=333,c=249441,r={11178,2,11175,4,11176,6,249430,2,249409,1,11291,1},new=1,ic={4,8}}
-R[-54414]={n="Enchant Bracer - Agility",p=333,r={11137,1},new=1}
-R[-54413]={n="Twisted Nether Wand",p=333,c=249144,r={11174,1,11176,1,11291,1},new=1,ic={2,19}}
-R[-54412]={n="Orb of Souls",p=333,c=249395,r={10978,2,11082,2,11083,2},new=1,ic={4,0}}
-R[-54411]={n="Orb of Mystic Insight",p=333,c=249394,r={10978,2,11082,2,10940,5},new=1,ic={4,0}}
-R[-54410]={n="Soulstaff",p=333,c=249393,r={11084,2,10978,1,11291,4,11082,1,11083,6,1210,2},new=1,ic={2,10}}
-R[-54409]={n="Glimmering Staff",p=333,c=249392,r={11084,4,10978,2,11291,4,11082,1,10940,5,249391,3},new=1,ic={2,10}}
-R[-54408]={n="Enchant Weapon - Revelation",p=333,r={11083,8,11084,6,11082,2,249409,2,249410,4},new=1}
-R[-54407]={n="Enchant Weapon - Recovery",p=333,r={11083,6,11084,4,11082,6,249391,4,2775,4},new=1}
-R[-54406]={n="Enchant Weapon - Insight",p=333,r={10940,10,11084,4,11082,4,249391,4,249399,4},new=1}
-R[-54405]={n="Polished Driftwood Icon",p=333,c=249398,r={11084,1,10939,2,10940,3,4470,1},new=1,ic={4,9}}
-R[-54404]={n="Tenets of the Silver Hand",p=333,c=249397,r={11084,1,10939,1,10940,2,3013,5},new=1,ic={4,7}}
-R[-54403]={n="Mystic Mushroom",p=333,c=249396,r={10978,1,10939,2,10940,5,4605,1},new=1,ic={4,8}}
-R[-54402]={n="Enchant Bracer - Minor Healing Power",p=333,r={10938,2},new=1}
-R[-54401]={n="Enchant Bracer - Minor Intellect",p=333,r={10938,1},new=1}
+R[-54416]={n="Libram of Invocation",p=333,c=249442,d="Creates a libram of invocation.",r={11178,2,11175,3,11176,4,249430,2,249409,1,2289,4},new=1,ic={4,7}}
+R[-54415]={n="Talons of Wrath",p=333,c=249441,d="Creates talons of wrath.",r={11178,2,11175,4,11176,6,249430,2,249409,1,11291,1},new=1,ic={4,8}}
+R[-54414]={n="Enchant Bracer - Agility",p=333,d="Permanently enchant bracers to give +5 Agility.",r={11137,1},new=1}
+R[-54413]={n="Twisted Nether Wand",p=333,c=249144,d="Creates a twisted nether wand.",r={11174,1,11176,1,11291,1},new=1,ic={2,19}}
+R[-54412]={n="Orb of Souls",p=333,c=249395,d="Creates an orb of souls.",r={10978,2,11082,2,11083,2},new=1,ic={4,0}}
+R[-54411]={n="Orb of Mystic Insight",p=333,c=249394,d="Creates an orb of mystic insight.",r={10978,2,11082,2,10940,5},new=1,ic={4,0}}
+R[-54410]={n="Soulstaff",p=333,c=249393,d="Creates a soulstaff.",r={11084,2,10978,1,11291,4,11082,1,11083,6,1210,2},new=1,ic={2,10}}
+R[-54409]={n="Glimmering Staff",p=333,c=249392,d="Creates a glimmering staff.",r={11084,4,10978,2,11291,4,11082,1,10940,5,249391,3},new=1,ic={2,10}}
+R[-54408]={n="Enchant Weapon - Revelation",p=333,d="Permanently enchant a Melee Weapon to have a chance to trigger Revelation when a non-periodic spell fails to critically strike. Revelation grants 100% increased critical strike chance to the next non-periodic spell cast. Revelation's chance to trigger is diminished as your critical strike chance increases.",r={11083,8,11084,6,11082,2,249409,2,249410,4},new=1}
+R[-54407]={n="Enchant Weapon - Recovery",p=333,d="Permanently enchant a Melee Weapon to trigger Recovery when you are Parried or Dodged, healing you for 5% of your maximum health. Cannot occur more often than once every 10 sec.",r={11083,6,11084,4,11082,6,249391,4,2775,4},new=1}
+R[-54406]={n="Enchant Weapon - Insight",p=333,d="Permanently enchant a Melee Weapon to have a chance to grant Insight when you cast a spell, increasing Spirit by 100% for 10 sec.",r={10940,10,11084,4,11082,4,249391,4,249399,4},new=1}
+R[-54405]={n="Polished Driftwood Icon",p=333,c=249398,d="Creates a polished driftwood icon.",r={11084,1,10939,2,10940,3,4470,1},new=1,ic={4,9}}
+R[-54404]={n="Tenets of the Silver Hand",p=333,c=249397,d="Creates a copy of the Tenets of the Silver Hand.",r={11084,1,10939,1,10940,2,3013,5},new=1,ic={4,7}}
+R[-54403]={n="Mystic Mushroom",p=333,c=249396,d="Creates a mystic mushroom.",r={10978,1,10939,2,10940,5,4605,1},new=1,ic={4,8}}
+R[-54402]={n="Enchant Bracer - Minor Healing Power",p=333,d="Permanently enchant bracers so they increase the wearer's healing spells by up to 8 and damage spells by up to 3.",r={10938,2},new=1}
+R[-54401]={n="Enchant Bracer - Minor Intellect",p=333,d="Permanently enchant bracers to give +3 Intellect.",r={10938,1},new=1}
 R[-54336]={n="Spinefin Halibut",p=185,c=8957,r={8959,1},new=1,ic={0,0}}
-R[-54214]={n="Novice's Practice Wand",p=333,c=247789,r={4470,1,247786,1},new=1,ic={2,19}}
-R[-54213]={n="Dust to Motes",p=333,c=247786,r={10940,1},new=1}
+R[-54214]={n="Novice's Practice Wand",p=333,c=247789,d="Creates a lesser magic wand.",r={4470,1,247786,1},new=1,ic={2,19}}
+R[-54213]={n="Dust to Motes",p=333,c=247786,d="Divides 1 pile of Strange Dust into 3 Motes of Magic.",r={10940,1},new=1}
 R[-54212]={n="Copper Rod",p=164,c=6217,r={2840,1},new=1,ic={7,0}}
 R[-54211]={n="Elixir of Minor Force",p=171,c=247755,r={765,1,3371,1},new=1}
 R[-54210]={n="Minor Arcane Elixir",p=171,c=247754,r={2447,1,3371,1},new=1}
@@ -940,33 +940,33 @@ R[-54195]={n="Superior Healing Potion",p=129,c=3928,r={8925,1,3713,1,8838,1},new
 R[-54194]={n="Greater Healing Potion",p=129,c=1710,r={3372,1,2692,3,3357,1},new=1,ic={0,3}}
 R[-54193]={n="Healing Potion",p=129,c=929,r={3372,1,2692,1,2453,1},new=1,ic={0,3}}
 R[-54192]={n="Lesser Healing Potion",p=129,c=858,r={3371,1,2678,2,2450,1},new=1,ic={0,3}}
-R[-54190]={n="Distilled Firewater",p=171,c=246948,r={3819,4,8846,2,3372,1},new=1}
-R[-52730]={n="Enchant 2H Weapon - Grand Inquisitor",p=333,r={14344,10,12811,6,20725,4,12938,1},new=1}
+R[-54190]={n="Distilled Firewater",p=171,c=246948,r={3819,4,8846,1,3372,1},new=1}
+R[-52730]={n="Enchant 2H Weapon - Grand Inquisitor",p=333,d="Permanently enchant a two-handed melee weapon so that often when attacking in melee it heals for 350 to 450 and increases Strength by 200 for 20 sec.",r={14344,10,12811,6,20725,4,12938,1},new=1}
 R[-52729]={n="Major Discolored Healing Potion",p=171,c=241650,r={8925,1,13466,1,730,1},new=1}
-R[-52727]={n="Enchant Weapon - Grand Sorcerer",p=333,r={14344,6,12811,3,20725,2,12938,1},new=1}
-R[-52726]={n="Enchant 2H Weapon - Grand Arcanist",p=333,r={14344,10,12811,4,20725,4,12938,1},new=1}
-R[-52723]={n="Enchant Weapon - Grand Crusader",p=333,r={14344,5,12811,2,20725,2,12938,1},new=1}
-R[-52650]={n="Reagent Bot",p=202,c=279950,r={4359,1,4361,1},new=1}
-R[-52649]={n="Enchanted Lute",p=333,c=279976,r={4470,1,10940,1},new=1}
-R[-52648]={n="Faction Banner",p=197,c=279972,r={2996,1,2320,1},new=1}
-R[-52647]={n="Camp Tent",p=165,c=279978,r={2318,5},new=1}
-R[-52646]={n="Mana Well",p=171,c=279956,r={2447,1,3371,1},new=1}
-R[-52645]={n="Sharpening Wheel",p=164,c=279944,r={2835,1,2840,1},new=1}
-R[-52644]={n="Camp Chair",p=393,c=279979,r={2318,3,4470,2},new=1}
-R[-52643]={n="Lodestone",p=186,c=279960,r={2835,1,2840,1},new=1}
-R[-52642]={n="Incense Candle",p=182,c=279962,r={2447,1,765,1},new=1}
-R[-52641]={n="First Aid Kit",p=129,c=279968,r={1251,3,159,1},new=1}
-R[-52640]={n="Basic Campfire",p=185,c=279981,r={4470,1},new=1}
-R[-52639]={n="Fish Bowl",p=356,c=279967,r={6291,1,3371,1},new=1}
+R[-52727]={n="Enchant Weapon - Grand Sorcerer",p=333,d="Permanently enchant a melee weapon so that often when striking with a spell it restores 350 to 450 mana and increases Spell Power by 70 for 20 sec.",r={14344,6,12811,3,20725,2,12938,1},new=1}
+R[-52726]={n="Enchant 2H Weapon - Grand Arcanist",p=333,d="Permanently enchant a two-handed melee weapon so that often when striking with a spell it restores 350 to 450 mana and increases Spell Power by 140 for 20 sec.",r={14344,10,12811,4,20725,4,12938,1},new=1}
+R[-52723]={n="Enchant Weapon - Grand Crusader",p=333,d="Permanently enchant a melee weapon so that often when attacking in melee it heals for 350 to 450 and increases Strength by 120 for 20 sec.",r={14344,5,12811,2,20725,2,12938,1},new=1}
+R[-52650]={n="Reagent Bot",p=202,c=279950,d="Craft a Reagent Bot.",r={4359,1,4361,1},new=1}
+R[-52649]={n="Enchanted Lute",p=333,c=279976,d="Craft an Enchanted Lute.",r={4470,1,10940,1},new=1}
+R[-52648]={n="Faction Banner",p=197,c=279972,d="Craft a Faction Banner.",r={2996,1,2320,1},new=1}
+R[-52647]={n="Camp Tent",p=165,c=279978,d="Craft a Camp Tent.",r={2318,5},new=1}
+R[-52646]={n="Mana Well",p=171,c=279956,d="Craft a Mana Well.",r={2447,1,3371,1},new=1}
+R[-52645]={n="Sharpening Wheel",p=164,c=279944,d="Craft a Sharpening Wheel.",r={2835,1,2840,1},new=1}
+R[-52644]={n="Camp Chair",p=393,c=279979,d="Craft a Camp Chair.",r={2318,3,4470,2},new=1}
+R[-52643]={n="Lodestone",p=186,c=279960,d="Craft a Lodestone.",r={2835,1,2840,1},new=1}
+R[-52642]={n="Incense Candle",p=182,c=279962,d="Craft an Incense Candle.",r={2447,1,765,1},new=1}
+R[-52641]={n="First Aid Kit",p=129,c=279968,d="Craft a First Aid Kit.",r={1251,3,159,1},new=1}
+R[-52640]={n="Basic Campfire",p=185,c=279981,d="Craft a Basic Campfire.",r={4470,1},new=1}
+R[-52639]={n="Fish Bowl",p=356,c=279967,d="Craft a Fish Bowl.",r={6291,1,3371,1},new=1}
 R[-52151]={n="Pop-Up Shrub",p=202,c=237023,r={15994,1,10560,1,4382,1},new=1}
 R[-52147]={n="Crimson Dawnwoven Bag",p=197,c=239148,r={12938,1,14048,24,2604,4,12808,2,12811,2},new=1}
 R[-52146]={n="Crusader's Knapsack",p=197,c=239147,r={12811,1,14048,14,2604,8,14227,3},new=1}
 R[-52108]={n="Scarlet Ammo Pouch",p=165,c=238926,r={12811,1,15408,24,15407,2},new=1}
 R[-52107]={n="Scarlet Quiver",p=165,c=238925,r={12811,1,8170,24,15407,2},new=1}
 R[-52091]={n="Semisafe Transporter: New Avalon",p=202,c=238781,r={16006,1,18631,2,10560,1,10561,2,10588,2,12811,1},new=1}
-R[-52090]={n="Tinker: Magnetic Displacement",p=202,r={238737,1,16006,1,4387,2},new=1}
-R[-52089]={n="Tinker: Nitro Boosts",p=202,r={238737,1,16006,1,16000,1},new=1}
-R[-52088]={n="Tinker: Teleport",p=202,r={238737,1,16006,1,15994,1},new=1}
+R[-52090]={n="Tinker: Magnetic Displacement",p=202,d="Augment your belt to give the following effect: Disrupt a magnetic field between you and your nearby enemy target, knocking you both away. Can only affect targets up to 2 levels higher than you. Some targets cannot be displaced. Targets can only be affected by this effect once every 2 min. This enhancement is permanent and cannot be removed or replaced.",r={238737,1,16006,1,4387,2},new=1}
+R[-52089]={n="Tinker: Nitro Boosts",p=202,d="Augment your belt to give the following effect: Activate a set of jets to increase your movement speed by up to 160%, for up to 8 sec. This enhancement is permanent and cannot be removed or replaced.",r={238737,1,16006,1,16000,1},new=1}
+R[-52088]={n="Tinker: Teleport",p=202,d="Augment your belt to give the following effect: Teleport forward 20 yds. This enhancement is permanent and cannot be removed or replaced.",r={238737,1,16006,1,15994,1},new=1}
 R[-52087]={n="Tinkerbox: Magnetic Displacement",p=202,c=238736,r={238737,1,10560,1,4387,2},new=1}
 R[-52086]={n="Tinkerbox: Nitro Boosts",p=202,c=238735,r={238737,1,10560,1,16000,1},new=1}
 R[-52085]={n="Tinkerbox: Teleport",p=202,c=238734,r={238737,1,10560,1,15994,1},new=1}
@@ -1027,17 +1027,17 @@ R[-51866]={n="Glacial Gloves",p=197,c=236692,r={236656,5,14048,4,7080,4,14227,4}
 R[-51865]={n="Glacial Cloak",p=197,c=236690,r={236656,5,14048,4,7080,2,14227,4},new=1}
 R[-51864]={n="Glacial Vest",p=197,c=236694,r={236656,7,14048,8,7080,6,14227,8},new=1}
 R[-51815]={n="Creepy Censor Sensors",p=202,c=236871,r={8170,8,12800,2},new=1}
-R[-51809]={n="Enchant Cloak - Agility",p=333,r={16203,3,16204,9,7078,1},new=1}
-R[-51807]={n="Enchant Bracer - Greater Spellpower",p=333,r={16203,3,16204,9,12808,12,8831,2},new=1}
-R[-51806]={n="Enchant Shield - Critical Strike",p=333,r={14344,5,16204,15,12938,1},new=1}
-R[-51805]={n="Enchant Shield - Excellent Stamina",p=333,r={14344,6,16204,18,7076,2},new=1}
-R[-51804]={n="Enchant 2H Weapon - Spellblasting",p=333,r={20725,3,16204,24,12938,1,8831,6},new=1}
-R[-51803]={n="Enchant Off-Hand - Wisdom",p=333,r={14344,6,16204,18,7082,1,7080,1},new=1}
-R[-51802]={n="Enchant Off-Hand - Excellent Spirit",p=333,r={20725,2,16204,18,7080,2},new=1}
-R[-51801]={n="Enchant Off-Hand - Superior Intellect",p=333,r={20725,2,16204,18,7082,2},new=1}
+R[-51809]={n="Enchant Cloak - Agility",p=333,d="Permanently enchant a Cloak to add 5 to agility.",r={16203,3,16204,9,7078,1},new=1}
+R[-51807]={n="Enchant Bracer - Greater Spellpower",p=333,d="Permanently enchant Bracers to add 16 to spell power.",r={16203,3,16204,9,12808,12,8831,2},new=1}
+R[-51806]={n="Enchant Shield - Critical Strike",p=333,d="Permanently enchant a Shield to add 1% critical strike chance.",r={14344,5,16204,15,12938,1},new=1}
+R[-51805]={n="Enchant Shield - Excellent Stamina",p=333,d="Permanently enchant a Shield to add 12 to stamina.",r={14344,6,16204,18,7076,2},new=1}
+R[-51804]={n="Enchant 2H Weapon - Spellblasting",p=333,d="Permanently enchant a 2H Weapon to add 65 Spell Power.",r={20725,3,16204,24,12938,1,8831,6},new=1}
+R[-51803]={n="Enchant Off-Hand - Wisdom",p=333,d="Permanently enchant an Off-Hand to add 6 to intellect and 5 to spirit.",r={14344,6,16204,18,7082,1,7080,1},new=1}
+R[-51802]={n="Enchant Off-Hand - Excellent Spirit",p=333,d="Permanently enchant an Off-Hand to add 12 to spirit.",r={20725,2,16204,18,7080,2},new=1}
+R[-51801]={n="Enchant Off-Hand - Superior Intellect",p=333,d="Permanently enchant an Off-Hand to add 9 to intellect.",r={20725,2,16204,18,7082,2},new=1}
 R[-51764]={n="Obsidian Scope",p=202,c=235529,r={16000,1,12363,1,234003,1},new=1}
-R[-51763]={n="Enchant Bracer - Agility",p=333,r={20725,2,16204,10,16203,2,7082,2},new=1}
-R[-51762]={n="Enchant Bracer - Spell Power",p=333,r={14344,2,16204,20,16203,4,7080,2,7078,2,7082,2},new=1}
+R[-51763]={n="Enchant Bracer - Agility",p=333,d="Permanently enchant bracers to increase Agility by 9.",r={20725,2,16204,10,16203,2,7082,2},new=1}
+R[-51762]={n="Enchant Bracer - Spell Power",p=333,d="Permanently enchant bracers to add up to 12 damage to spells.",r={14344,2,16204,20,16203,4,7080,2,7078,2,7082,2},new=1}
 R[-51742]={n="Idol of Ursin Power",p=333,c=234468,r={20725,2,234012,20,12810,3,234011,4,234010,4},new=1}
 R[-51741]={n="Idol of Feline Ferocity",p=333,c=234469,r={20725,2,234012,20,12810,3,234011,4,234010,4},new=1}
 R[-51740]={n="Idol of Sidereal Wrath",p=333,c=234474,r={20725,2,234012,20,12810,3,234011,4,234010,4},new=1}
@@ -1072,10 +1072,10 @@ R[-51702]={n="Obsidian Grinding Stone",p=164,c=234004,r={22202,5},new=1}
 R[-51700]={n="Enchanted Mushroom",p=333,c=234002,r={20725,2,234012,20,12810,3,234011,4,234010,4},new=1}
 R[-51699]={n="Enchanted Totem",p=333,c=234001,r={20725,3,234012,10,234003,2,12810,3},new=1}
 R[-51698]={n="Enchanted Prayer Tome",p=333,c=234000,r={20725,3,234008,10,234003,2,12810,4},new=1}
-R[-51697]={n="Enchant Gloves - Arcane Power",p=333,r={20725,2,14344,5,12753,1},new=1}
-R[-51696]={n="Enchant Gloves - Holy Power",p=333,r={20725,2,14344,5,13180,2,12735,1},new=1}
-R[-51695]={n="Enchant Chest - Living Stats",p=333,r={20725,2,16204,8,16203,5,13458,10,234011,2,234010,2},new=1}
-R[-51694]={n="Enchanted Repellent",p=333,c=233996,r={234011,3,234012,3,16204,2},new=1}
+R[-51697]={n="Enchant Gloves - Arcane Power",p=333,d="Permanently enchant gloves to increase arcane damage by up to 20.",r={20725,2,14344,5,12753,1},new=1}
+R[-51696]={n="Enchant Gloves - Holy Power",p=333,d="Permanently enchant gloves to increase holy damage by up to 20.",r={20725,2,14344,5,13180,2,12735,1},new=1}
+R[-51695]={n="Enchant Chest - Living Stats",p=333,d="Permanently enchant a piece of chest armor to increase all stats by 4, and Nature Resistance by 15.",r={20725,2,16204,8,16203,5,13458,10,234011,2,234010,2},new=1}
+R[-51694]={n="Enchanted Repellent",p=333,c=233996,d="Creates Enchanted Repellent.",r={234011,3,234012,3,16204,2},new=1}
 R[-51693]={n="Scroll: Wrath of the Swarm",p=333,c=233995,r={16203,1,14047,1},new=1}
 R[-51692]={n="Ruby-Encrusted Broach",p=333,c=233994,r={234007,10,234010,5,20725,6,234003,10,234012,10,234011,10},new=1}
 R[-51691]={n="Enchanted Stopwatch",p=333,c=233993,r={234003,3,234005,6,14344,4,2459,3},new=1}
@@ -1129,12 +1129,12 @@ R[-51641]={n="Sandstalker Bracers",p=165,c=234294,r={20501,2,20498,20,18512,4,19
 R[-51640]={n="Ironvine Breastplate",p=164,c=234292,r={12655,14,19726,8,12360,8,12803,4},new=1}
 R[-51639]={n="Ironvine Gloves",p=164,c=234290,r={12655,12,19726,4,12803,2},new=1}
 R[-51638]={n="Ironvine Belt",p=164,c=234288,r={12655,8,12803,4,19726,4},new=1}
-R[-51547]={n="Magnificent Trollshine",p=333,c=232611,r={8151,3,8152,3,14344,2,18256,1},new=1}
+R[-51547]={n="Magnificent Trollshine",p=333,c=232611,d="Creates Magnificent Trollshine.",r={8151,3,8152,3,14344,2,18256,1},new=1}
 R[-51432]={n="Embroidered Belt of the Archmage",p=197,c=228476,r={14048,16,9210,10,14342,10,7080,12,7078,12,14344,6,14341,6},new=1}
 R[-51430]={n="Bottomless Bag",p=197,c=228994,r={14048,8,14342,12,14344,2,17012,2,14341,2},new=1}
 R[-51429]={n="Sigil of Flowing Waters",p=333,c=228978,r={16204,1},new=1}
-R[-51428]={n="Conductive Shield Coating",p=333,c=228980,r={16204,2,4625,1,8925,1},new=1}
-R[-51427]={n="Enchant Shield - Law of Nature",p=333,r={14344,4,16203,12,7078,4,7080,4,7076,1,12811,1},new=1}
+R[-51428]={n="Conductive Shield Coating",p=333,c=228980,d="Creates Conductive Shield Coating.",r={16204,2,4625,1,8925,1},new=1}
+R[-51427]={n="Enchant Shield - Law of Nature",p=333,d="Permanently enchant a Shield to add up to 30 damage to spells and up to 55 points of healing to healing spells.",r={14344,4,16203,12,7078,4,7080,4,7076,1,12811,1},new=1}
 R[-51405]={n="Incandescent Mooncloth Leggings",p=197,c=227864,r={14048,6,14342,4,14341,1},new=1}
 R[-51404]={n="Incandescent Mooncloth Circlet",p=197,c=227863,r={14048,4,14342,6,12800,1,12810,2,14341,2},new=1}
 R[-51403]={n="Incandescent Mooncloth Vest",p=197,c=227860,r={14048,6,14342,4,14341,1},new=1}
@@ -1179,7 +1179,7 @@ R[-51365]={n="Honed Blue Dragonscale Shoulders",p=165,c=227873,r={8170,28,15415,
 R[-51364]={n="Honed Blue Dragonscale Breastplate",p=165,c=227875,r={8170,28,15415,30,15407,1,14341,1},new=1}
 R[-51341]={n="Sulfuron Hammer",p=164,c=227684,r={17203,8,11371,20,12360,50,7078,25,11382,10,17011,10,17010,10},new=1}
 R[-51206]={n="Screaming Chain Pauldrons",p=165,c=220741,r={221021,10,220688,1,15412,5,8170,10},new=1}
-R[-51075]={n="Scroll of Spatial Mending",p=333,c=220792,r={4470,1,10940,4},new=1}
+R[-51075]={n="Scroll of Spatial Mending",p=333,c=220792,d="Creates a Scroll of Spatial Mending.",r={4470,1,10940,4},new=1}
 R[-51070]={n="Flask of Restless Dreams",p=171,c=222952,r={221021,10,220688,1,8925,1},new=1}
 R[-50600]={n="Jar of Nightmarish Mojo",p=171,c=221313,r={221021,5,8925,1,221312,5},new=1}
 R[-50571]={n="Void-Powered Slayer's Vambraces",p=202,c=221026,r={221021,10,220688,1,220689,1,15992,3,7910,2},new=1}
@@ -1201,7 +1201,7 @@ R[-50556]={n="Sigil of Living Dreams",p=333,c=221028,r={11176,5},new=1}
 R[-50555]={n="Flask of Everlasting Nightmares",p=171,c=221024,r={221021,10,220688,1,8925,1},new=1}
 R[-50023]={n="Lesser Arcane Elixir",p=171,c=217398,r={3356,1,3821,1,8925,1},new=1}
 R[-49970]={n="Sigil of Innovation",p=333,c=217308,r={11137,5},new=1}
-R[-49969]={n="Greater Mystic Wand",p=333,c=217287,r={11291,1,11135,1,11137,1},new=1,ic={2,19}}
+R[-49969]={n="Greater Mystic Wand",p=333,c=217287,d="Creates a greater mystic wand.",r={11291,1,11135,1,11137,1},new=1,ic={2,19}}
 R[-49968]={n="Moonsteel Broadsword",p=164,c=217281,r={3859,8,3466,2,3486,2,1705,3,4234,3},new=1}
 R[-49967]={n="Golden Scale Leggings",p=164,c=217285,r={3575,10,3577,2,3486,1},new=1}
 R[-49966]={n="Golden Scale Shoulders",p=164,c=217283,r={3859,6,3577,2,3486,1},new=1}
@@ -1242,13 +1242,13 @@ R[-49863]={n="Insulating Gniodine",p=171,c=213372,r={3372,1,213371,5},new=1}
 R[-49862]={n="Low-Background Truesilver Plates",p=164,c=213376,r={6037,1,213373,5},new=1}
 R[-49861]={n="Faintly Glowing Leather",p=165,c=213369,r={8172,1,213370,5},new=1}
 R[-49860]={n="Gneuro-Linked Arcano-Filament Monocle",p=197,c=215111,r={213379,5,213369,1,213372,1,11137,10,4339,10},new=1}
-R[-49854]={n="Enchant Chest - Retricutioner",p=333,r={11177,1,11176,2},new=1}
+R[-49854]={n="Enchant Chest - Retricutioner",p=333,d="Teaches you how to permanently enchant a piece of chest armor to reflect 9 damage back to the attacker when the bearer is struck in Melee.",r={11177,1,11176,2},new=1}
 R[-49819]={n="Invoker's Cord",p=197,c=215366,r={4305,3,1210,1,2321,1,4340,1},new=1,ic={4,1}}
 R[-49818]={n="Invoker's Mantle",p=197,c=215365,r={4305,4,4340,4,2321,1,6260,4},new=1,ic={4,1}}
 R[-49817]={n="Hyperconductive Arcano-Filament",p=197,c=213379,r={4339,2,213378,5,8343,5},new=1}
-R[-49816]={n="Enchant Weapon - Dismantle",p=333,r={11174,4,5637,2,11177,2},new=1}
+R[-49816]={n="Enchant Weapon - Dismantle",p=333,d="Permanently enchant a Weapon to cause all spells and attacks to sometimes deal 60 to 90 additional damage to mechanical creatures.",r={11174,4,5637,2,11177,2},new=1}
 R[-49656]={n="Soul Vessel",p=202,c=211427,r={1210,4,9262,1,16583,1},new=1}
-R[-49377]={n="Blackfathom Mana Oil",p=333,c=211848,r={3372,1,10939,1,10940,5},new=1}
+R[-49377]={n="Blackfathom Mana Oil",p=333,c=211848,d="Creates Blackfathom Mana Oil.",r={3372,1,10939,1,10940,5},new=1}
 R[-49376]={n="Blackfathom Sharpening Stone",p=164,c=211845,r={2863,1,10938,1},new=1}
 R[-49330]={n="Void-Touched Leather Gauntlets",p=165,c=211502,r={211422,1,4253,1},new=1}
 R[-49329]={n="Shredder Autosalvage Unit",p=202,c=210147,r={4382,1,4375,2,4234,1},new=1}
@@ -1259,22 +1259,22 @@ R[-49305]={n="Phoenix Bindings",p=197,c=210781,r={2997,6,814,2,2321,2},new=1,ic=
 R[-49260]={n="Mantle of the Second War",p=164,c=210773,r={2841,20,1206,2,1705,2,5500,2,2842,4},new=1}
 R[-49255]={n="Elixir of Coalesced Regret",p=171,c=210708,r={3820,5,3372,1,3369,5,11083,1},new=1}
 R[-12326]={n="Gordok Ogre Suit",p=165,c=18258,r={8170,4,14048,2,18240,1,14341,1},new=1,ic={0,0}}
-R[-11384]={n="Enchant Chest - Major Intellect",p=333,r={16203,3,14343,1},new=1}
-R[-11380]={n="Enchant Chest - Major Stamina",p=333,r={16204,6,14343,1},new=1}
-R[-9950]={n="Transmute: Life to Earth",p=171,c=7076,r={12803,1},new=1,ic={5,0}}
-R[-9947]={n="Transmute: Undeath to Water",p=171,c=7080,r={12808,1},new=1,ic={5,0}}
-R[-7673]={n="Enchant Chest - Superior Intellect",p=333,r={11175,1},new=1}
-R[-7665]={n="Enchant Chest - Superior Stamina",p=333,r={11137,3},new=1}
-R[-7523]={n="Enchant Chest - Greater Intellect",p=333,r={11134,1},new=1}
-R[-7506]={n="Enchant Chest - Greater Stamina",p=333,r={11083,2},new=1}
-R[-7496]={n="Enchant Chest - Intellect",p=333,r={11082,1},new=1}
-R[-7296]={n="The Mortar: Reloaded",p=202,c=10577,r={10577,1,3860,1,10505,3},new=1,ic={4,0}}
-R[-4399]={n="Enchant Chest - Stamina",p=333,r={10940,2,10998,1},new=1}
-R[-4363]={n="Enchant Chest - Lesser Intellect",p=333,r={10938,2},new=1}
-R[-4352]={n="Enchant Chest - Lesser Stamina",p=333,r={10940,1,10938,1},new=1}
-R[-4297]={n="Enchant Chest - Minor Intellect",p=333,r={10938,1},new=1}
-R[-4290]={n="Enchant Chest - Inferior Stamina",p=333,r={10940,1},new=1}
-R[-4289]={n="Enchant Bracer - Inferior Stamina",p=333,r={247786,1},new=1}
+R[-11384]={n="Enchant Chest - Major Intellect",p=333,d="Permanently enchant a piece of chest armor to give +10 Intellect.",r={16203,3,14343,1},new=1}
+R[-11380]={n="Enchant Chest - Major Stamina",p=333,d="Permanently enchant a piece of chest armor to grant +10 Stamina.",r={16204,6,14343,1},new=1}
+R[-9950]={n="Transmute: Life to Earth",p=171,c=7076,d="Transmutes Living Essence into Essence of Earth.",r={12803,1},new=1,ic={5,0}}
+R[-9947]={n="Transmute: Undeath to Water",p=171,c=7080,d="Purifies Essence of Undeath, transmuting it into Essence of Water.",r={12808,1},new=1,ic={5,0}}
+R[-7673]={n="Enchant Chest - Superior Intellect",p=333,d="Permanently enchant a piece of chest armor to give +8 Intellect.",r={11175,1},new=1}
+R[-7665]={n="Enchant Chest - Superior Stamina",p=333,d="Permanently enchant a piece of chest armor to grant +8 Stamina.",r={11137,3},new=1}
+R[-7523]={n="Enchant Chest - Greater Intellect",p=333,d="Permanently enchant a piece of chest armor to give +6 Intellect.",r={11134,1},new=1}
+R[-7506]={n="Enchant Chest - Greater Stamina",p=333,d="Permanently enchant a piece of chest armor to give +6 Stamina.",r={11083,2},new=1}
+R[-7496]={n="Enchant Chest - Intellect",p=333,d="Permanently enchant a piece of chest armor to increase the Intellect of the wearer by 4.",r={11082,1},new=1}
+R[-7296]={n="The Mortar: Reloaded",p=202,c=10577,d="Reloads an empty Goblin mortar.",r={10577,1,3860,1,10505,3},new=1,ic={4,0}}
+R[-4399]={n="Enchant Chest - Stamina",p=333,d="Permanently enchant a piece of chest armor to increase the Stamina of the wearer by 4.",r={10940,2,10998,1},new=1}
+R[-4363]={n="Enchant Chest - Lesser Intellect",p=333,d="Permanently enchant a piece of chest armor so that it increases the Intellect of the wearer by 3.",r={10938,2},new=1}
+R[-4352]={n="Enchant Chest - Lesser Stamina",p=333,d="Permanently enchant a piece of chest armor so that it increases the Stamina of the wearer by 3.",r={10940,1,10938,1},new=1}
+R[-4297]={n="Enchant Chest - Minor Intellect",p=333,d="Permanently enchant a piece of chest armor so that it increases the Intellect of the wearer by 2.",r={10938,1},new=1}
+R[-4290]={n="Enchant Chest - Inferior Stamina",p=333,d="Permanently enchant a piece of chest armor so that it increases the Stamina of the wearer by 2.",r={10940,1},new=1}
+R[-4289]={n="Enchant Bracer - Inferior Stamina",p=333,d="Permanently enchant bracers to increase the Stamina of the wearer by 2.",r={247786,1},new=1}
 R[2149]={n="Handstitched Leather Boots",p=165,c=2302,r={2318,2,2320,1},s=1,st=1,ic={4,2}}
 R[2152]={n="Light Armor Kit",p=165,c=2304,r={2318,1},s=1,st=1,ic={0,0}}
 R[2153]={n="Handstitched Leather Pants",p=165,c=2303,r={2318,4,2320,1},s=15,t=11,tc=50,ic={4,2}}
@@ -1325,9 +1325,9 @@ R[2546]={n="Dry Pork Ribs",p=185,c=2687,r={2677,1,2678,1},s=80,fo="Cooking fire"
 R[2547]={n="Redridge Goulash",p=185,c=1082,r={1081,1,1080,1},s=100,fo="Cooking fire",ri={2699},ic={0,0}}
 R[2548]={n="Succulent Pork Ribs",p=185,c=2685,r={2677,2,2692,1},s=110,fo="Cooking fire",ri={2700},ic={0,0}}
 R[2549]={n="Seasoned Wolf Kabob",p=185,c=1017,r={1015,2,2678,1},s=100,cc=3,fo="Cooking fire",ri={2701},ic={0,0}}
-R[2657]={n="Smelt Copper",p=186,c=2840,r={2770,1},s=1,fo="Forge",st=1,ic={7,0}}
-R[2658]={n="Smelt Silver",p=186,c=2842,r={2775,1},s=75,fo="Forge",t=28,tc=180,ic={7,0}}
-R[2659]={n="Smelt Bronze",p=186,c=2841,r={2840,1,3576,1},s=65,cc=2,fo="Forge",t=28,tc=200,ic={7,0}}
+R[2657]={n="Smelt Copper",p=186,c=2840,d="Allows the miner to smelt a chunk of copper ore into a copper bar. Smelting copper requires a forge.",r={2770,1},s=1,fo="Forge",st=1,ic={7,0}}
+R[2658]={n="Smelt Silver",p=186,c=2842,d="Allows the miner to smelt a chunk of silver ore into a silver bar. Smelting silver requires a forge.",r={2775,1},s=75,fo="Forge",t=28,tc=180,ic={7,0}}
+R[2659]={n="Smelt Bronze",p=186,c=2841,d="Allows the miner to smelt a tin bar and a copper bar together into two bronze bars. Smelting bronze requires a forge.",r={2840,1,3576,1},s=65,cc=2,fo="Forge",t=28,tc=200,ic={7,0}}
 R[2660]={n="Rough Sharpening Stone",p=164,c=2862,r={2835,1},s=1,st=1,ic={7,0}}
 R[2661]={n="Copper Chain Belt",p=164,c=2851,r={2840,6},s=35,tl={5956},fo="Anvil",t=29,tc=90,ic={4,3}}
 R[2662]={n="Copper Chain Pants",p=164,c=2852,r={2840,4},s=1,tl={5956},fo="Anvil",t=33,tc=50,ic={4,3}}
@@ -1376,9 +1376,9 @@ R[3294]={n="Thick War Axe",p=164,c=3489,r={2840,10,2880,2,2842,2,3470,2,2318,2},
 R[3295]={n="Deadly Bronze Poniard",p=164,c=3490,r={2841,4,3466,1,2459,1,1210,2,3478,2,2319,2},s=125,tl={5956},fo="Anvil",ri={2883},ic={2,15}}
 R[3296]={n="Heavy Bronze Mace",p=164,c=3491,r={2841,8,3466,1,1206,1,1210,1,3478,2,2319,2},s=130,tl={5956},fo="Anvil",t=30,tc=900,ic={2,4}}
 R[3297]={n="Mighty Iron Hammer",p=164,c=3492,r={3575,6,3466,2,3391,1,1705,2,3478,2,2319,2},s=145,tl={5956},fo="Anvil",ri={3608},ic={2,4}}
-R[3304]={n="Smelt Tin",p=186,c=3576,r={2771,1},s=65,fo="Forge",t=28,tc=50,ic={7,0}}
-R[3307]={n="Smelt Iron",p=186,c=3575,r={2772,1},s=125,fo="Forge",t=28,tc=450,ic={7,0}}
-R[3308]={n="Smelt Gold",p=186,c=3577,r={2776,1},s=155,fo="Forge",t=28,tc=2250,ic={7,0}}
+R[3304]={n="Smelt Tin",p=186,c=3576,d="Allows the miner to smelt a chunk of tin ore into a tin bar. Smelting tin requires a forge.",r={2771,1},s=65,fo="Forge",t=28,tc=50,ic={7,0}}
+R[3307]={n="Smelt Iron",p=186,c=3575,d="Allows the miner to smelt a chunk of iron ore into an iron bar. Smelting iron requires a forge.",r={2772,1},s=125,fo="Forge",t=28,tc=450,ic={7,0}}
+R[3308]={n="Smelt Gold",p=186,c=3577,d="Allows the miner to smelt a chunk of gold ore into a gold bar. Smelting gold requires a forge.",r={2776,1},s=155,fo="Forge",t=28,tc=2250,ic={7,0}}
 R[3319]={n="Copper Chain Boots",p=164,c=3469,r={2840,8},s=20,tl={5956},fo="Anvil",t=29,tc=45,ic={4,3}}
 R[3320]={n="Rough Grinding Stone",p=164,c=3470,r={2835,2},s=25,t=29,tc=90,ic={7,0}}
 R[3321]={n="Copper Chain Vest",p=164,c=3471,r={2840,8,774,1,3470,2},s=35,tl={5956},fo="Anvil",ri={3609},ic={4,3}}
@@ -1430,7 +1430,7 @@ R[3508]={n="Green Iron Hauberk",p=164,c=3844,r={3575,20,3486,4,1529,2,1206,2,425
 R[3511]={n="Golden Scale Cuirass",p=164,c=3845,r={3859,12,3577,2,3486,4,1529,2},s=195,tl={5956},fo="Anvil",ri={3873},ic={4,3}}
 R[3513]={n="Polished Steel Boots",p=164,c=3846,r={3859,8,3864,1,1705,1,3486,2},s=185,tl={5956},fo="Anvil",ri={3874},ic={4,3}}
 R[3515]={n="Golden Scale Boots",p=164,c=3847,r={3859,10,3577,4,3486,4,3864,1},s=200,tl={5956},fo="Anvil",ri={3875},ic={4,3}}
-R[3569]={n="Smelt Steel",p=186,c=3859,r={3575,1,3857,1},s=165,fo="Forge",t=28,tc=2250,ic={7,0}}
+R[3569]={n="Smelt Steel",p=186,c=3859,d="Allows the miner to smelt a chunk of iron ore and a lump of coal together into a steel bar. Smelting steel requires a forge.",r={3575,1,3857,1},s=165,fo="Forge",t=28,tc=2250,ic={7,0}}
 R[3753]={n="Handstitched Leather Belt",p=165,c=4237,r={2318,6,2320,1},s=25,t=11,tc=75,ic={4,2}}
 R[3755]={n="Linen Bag",p=197,c=4238,r={2996,3,2320,3},s=45,t=1,tc=90,ic={1,0}}
 R[3756]={n="Embossed Leather Gloves",p=165,c=4239,r={2318,3,2320,2},s=55,t=16,tc=150,ic={4,2}}
@@ -1509,7 +1509,7 @@ R[3929]={n="Coarse Blasting Powder",p=202,c=4364,r={2836,1},s=75,t=37,tc=250,ic=
 R[3930]={n="Crafted Heavy Shot",p=202,c=8068,r={4364,1,2840,1},s=75,cc=200,t=43,tc=250,ic={6,3}}
 R[3931]={n="Coarse Dynamite",p=202,c=4365,r={4364,3,2589,1},s=75,cc={1,3},t=43,tc=250,ic={7,2}}
 R[3932]={n="Target Dummy",p=202,c=4366,r={4363,1,4359,2,2841,1,2592,1},s=85,tl={5956,6219},fo="Anvil",t=38,tc=270,ic={7,3}}
-R[3933]={n="Small Seaforium Charge",p=202,c=4367,r={4364,2,4363,1,2318,1,159,1},s=100,ri={4409},ic={7,2}}
+R[3933]={n="Small Seaforium Charge",p=202,c=4367,d="A Small Seaforium charge which is enough to blast open some doors.",r={4364,2,4363,1,2318,1,159,1},s=100,ri={4409},ic={7,2}}
 R[3934]={n="Flying Tiger Goggles",p=202,c=4368,r={2318,6,818,2},s=100,tl={6219},t=38,tc=360,ic={4,1}}
 R[3936]={n="Deadly Blunderbuss",p=202,c=4369,r={4361,2,4359,4,4399,1,2319,2},s=105,tl={5956,6219},fo="Anvil",t=38,tc=378,ic={2,3}}
 R[3937]={n="Large Copper Bomb",p=202,c=4370,r={2840,3,4364,4,4404,1},s=105,cc={2,4},tl={5956},fo="Anvil",t=38,tc=405,ic={7,2}}
@@ -1539,13 +1539,13 @@ R[3963]={n="Compact Harvest Reaper Kit",p=202,c=4391,r={4387,2,4382,1,4389,2,423
 R[3965]={n="Advanced Target Dummy",p=202,c=4392,r={4387,1,4382,1,4389,1,4234,4},s=185,tl={5956,6219},fo="Anvil",t=39,tc=1080,ic={7,3}}
 R[3966]={n="Craftsman's Monocle",p=202,c=4393,r={4234,6,3864,2},s=185,tl={6219,10498},ri={4415},ic={4,1}}
 R[3967]={n="Big Iron Bomb",p=202,c=4394,r={3575,3,4377,3,4404,1},s=190,cc=2,tl={5956,6219},fo="Anvil",t=39,tc=1260,ic={7,2}}
-R[3968]={n="Goblin Land Mine",p=202,c=4395,r={4377,3,3575,2,4389,1},s=195,tl={5956,6219},fo="Anvil",ri={4416},ic={7,2}}
+R[3968]={n="Goblin Land Mine",p=202,c=4395,d="Build a Goblin Land Mine.",r={4377,3,3575,2,4389,1},s=195,tl={5956,6219},fo="Anvil",ri={4416},ic={7,2}}
 R[3969]={n="Mechanical Dragonling",p=202,c=4396,r={4382,1,4387,4,4389,4,3864,2,7191,1},s=200,tl={5956,6219},fo="Anvil",ri={13311},ic={4,0}}
 R[3971]={n="Gnomish Cloaking Device",p=202,c=4397,r={4389,4,1529,2,1705,2,3864,2,7191,1},s=200,tl={5956,6219},fo="Anvil",ri={7742},ic={4,0}}
 R[3972]={n="Large Seaforium Charge",p=202,c=4398,r={10505,2,4234,2,159,1},s=200,ri={4417},ic={7,2}}
 R[3973]={n="Silver Contact",p=202,c=4404,r={2842,1},s=90,cc=5,t=38,tc=270,ic={7,1}}
 R[3977]={n="Crude Scope",p=202,c=4405,r={4361,1,774,1,4359,1},s=60,tl={6219},t=37,tc=200,ic={7,3}}
-R[3978]={n="Standard Scope",p=202,c=4406,r={4371,1,1206,1},s=110,tl={6219},t=38,tc=427,ic={7,3}}
+R[3978]={n="Standard Scope",p=202,c=4406,d="An improved scope that increases the damage done with your bow or gun.",r={4371,1,1206,1},s=110,tl={6219},t=38,tc=427,ic={7,3}}
 R[3979]={n="Accurate Scope",p=202,c=4407,r={4371,1,1529,1,3864,1},s=180,tl={6219,10498},ri={13310},ic={7,3}}
 R[4094]={n="Barbecued Buzzard Wing",p=185,c=4457,r={3404,1,2692,1},s=175,fo="Cooking fire",t=10,tc=500,ri={4609},ic={0,0}}
 R[4096]={n="Raptor Hide Harness",p=165,c=4455,r={4461,6,4234,4,2321,2},s=165,ri={13287},ic={4,2}}
@@ -1604,11 +1604,11 @@ R[7258]={n="Frost Protection Potion",p=171,c=6050,r={3819,1,3821,1,3372,1},s=190
 R[7259]={n="Nature Protection Potion",p=171,c=6052,r={3357,1,3820,1,3372,1},s=190,ri={6057},ic={0,3}}
 R[7408]={n="Heavy Copper Maul",p=164,c=6214,r={2840,12,2880,2,2318,2},s=65,tl={5956},fo="Anvil",t=29,tc=270,ic={2,5}}
 R[7421]={n="Runed Copper Rod",p=333,c=6218,r={6217,1,247786,1},s=1,st=1,ic={7,0}}
-R[7426]={n="Enchant Chest - Minor Absorption",p=333,r={10938,1},s=40,tl={6218},t=23,tc=100}
-R[7428]={n="Enchant Bracer - Minor Deflect",p=333,r={10938,1},s=20,tl={6218},t=22,tc=100}
+R[7426]={n="Enchant Chest - Minor Absorption",p=333,d="Enchant a piece of chest armor so it has a 2% chance per hit of giving you 10 points of damage absorption. Cannot occur more often than once every 5 sec.",r={10938,1},s=40,tl={6218},t=23,tc=100}
+R[7428]={n="Enchant Bracer - Minor Deflect",p=333,d="Permanently enchant bracers so that the defense skill of the wearer is increased by 3.",r={10938,1},s=20,tl={6218},t=22,tc=100}
 R[7430]={n="Arclight Spanner",p=202,c=6219,r={2840,6},s=50,tl={5956},fo="Anvil",t=37,tc=150,ic={2,14}}
-R[7454]={n="Enchant Cloak - Minor Resistance",p=333,r={10940,1,10938,1},s=45,tl={6218},t=23,tc=100}
-R[7457]={n="Enchant Bracer - Minor Stamina",p=333,r={10940,2},s=50,tl={6218},t=23,tc=250}
+R[7454]={n="Enchant Cloak - Minor Resistance",p=333,d="Permanently enchant a cloak so that it increases the resistance to all schools of magic by 2.",r={10940,1,10938,1},s=45,tl={6218},t=23,tc=100}
+R[7457]={n="Enchant Bracer - Minor Stamina",p=333,d="Permanently enchant bracers so they increase the wearer's Stamina by 3.",r={10940,2},s=50,tl={6218},t=23,tc=250}
 R[7623]={n="Brown Linen Robe",p=197,c=6238,r={2996,3,2320,1},s=30,t=1,tc=45,ic={4,1}}
 R[7624]={n="White Linen Robe",p=197,c=6241,r={2996,3,2320,1,2324,1},s=30,t=1,tc=45,ic={4,1}}
 R[7629]={n="Red Linen Vest",p=197,c=6239,r={2996,3,2320,1,2604,1},s=55,ri={6271},ic={4,1}}
@@ -1617,19 +1617,19 @@ R[7633]={n="Blue Linen Robe",p=197,c=6242,r={2996,4,2320,2,6260,2},s=70,ri={6272
 R[7636]={n="Green Woolen Robe",p=197,c=6243,r={2997,3,2321,2,2605,1},s=90,ri={6273},ic={4,1}}
 R[7639]={n="Blue Overalls",p=197,c=6263,r={2997,4,2321,2,6260,2},s=100,ri={6274},ic={4,1}}
 R[7643]={n="Greater Adept's Robe",p=197,c=6264,r={2997,5,2321,3,2604,3},s=115,ri={6275},ic={4,1}}
-R[7745]={n="Enchant 2H Weapon - Minor Impact",p=333,r={10940,1,10978,1},s=100,tl={6218},t=24,tc=450}
+R[7745]={n="Enchant 2H Weapon - Minor Impact",p=333,d="Permanently enchant a Two-Handed Melee Weapon to do 4 additional points of damage.",r={10940,1,10978,1},s=100,tl={6218},t=24,tc=450}
 R[7751]={n="Brilliant Smallfish",p=185,c=6290,r={6291,1},s=1,fo="Cooking fire",ri={6325},ic={0,0}}
 R[7752]={n="Slitherskin Mackerel",p=185,c=787,r={6303,1},s=1,fo="Cooking fire",ri={6326},ic={0,0}}
 R[7753]={n="Longjaw Mud Snapper",p=185,c=4592,r={6289,1},s=50,fo="Cooking fire",ri={6328},ic={0,0}}
 R[7754]={n="Loch Frenzy Delight",p=185,c=6316,r={6317,1,2678,1},s=50,fo="Cooking fire",ri={6329},ic={0,0}}
 R[7755]={n="Bristle Whisker Catfish",p=185,c=4593,r={6308,1},s=100,fo="Cooking fire",ri={6330},ic={0,0}}
-R[7766]={n="Enchant Bracer - Minor Spirit",p=333,r={10938,1},s=60,tl={6218},ri={6344}}
-R[7771]={n="Enchant Cloak - Minor Protection",p=333,r={10940,2},s=70,tl={6218},t=23,tc=200,ri={6345}}
-R[7779]={n="Enchant Bracer - Minor Agility",p=333,r={10940,1,10938,2},s=80,tl={6218},t=24,tc=360}
-R[7782]={n="Enchant Bracer - Minor Strength",p=333,r={10940,3},s=80,tl={6218},ri={6347}}
-R[7786]={n="Enchant Weapon - Minor Beastslayer",p=333,r={10940,2,10939,1},s=90,tl={6218},ri={6348}}
-R[7788]={n="Enchant Weapon - Minor Striking",p=333,r={10940,1,10938,1,10978,1},s=90,tl={6218},t=24,tc=450}
-R[7793]={n="Enchant 2H Weapon - Lesser Intellect",p=333,r={10938,4},s=100,tl={6218},ri={6349}}
+R[7766]={n="Enchant Bracer - Minor Spirit",p=333,d="Permanently enchant bracers so they increase the wearer's Spirit by 3.",r={10938,1},s=60,tl={6218},ri={6344}}
+R[7771]={n="Enchant Cloak - Minor Protection",p=333,d="Permanently enchant a cloak to increase armor by 10.",r={10940,2},s=70,tl={6218},t=23,tc=200,ri={6345}}
+R[7779]={n="Enchant Bracer - Minor Agility",p=333,d="Permanently enchant bracers so they increase the wearer's Agility by 3.",r={10940,1,10938,2},s=80,tl={6218},t=24,tc=360}
+R[7782]={n="Enchant Bracer - Minor Strength",p=333,d="Permanently enchant bracers so they increase the wearer's Strength by 3.",r={10940,3},s=80,tl={6218},ri={6347}}
+R[7786]={n="Enchant Weapon - Minor Beastslayer",p=333,d="Permanently enchant a Melee Weapon to do 2 additional points of damage to Beasts.",r={10940,2,10939,1},s=90,tl={6218},ri={6348}}
+R[7788]={n="Enchant Weapon - Minor Striking",p=333,d="Permanently enchant a Melee Weapon to do 1 additional point of damage.",r={10940,1,10938,1,10978,1},s=90,tl={6218},t=24,tc=450}
+R[7793]={n="Enchant 2H Weapon - Lesser Intellect",p=333,d="Permanently enchant a Two-Handed Melee Weapon to add 5 to Intellect.",r={10938,4},s=100,tl={6218},ri={6349}}
 R[7795]={n="Runed Silver Rod",p=333,c=6339,r={6338,1,10940,3,10938,4,1210,1},s=100,t=24,tc=900,ic={7,0}}
 R[7817]={n="Rough Bronze Boots",p=164,c=6350,r={2841,6,3470,6},s=95,tl={5956},fo="Anvil",t=30,tc=180,ic={4,3}}
 R[7818]={n="Silver Rod",p=164,c=6338,r={2842,1,3470,2},s=100,tl={5956},fo="Anvil",t=30,tc=90,ic={7,0}}
@@ -1639,16 +1639,16 @@ R[7836]={n="Blackmouth Oil",p=171,c=6370,r={6358,2,3371,1},s=80,t=45,tc=225,ic={
 R[7837]={n="Fire Oil",p=171,c=6371,r={6359,2,3371,1},s=130,t=45,tc=900,ic={5,0}}
 R[7841]={n="Swim Speed Potion",p=171,c=6372,r={2452,1,6370,1,3371,1},s=100,t=45,tc=900,ic={0,3}}
 R[7845]={n="Elixir of Fire Power",p=171,c=6373,r={6371,2,3356,1,3372,1},s=140,t=45,tc=2700,ic={0,3}}
-R[7859]={n="Enchant Bracer - Lesser Spirit",p=333,r={10998,1},s=120,tl={6339},ri={6375}}
-R[7861]={n="Enchant Cloak - Lesser Fire Resistance",p=333,r={6371,1,10998,1},s=125,tl={6339},t=24,tc=1125}
-R[7863]={n="Enchant Boots - Minor Stamina",p=333,r={10940,4},s=125,tl={6339},t=24,tc=1260,ri={6376}}
-R[7867]={n="Enchant Boots - Minor Agility",p=333,r={10940,3,10998,1},s=125,tl={6339},ri={6377}}
+R[7859]={n="Enchant Bracer - Lesser Spirit",p=333,d="Permanently enchant a bracer so it increases the wearer's Spirit by 4.",r={10998,1},s=120,tl={6339},ri={6375}}
+R[7861]={n="Enchant Cloak - Lesser Fire Resistance",p=333,d="Permanently enchant a cloak so that it increases resistance to fire by 10.",r={6371,1,10998,1},s=125,tl={6339},t=24,tc=1125}
+R[7863]={n="Enchant Boots - Minor Stamina",p=333,d="Permanently enchant a pair of boots so they increase the wearer's Stamina by 3.",r={10940,4},s=125,tl={6339},t=24,tc=1260,ri={6376}}
+R[7867]={n="Enchant Boots - Minor Agility",p=333,d="Permanently enchant a pair of boots so they increase the wearer's Agility by 3.",r={10940,3,10998,1},s=125,tl={6339},ri={6377}}
 R[7892]={n="Stylish Blue Shirt",p=197,c=6384,r={2997,4,6260,2,4340,1,2321,1},s=120,ri={6390},ic={4,0}}
 R[7893]={n="Stylish Green Shirt",p=197,c=6385,r={2997,4,2605,2,4340,1,2321,1},s=120,ri={6391},ic={4,0}}
 R[7928]={n="Silk Bandage",p=129,c=6450,r={4306,1},s=150,t=49,tc=5000,ic={0,5}}
 R[7929]={n="Heavy Silk Bandage",p=129,c=6451,r={4306,2},s=180,ri={16112},ic={0,5}}
-R[7934]={n="Anti-Venom",p=129,c=6452,r={1475,1},s=80,cc=3,t=49,tc=250,ic={5,0}}
-R[7935]={n="Strong Anti-Venom",p=129,c=6453,r={1288,1},s=130,cc=3,ri={6454},ic={5,0}}
+R[7934]={n="Anti-Venom",p=129,c=6452,d="Creates 3 Vials of Anti-Venom.",r={1475,1},s=80,cc=3,t=49,tc=250,ic={5,0}}
+R[7935]={n="Strong Anti-Venom",p=129,c=6453,d="Creates 3 Vials of Strong Anti-Venom.",r={1288,1},s=130,cc=3,ri={6454},ic={5,0}}
 R[7953]={n="Deviate Scale Cloak",p=165,c=6466,r={6470,8,4231,1,2321,1},s=90,ri={6474},ic={4,1}}
 R[7954]={n="Deviate Scale Gloves",p=165,c=6467,r={6471,2,6470,6,2321,2},s=105,ri={6475},ic={4,2}}
 R[7955]={n="Deviate Scale Belt",p=165,c=6468,r={6471,10,6470,10,2321,2},s=115,ri={6476},ic={4,2}}
@@ -1672,7 +1672,7 @@ R[8760]={n="Azure Silk Hood",p=197,c=7048,r={4305,2,6260,2,2321,1},s=145,t=2,tc=
 R[8762]={n="Silk Headband",p=197,c=7050,r={4305,3,2321,2},s=160,t=3,tc=675,ic={4,1}}
 R[8764]={n="Earthen Vest",p=197,c=7051,r={4305,3,7067,1,2321,2},s=170,t=3,tc=810,ic={4,1}}
 R[8766]={n="Azure Silk Belt",p=197,c=7052,r={4305,4,7070,1,6260,2,2321,2,7071,1},s=175,t=3,tc=900,ic={4,1}}
-R[8768]={n="Iron Buckle",p=164,c=7071,r={3575,1},s=150,cc=2,tl={5956},fo="Anvil",t=30,tc=225,ic={5,0}}
+R[8768]={n="Iron Buckle",p=164,c=7071,d="Creates two Iron Buckles that are used by other trade skills.",r={3575,1},s=150,cc=2,tl={5956},fo="Anvil",t=30,tc=225,ic={5,0}}
 R[8770]={n="Robe of Power",p=197,c=7054,r={4339,2,7067,2,7070,2,7068,2,7069,2,4291,2},s=190,t=3,tc=900,ic={4,1}}
 R[8772]={n="Crimson Silk Belt",p=197,c=7055,r={4305,4,7071,1,2604,2,4291,1},s=175,t=3,tc=900,ic={4,1}}
 R[8774]={n="Green Silken Shoulders",p=197,c=7057,r={4305,5,4291,2},s=180,t=3,tc=900,ic={4,1}}
@@ -1769,8 +1769,8 @@ R[10009]={n="Runed Mithril Hammer",p=164,c=7946,r={3860,18,7075,2,7966,1,4304,4}
 R[10011]={n="Blight",p=164,c=7959,r={3860,28,7972,10,6037,10,7966,6,4304,6},s=250,tl={5956},fo="Anvil",t=34,tc=10000,ic={2,6}}
 R[10013]={n="Ebon Shiv",p=164,c=7947,r={3860,12,6037,6,7910,2,7966,1,4304,2},s=255,tl={5956},fo="Anvil",ri={8030},ic={2,15}}
 R[10015]={n="Truesilver Champion",p=164,c=7960,r={3860,30,6037,16,7910,6,7081,4,7966,8,4304,6},s=260,tl={5956},fo="Anvil",t=34,tc=10000,ic={2,8}}
-R[10097]={n="Smelt Mithril",p=186,c=3860,r={3858,1},s=175,fo="Forge",t=28,tc=4500,ic={7,0}}
-R[10098]={n="Smelt Truesilver",p=186,c=6037,r={7911,1},s=230,fo="Forge",t=28,tc=9000,ic={7,0}}
+R[10097]={n="Smelt Mithril",p=186,c=3860,d="Allows the miner to smelt a chunk of mithril ore into a mithril bar. Smelting mithril requires a forge.",r={3858,1},s=175,fo="Forge",t=28,tc=4500,ic={7,0}}
+R[10098]={n="Smelt Truesilver",p=186,c=6037,d="Allows the miner to smelt a chunk of truesilver ore into a truesilver bar. Smelting truesilver requires a forge.",r={7911,1},s=230,fo="Forge",t=28,tc=9000,ic={7,0}}
 R[10482]={n="Cured Thick Hide",p=165,c=8172,r={8169,1,8150,1},s=200,t=15,tc=2800,ic={7,0}}
 R[10487]={n="Thick Armor Kit",p=165,c=8173,r={4304,5,4291,1},s=200,t=15,tc=3500,ic={0,0}}
 R[10490]={n="Comfortable Leather Hat",p=165,c=8174,r={4234,12,4236,2,4291,2},s=200,ri={8384},ic={4,2}}
@@ -1830,11 +1830,11 @@ R[11467]={n="Elixir of Greater Agility",p=171,c=9187,r={8838,1,3821,1,8925,1},s=
 R[11468]={n="Draught of Dream Vision",p=171,c=9197,r={8831,3,8925,1},s=240,ri={9297},ic={0,3}}
 R[11472]={n="Elixir of Greater Strength",p=171,c=9206,r={8838,1,8846,1,8925,1},s=245,ri={9298},ic={0,3}}
 R[11473]={n="Ghost Dye",p=171,c=9210,r={8845,2,4342,1,8925,1},s=245,ri={9302},ic={7,0}}
-R[11476]={n="Elixir of Shadow Power",p=171,c=9264,r={8845,3,8925,1},s=250,ri={9301},ic={0,3}}
+R[11476]={n="Elixir of Shadow Power",p=171,c=9264,r={8845,2,8925,1},s=250,ri={9301},ic={0,3}}
 R[11477]={n="Potion of Demon Slaying",p=171,c=9224,r={8846,1,8845,1,8925,1},s=250,ri={9300},ic={0,3}}
 R[11478]={n="Draught of Detect Demon",p=171,c=9233,r={8846,2,8925,1},s=250,t=48,tc=12600,ic={0,3}}
-R[11479]={n="Transmute: Iron to Gold",p=171,c=3577,r={3575,1},s=225,tl={9149},ri={9304},ic={7,0}}
-R[11480]={n="Transmute: Mithril to Truesilver",p=171,c=6037,r={3860,1},s=225,tl={9149},ri={9305},ic={7,0}}
+R[11479]={n="Transmute: Iron to Gold",p=171,c=3577,d="Transmute a bar of Iron into a bar of Gold. This lesser transmutation may only be performed once per hour.",r={3575,1},s=225,tl={9149},ri={9304},ic={7,0}}
+R[11480]={n="Transmute: Mithril to Truesilver",p=171,c=6037,d="Transmute a bar of Mithril into a bar of Truesilver. This lesser transmutation may only be performed once per hour.",r={3860,1},s=225,tl={9149},ri={9305},ic={7,0}}
 R[11643]={n="Golden Scale Gauntlets",p=164,c=9366,r={3859,10,3577,4,3486,4,3864,1},s=205,tl={5956},fo="Anvil",ri={9367},ic={4,3}}
 R[12044]={n="Simple Linen Pants",p=197,c=10045,r={2996,1,2320,1},s=1,t=6,tc=30,ic={4,1}}
 R[12045]={n="Simple Linen Boots",p=197,c=10046,r={2996,2,2318,1,2320,1},s=20,t=1,tc=45,ic={4,1}}
@@ -1933,75 +1933,75 @@ R[12907]={n="Gnomish Mind Control Cap",p=202,c=10726,r={3860,10,6037,4,10558,1,7
 R[12908]={n="Goblin Dragon Gun",p=202,c=10727,r={10559,2,9061,4,3860,6,6037,6,10560,1},s=240,tl={5956,6219},fo="Anvil",t=40,tc=2800,ic={4,0}}
 R[13028]={n="Goldthorn Tea",p=185,c=10841,r={3821,1,159,1},s=175,cc=4,fo="Cooking fire",t=9,tc=0,ic={0,0}}
 R[13240]={n="Goblin Mortar",p=202,c=10577,r={10559,2,3860,4,10505,5,10558,1,7068,1},s=205,tl={5956,6219},fo="Anvil",t=40,tc=1500,ic={4,0}}
-R[13378]={n="Enchant Shield - Minor Stamina",p=333,r={10998,1,10940,1},s=105,tl={6218},t=24,tc=540}
-R[13380]={n="Enchant 2H Weapon - Lesser Spirit",p=333,r={10998,1,10940,3},s=110,tl={6218},ri={11038}}
-R[13419]={n="Enchant Cloak - Minor Agility",p=333,r={10998,1},s=110,tl={6339},ri={11039}}
-R[13421]={n="Enchant Cloak - Lesser Protection",p=333,r={10940,3,10978,1},s=115,tl={6218},t=24,tc=720}
-R[13464]={n="Enchant Shield - Lesser Protection",p=333,r={10940,1,10978,1},s=115,tl={6339},ri={11081}}
-R[13485]={n="Enchant Shield - Lesser Spirit",p=333,r={10998,1,10940,2},s=130,tl={6339},t=24,tc=1350}
-R[13501]={n="Enchant Bracer - Lesser Stamina",p=333,r={11083,1},s=130,tl={6339},t=24,tc=1350}
-R[13503]={n="Enchant Weapon - Lesser Striking",p=333,r={11083,1,11084,1},s=140,tl={6339},t=24,tc=1800}
-R[13522]={n="Enchant Cloak - Lesser Shadow Resistance",p=333,r={10998,1,6048,1},s=135,tl={6339},ri={11098}}
-R[13529]={n="Enchant 2H Weapon - Lesser Impact",p=333,r={11083,1,11084,1},s=145,tl={6339},t=24,tc=2160}
-R[13536]={n="Enchant Bracer - Lesser Strength",p=333,r={11083,1},s=140,tl={6339},ri={11101}}
-R[13538]={n="Enchant Chest - Lesser Absorption",p=333,r={10940,1,10998,1,11084,1},s=140,tl={6339},t=24,tc=2250}
-R[13612]={n="Enchant Gloves - Mining",p=333,r={11083,1,2772,1},s=145,tl={6339},ri={11150}}
-R[13617]={n="Enchant Gloves - Herbalism",p=333,r={11083,1,3356,1},s=145,tl={6339},ri={11151}}
-R[13620]={n="Enchant Gloves - Fishing",p=333,r={11083,1,6370,1},s=145,tl={6339},ri={11152}}
-R[13622]={n="Enchant Bracer - Lesser Intellect",p=333,r={11082,1},s=150,tl={6339},t=25,tc=2250}
-R[13626]={n="Enchant Chest - Minor Stats",p=333,r={10998,1,11083,1,11084,1},s=150,tl={6339},t=24,tc=2250}
+R[13378]={n="Enchant Shield - Minor Stamina",p=333,d="Permanently enchant a shield so that it increases the Stamina of the bearer by 3.",r={10998,1,10940,1},s=105,tl={6218},t=24,tc=540}
+R[13380]={n="Enchant 2H Weapon - Lesser Spirit",p=333,d="Permanently enchant a Two-Handed Melee Weapon to add 5 to Spirit.",r={10998,1,10940,3},s=110,tl={6218},ri={11038}}
+R[13419]={n="Enchant Cloak - Minor Agility",p=333,d="Permanently enchant a cloak to grant +3 Agility.",r={10998,1},s=110,tl={6339},ri={11039}}
+R[13421]={n="Enchant Cloak - Lesser Protection",p=333,d="Permanently enchant a cloak to increase armor by 20.",r={10940,3,10978,1},s=115,tl={6218},t=24,tc=720}
+R[13464]={n="Enchant Shield - Lesser Protection",p=333,d="Permanently enchant a shield to increase its armor by 30.",r={10940,1,10978,1},s=115,tl={6339},ri={11081}}
+R[13485]={n="Enchant Shield - Lesser Spirit",p=333,d="Permanently enchant a shield to give 3 spirit.",r={10998,1,10940,2},s=130,tl={6339},t=24,tc=1350}
+R[13501]={n="Enchant Bracer - Lesser Stamina",p=333,d="Permanently enchant a bracer so it increases the wearer's Stamina by 4.",r={11083,1},s=130,tl={6339},t=24,tc=1350}
+R[13503]={n="Enchant Weapon - Lesser Striking",p=333,d="Permanently enchant a Melee Weapon to do 2 additional points of damage.",r={11083,1,11084,1},s=140,tl={6339},t=24,tc=1800}
+R[13522]={n="Enchant Cloak - Lesser Shadow Resistance",p=333,d="Permanently enchant a cloak so that it increases resistance to shadow by 10.",r={10998,1,6048,1},s=135,tl={6339},ri={11098}}
+R[13529]={n="Enchant 2H Weapon - Lesser Impact",p=333,d="Permanently enchant a Two-handed Melee Weapon to do 5 additional points of damage.",r={11083,1,11084,1},s=145,tl={6339},t=24,tc=2160}
+R[13536]={n="Enchant Bracer - Lesser Strength",p=333,d="Permanently enchant a bracer so it increases the wearer's Strength by 4.",r={11083,1},s=140,tl={6339},ri={11101}}
+R[13538]={n="Enchant Chest - Lesser Absorption",p=333,d="Enchant a piece of chest armor so it has a 5% chance per hit of giving you 25 points of damage absorption. Cannot occur more often than once every 5 sec.",r={10940,1,10998,1,11084,1},s=140,tl={6339},t=24,tc=2250}
+R[13612]={n="Enchant Gloves - Mining",p=333,d="Permanently enchant gloves to grant +2 mining skill.",r={11083,1,2772,1},s=145,tl={6339},ri={11150}}
+R[13617]={n="Enchant Gloves - Herbalism",p=333,d="Permanently enchant gloves to grant +2 herbalism skill.",r={11083,1,3356,1},s=145,tl={6339},ri={11151}}
+R[13620]={n="Enchant Gloves - Fishing",p=333,d="Permanently enchant gloves to grant +2 fishing skill.",r={11083,1,6370,1},s=145,tl={6339},ri={11152}}
+R[13622]={n="Enchant Bracer - Lesser Intellect",p=333,d="Permanently enchant a bracer so it increases the wearer's Intellect by 3.",r={11082,1},s=150,tl={6339},t=25,tc=2250}
+R[13626]={n="Enchant Chest - Minor Stats",p=333,d="Permanently enchant a piece of chest armor to grant +1 to all stats.",r={10998,1,11083,1,11084,1},s=150,tl={6339},t=24,tc=2250}
 R[13628]={n="Runed Golden Rod",p=333,c=11130,r={11128,1,5500,1,11082,1,11083,1},s=150,t=24,tc=2250,ic={7,0}}
-R[13631]={n="Enchant Shield - Lesser Stamina",p=333,r={11134,1},s=155,tl={11130},t=26,tc=2600}
-R[13635]={n="Enchant Cloak - Defense",p=333,r={11138,1,11083,1},s=155,tl={11130},t=26,tc=2600}
-R[13637]={n="Enchant Boots - Lesser Agility",p=333,r={11083,1},s=160,tl={11130},t=26,tc=2800}
-R[13642]={n="Enchant Bracer - Spirit",p=333,r={11134,1},s=165,tl={11130},t=26,tc=2520}
-R[13644]={n="Enchant Boots - Lesser Stamina",p=333,r={11083,2},s=170,tl={11130},t=26,tc=2800}
-R[13646]={n="Enchant Bracer - Lesser Deflection",p=333,r={11134,1,11083,1},s=170,tl={11130},ri={11163}}
-R[13648]={n="Enchant Bracer - Stamina",p=333,r={11083,3},s=170,tl={11130},t=26,tc=2520}
-R[13653]={n="Enchant Weapon - Lesser Beastslayer",p=333,r={5637,1,11138,1},s=175,tl={11130},ri={11164}}
-R[13655]={n="Enchant Weapon - Lesser Elemental Slayer",p=333,r={7067,1,11138,1},s=175,tl={11130},ri={11165}}
-R[13657]={n="Enchant Cloak - Fire Resistance",p=333,r={11134,1,7068,1},s=175,tl={11130},t=26,tc=2700}
-R[13659]={n="Enchant Shield - Spirit",p=333,r={11134,1,11137,1},s=180,tl={11130},t=26,tc=2880}
-R[13661]={n="Enchant Bracer - Strength",p=333,r={11137,1},s=180,tl={11130},t=26,tc=3240}
-R[13687]={n="Enchant Boots - Lesser Spirit",p=333,r={11134,2},s=190,tl={11130},ri={11167}}
-R[13689]={n="Enchant Shield - Lesser Block",p=333,r={11135,1,11137,1,11139,1},s=195,tl={11130},ri={11168}}
-R[13693]={n="Enchant Weapon - Striking",p=333,r={11135,1,11139,1},s=195,tl={11130},t=26,tc=3600}
-R[13695]={n="Enchant 2H Weapon - Impact",p=333,r={11137,2,11139,1},s=200,tl={11130},t=26,tc=3600}
-R[13698]={n="Enchant Gloves - Skinning",p=333,r={11137,1,7392,1},s=200,tl={11130},ri={11166}}
-R[13700]={n="Enchant Chest - Lesser Stats",p=333,r={11135,1,11137,1,11139,1},s=200,tl={11130},t=26,tc=3600}
+R[13631]={n="Enchant Shield - Lesser Stamina",p=333,d="Permanently enchant a shield to give 5 Stamina.",r={11134,1},s=155,tl={11130},t=26,tc=2600}
+R[13635]={n="Enchant Cloak - Defense",p=333,d="Permanently enchant a cloak to give 30 additional armor.",r={11138,1,11083,1},s=155,tl={11130},t=26,tc=2600}
+R[13637]={n="Enchant Boots - Lesser Agility",p=333,d="Permanently enchant boots to give +4 Agility.",r={11083,1},s=160,tl={11130},t=26,tc=2800}
+R[13642]={n="Enchant Bracer - Spirit",p=333,d="Permanently enchant bracers to give +5 Spirit.",r={11134,1},s=165,tl={11130},t=26,tc=2520}
+R[13644]={n="Enchant Boots - Lesser Stamina",p=333,d="Permanently enchant boots to give +4 Stamina.",r={11083,2},s=170,tl={11130},t=26,tc=2800}
+R[13646]={n="Enchant Bracer - Lesser Deflection",p=333,d="Permanently enchant bracers to give +5 Defense.",r={11134,1,11083,1},s=170,tl={11130},ri={11163}}
+R[13648]={n="Enchant Bracer - Stamina",p=333,d="Permanently enchant bracers to give +5 Stamina.",r={11083,3},s=170,tl={11130},t=26,tc=2520}
+R[13653]={n="Enchant Weapon - Lesser Beastslayer",p=333,d="Permanently enchant a Melee Weapon to do 6 additional points of damage to Beasts.",r={5637,1,11138,1},s=175,tl={11130},ri={11164}}
+R[13655]={n="Enchant Weapon - Lesser Elemental Slayer",p=333,d="Permanently enchant a Melee Weapon to do 6 additional damage against Elementals.",r={7067,1,11138,1},s=175,tl={11130},ri={11165}}
+R[13657]={n="Enchant Cloak - Fire Resistance",p=333,d="Permanently enchant a cloak to give 12 Fire Resistance.",r={11134,1,7068,1},s=175,tl={11130},t=26,tc=2700}
+R[13659]={n="Enchant Shield - Spirit",p=333,d="Permanently enchant a shield to give 5 Spirit.",r={11134,1,11137,1},s=180,tl={11130},t=26,tc=2880}
+R[13661]={n="Enchant Bracer - Strength",p=333,d="Permanently enchant bracers to give +5 Strength.",r={11137,1},s=180,tl={11130},t=26,tc=3240}
+R[13687]={n="Enchant Boots - Lesser Spirit",p=333,d="Permanently enchant boots to give +4 Spirit.",r={11134,2},s=190,tl={11130},ri={11167}}
+R[13689]={n="Enchant Shield - Lesser Block",p=333,d="Permanently enchant a shield to give +2% chance to block.",r={11135,1,11137,1,11139,1},s=195,tl={11130},ri={11168}}
+R[13693]={n="Enchant Weapon - Striking",p=333,d="Permanently enchant a Melee Weapon to do 3 additional points of damage.",r={11135,1,11139,1},s=195,tl={11130},t=26,tc=3600}
+R[13695]={n="Enchant 2H Weapon - Impact",p=333,d="Permanently enchant a Two-handed Melee Weapon to do 6 additional points of damage.",r={11137,2,11139,1},s=200,tl={11130},t=26,tc=3600}
+R[13698]={n="Enchant Gloves - Skinning",p=333,d="Permanently enchant gloves to grant +5 skinning skill.",r={11137,1,7392,1},s=200,tl={11130},ri={11166}}
+R[13700]={n="Enchant Chest - Lesser Stats",p=333,d="Permanently enchant a piece of chest armor to grant +2 to all stats.",r={11135,1,11137,1,11139,1},s=200,tl={11130},t=26,tc=3600}
 R[13702]={n="Runed Truesilver Rod",p=333,c=11145,r={11144,1,7971,1,11135,1,11137,1},s=200,t=26,tc=3600,ic={7,0}}
-R[13746]={n="Enchant Cloak - Greater Defense",p=333,r={11137,1},s=205,tl={11145},t=26,tc=3780}
-R[13794]={n="Enchant Cloak - Resistance",p=333,r={11174,1},s=205,tl={11145},t=26,tc=3780}
-R[13815]={n="Enchant Gloves - Agility",p=333,r={11137,1},s=210,tl={11145},t=26,tc=3960}
-R[13817]={n="Enchant Shield - Stamina",p=333,r={11137,2},s=210,tl={11145},ri={11202}}
-R[13822]={n="Enchant Bracer - Intellect",p=333,r={11174,1},s=210,tl={11145},t=26,tc=3960}
-R[13836]={n="Enchant Boots - Stamina",p=333,r={11137,2},s=215,tl={11145},t=26,tc=4140}
-R[13841]={n="Enchant Gloves - Advanced Mining",p=333,r={11137,2,6037,1},s=215,tl={11145},ri={11203}}
-R[13846]={n="Enchant Bracer - Greater Spirit",p=333,r={11174,1,11137,1},s=220,tl={11145},ri={11204}}
-R[13868]={n="Enchant Gloves - Advanced Herbalism",p=333,r={11137,2,8838,1},s=225,tl={11145},ri={11205}}
-R[13882]={n="Enchant Cloak - Lesser Agility",p=333,r={11174,1},s=225,tl={11145},ri={11206}}
-R[13887]={n="Enchant Gloves - Strength",p=333,r={11174,1,11137,2},s=225,tl={11145},t=26,tc=4500}
-R[13890]={n="Enchant Boots - Minor Speed",p=333,r={11177,1,7909,1,11174,1},s=225,tl={11145},t=26,tc=4500}
-R[13898]={n="Enchant Weapon - Fiery Weapon",p=333,r={11177,2,7078,1},s=265,tl={11145},ri={11207}}
-R[13905]={n="Enchant Shield - Greater Spirit",p=333,r={11174,2,11176,1},s=230,tl={11145},t=27,tc=5400}
-R[13915]={n="Enchant Weapon - Demonslaying",p=333,r={11177,1,11176,1,9224,1},s=230,tl={11145},ri={11208}}
-R[13931]={n="Enchant Bracer - Deflection",p=333,r={11174,2,11176,1},s=235,tl={11145},ri={11223}}
-R[13933]={n="Enchant Shield - Frost Resistance",p=333,r={11178,1,3829,1},s=235,tl={11145},ri={11224}}
-R[13935]={n="Enchant Boots - Agility",p=333,r={11175,1},s=235,tl={11145},t=27,tc=5800}
-R[13937]={n="Enchant 2H Weapon - Greater Impact",p=333,r={11178,1,11176,1},s=240,tl={11145},t=27,tc=6200}
-R[13939]={n="Enchant Bracer - Greater Strength",p=333,r={11176,1,11174,2},s=240,tl={11145},t=27,tc=6200}
-R[13941]={n="Enchant Chest - Stats",p=333,r={11178,1,11176,1,11175,1},s=245,tl={11145},t=27,tc=6200}
-R[13943]={n="Enchant Weapon - Greater Striking",p=333,r={11178,1,11175,1},s=245,tl={11145},t=27,tc=6200}
-R[13945]={n="Enchant Bracer - Greater Stamina",p=333,r={11176,3},s=245,tl={11145},ri={11225}}
-R[13947]={n="Enchant Gloves - Riding Skill",p=333,r={11178,1,11176,2},s=250,tl={11145},ri={11226}}
-R[13948]={n="Enchant Gloves - Minor Haste",p=333,r={11178,1,8153,1},s=250,tl={11145},t=27,tc=6500}
-R[14293]={n="Lesser Magic Wand",p=333,c=11287,r={4470,1,10938,1},s=10,tl={6218},t=23,tc=50,ic={2,19}}
+R[13746]={n="Enchant Cloak - Greater Defense",p=333,d="Permanently enchant a cloak to give 60 additional armor.",r={11137,1},s=205,tl={11145},t=26,tc=3780}
+R[13794]={n="Enchant Cloak - Resistance",p=333,d="Permanently enchant a cloak to give 3 to all resistances.",r={11174,1},s=205,tl={11145},t=26,tc=3780}
+R[13815]={n="Enchant Gloves - Agility",p=333,d="Permanently enchant gloves to grant +7 Agility.",r={11137,1},s=210,tl={11145},t=26,tc=3960}
+R[13817]={n="Enchant Shield - Stamina",p=333,d="Permanently enchant a shield to give +7 Stamina.",r={11137,2},s=210,tl={11145},ri={11202}}
+R[13822]={n="Enchant Bracer - Intellect",p=333,d="Permanently enchant bracers to give +5 Intellect.",r={11174,1},s=210,tl={11145},t=26,tc=3960}
+R[13836]={n="Enchant Boots - Stamina",p=333,d="Permanently enchant boots to give +5 Stamina.",r={11137,2},s=215,tl={11145},t=26,tc=4140}
+R[13841]={n="Enchant Gloves - Advanced Mining",p=333,d="Permanently enchant gloves to grant +5 mining skill.",r={11137,2,6037,1},s=215,tl={11145},ri={11203}}
+R[13846]={n="Enchant Bracer - Greater Spirit",p=333,d="Permanently enchant bracers to give +7 Spirit.",r={11174,1,11137,1},s=220,tl={11145},ri={11204}}
+R[13868]={n="Enchant Gloves - Advanced Herbalism",p=333,d="Permanently enchant gloves to grant +5 herbalism skill.",r={11137,2,8838,1},s=225,tl={11145},ri={11205}}
+R[13882]={n="Enchant Cloak - Lesser Agility",p=333,d="Permanently enchant a cloak to give 3 Agility.",r={11174,1},s=225,tl={11145},ri={11206}}
+R[13887]={n="Enchant Gloves - Strength",p=333,d="Permanently enchant gloves to grant +7 Strength.",r={11174,1,11137,2},s=225,tl={11145},t=26,tc=4500}
+R[13890]={n="Enchant Boots - Minor Speed",p=333,d="Permanently enchant boots to increase movement speed by 4%.",r={11177,1,7909,1,11174,1},s=225,tl={11145},t=26,tc=4500}
+R[13898]={n="Enchant Weapon - Fiery Weapon",p=333,d="Permanently enchant a melee weapon to often strike for 40 additional fire damage.",r={11177,2,7078,1},s=265,tl={11145},ri={11207}}
+R[13905]={n="Enchant Shield - Greater Spirit",p=333,d="Permanently enchant a shield to give +7 Spirit.",r={11174,2,11176,1},s=230,tl={11145},t=27,tc=5400}
+R[13915]={n="Enchant Weapon - Demonslaying",p=333,d="Permanently enchant a melee weapon to have a chance of stunning and doing heavy damage to demons.",r={11177,1,11176,1,9224,1},s=230,tl={11145},ri={11208}}
+R[13931]={n="Enchant Bracer - Deflection",p=333,d="Permanently enchant bracers to give +7 Defense.",r={11174,2,11176,1},s=235,tl={11145},ri={11223}}
+R[13933]={n="Enchant Shield - Frost Resistance",p=333,d="Permanently enchant a shield to give +8 Frost Resistance.",r={11178,1,3829,1},s=235,tl={11145},ri={11224}}
+R[13935]={n="Enchant Boots - Agility",p=333,d="Permanently enchant boots to give +5 Agility.",r={11175,1},s=235,tl={11145},t=27,tc=5800}
+R[13937]={n="Enchant 2H Weapon - Greater Impact",p=333,d="Permanently enchant a two-handed melee weapon to do +7 damage.",r={11178,1,11176,1},s=240,tl={11145},t=27,tc=6200}
+R[13939]={n="Enchant Bracer - Greater Strength",p=333,d="Permanently enchant bracers to give +7 Strength.",r={11176,1,11174,2},s=240,tl={11145},t=27,tc=6200}
+R[13941]={n="Enchant Chest - Stats",p=333,d="Permanently enchant a piece of chest armor to grant +3 to all stats.",r={11178,1,11176,1,11175,1},s=245,tl={11145},t=27,tc=6200}
+R[13943]={n="Enchant Weapon - Greater Striking",p=333,d="Permanently enchant a Melee Weapon to do 4 additional points of damage.",r={11178,1,11175,1},s=245,tl={11145},t=27,tc=6200}
+R[13945]={n="Enchant Bracer - Greater Stamina",p=333,d="Permanently enchant bracers to give +7 Stamina.",r={11176,3},s=245,tl={11145},ri={11225}}
+R[13947]={n="Enchant Gloves - Riding Skill",p=333,d="Permanently enchant gloves to grant a minor movement bonus while mounted.",r={11178,1,11176,2},s=250,tl={11145},ri={11226}}
+R[13948]={n="Enchant Gloves - Minor Haste",p=333,d="Permanently enchant gloves to grant a +1% attack and casting speed bonus.",r={11178,1,8153,1},s=250,tl={11145},t=27,tc=6500}
+R[14293]={n="Lesser Magic Wand",p=333,c=11287,d="Creates a lesser magic wand.",r={4470,1,10938,1},s=10,tl={6218},t=23,tc=50,ic={2,19}}
 R[14379]={n="Golden Rod",p=164,c=11128,r={3577,1,3478,2},s=150,tl={5956},fo="Anvil",t=30,tc=225,ic={7,0}}
 R[14380]={n="Truesilver Rod",p=164,c=11144,r={6037,1,3486,1},s=200,tl={5956},fo="Anvil",t=31,tc=2250,ic={7,0}}
-R[14807]={n="Greater Magic Wand",p=333,c=11288,r={4470,1,10938,2},s=70,tl={6218},t=23,tc=200,ic={2,19}}
-R[14809]={n="Lesser Mystic Wand",p=333,c=11289,r={11291,1,11134,1},s=155,tl={11130},t=26,tc=2600,ic={2,19}}
-R[14810]={n="Greater Mystic Wand",p=333,c=217287,r={11291,1,11134,1,11137,1},s=175,tl={11130},t=26,tc=2700,ic={2,19}}
-R[14891]={n="Smelt Dark Iron",p=186,c=11371,r={11370,8},s=1,fo="The Black Forge",st=1,ic={7,0}}
+R[14807]={n="Greater Magic Wand",p=333,c=11288,d="Creates a greater magic wand.",r={4470,1,10938,2},s=70,tl={6218},t=23,tc=200,ic={2,19}}
+R[14809]={n="Lesser Mystic Wand",p=333,c=11289,d="Creates a lesser mystic wand.",r={11291,1,11134,1},s=155,tl={11130},t=26,tc=2600,ic={2,19}}
+R[14810]={n="Greater Mystic Wand",p=333,c=217287,d="Creates a greater mystic wand.",r={11291,1,11134,1,11137,1},s=175,tl={11130},t=26,tc=2700,ic={2,19}}
+R[14891]={n="Smelt Dark Iron",p=186,c=11371,d="Allows the miner to smelt chunks of dark iron ore into a dark iron bar. Smelting Dark Iron can only be done at the Black Forge in Blackrock Depths.",r={11370,8},s=1,fo="The Black Forge",st=1,ic={7,0}}
 R[14930]={n="Quickdraw Quiver",p=165,c=8217,r={4304,12,8172,1,8949,1,4291,4},s=225,t=13,tc=4000,ic={11,2}}
 R[14932]={n="Thick Leather Ammo Pouch",p=165,c=8218,r={4304,10,8172,1,8951,1,4291,6},s=225,t=13,tc=4000,ic={11,3}}
 R[15255]={n="Mechanical Repair Kit",p=202,c=11590,r={3860,1,4338,1,10505,1},s=200,tl={5956,6219},fo="Anvil",t=39,tc=1350,ic={7,3}}
@@ -2029,7 +2029,7 @@ R[15933]={n="Monster Omelet",p=185,c=12218,r={12207,1,3713,2},s=225,fo="Cooking 
 R[15935]={n="Crispy Bat Wing",p=185,c=12224,r={12223,1,2678,1},s=1,fo="Cooking fire",ri={12226},ic={0,0}}
 R[15972]={n="Glinting Steel Dagger",p=164,c=12259,r={3859,10,3466,2,1206,1,7067,1,4234,1},s=180,tl={5956},fo="Anvil",t=31,tc=6750,ic={2,15}}
 R[15973]={n="Searing Golden Blade",p=164,c=12260,r={3859,10,3577,4,7068,2,4234,2},s=190,tl={5956},fo="Anvil",ri={12261},ic={2,15}}
-R[16153]={n="Smelt Thorium",p=186,c=12359,r={10620,1},s=250,fo="Forge",t=28,tc=18000,ic={7,0}}
+R[16153]={n="Smelt Thorium",p=186,c=12359,d="Allows the miner to smelt a chunk of thorium ore into a thorium bar. Smelting thorium requires a forge.",r={10620,1},s=250,fo="Forge",t=28,tc=18000,ic={7,0}}
 R[16639]={n="Dense Grinding Stone",p=164,c=12644,r={12365,4},s=250,t=32,tc=10000,ic={7,0}}
 R[16640]={n="Dense Weightstone",p=164,c=12643,r={12365,1},s=250,t=32,tc=10000,ic={7,0}}
 R[16641]={n="Dense Sharpening Stone",p=164,c=12404,r={12365,1},s=250,t=32,tc=10000,ic={7,0}}
@@ -2090,36 +2090,36 @@ R[16994]={n="Arcanite Reaper",p=164,c=12784,r={12360,20,12810,6,12644,2},s=300,t
 R[16995]={n="Heartseeker",p=164,c=12783,r={12360,10,12655,10,12810,2,7910,6,12800,6,12799,6,12644,4},s=300,tl={5956},fo="Anvil",ri={12839},ic={2,15}}
 R[17180]={n="Enchanted Thorium",p=333,c=12655,r={12359,1,11176,3},s=250,tl={11145},t=27,tc=10000,ic={7,0}}
 R[17181]={n="Enchanted Leather",p=333,c=12810,r={8170,1,16202,1},s=250,tl={11145},t=27,tc=10000,ic={7,0}}
-R[17187]={n="Transmute: Arcanite",p=171,c=12360,r={12359,1,12363,1},s=275,tl={9149},ri={12958},ic={7,0}}
+R[17187]={n="Transmute: Arcanite",p=171,c=12360,d="Transmutes a bar of Thorium and an Arcane Crystal into an Arcanite Bar.",r={12359,1,12363,1},s=275,tl={9149},ri={12958},ic={7,0}}
 R[17551]={n="Stonescale Oil",p=171,c=13423,r={13422,1,3372,1},s=250,t=48,tc=13500,ic={5,0}}
-R[17552]={n="Mighty Rage Potion",p=171,c=13442,r={8846,3,8925,1},s=255,ri={13476},ic={0,3}}
-R[17553]={n="Superior Mana Potion",p=171,c=13443,r={8838,2,8839,2,8925,1},s=260,ri={13477},ic={0,3}}
+R[17552]={n="Mighty Rage Potion",p=171,c=13442,r={8846,2,8925,1},s=255,ri={13476},ic={0,3}}
+R[17553]={n="Superior Mana Potion",p=171,c=13443,r={8838,1,8839,1,8925,1},s=260,ri={13477},ic={0,3}}
 R[17554]={n="Elixir of Greater Defense",p=171,c=13445,r={13423,2,8838,1,8925,1},s=265,ri={13478},ic={0,3}}
 R[17555]={n="Elixir of the Sages",p=171,c=13447,r={13463,1,13466,2,8925,1},s=270,ri={13479},ic={0,3}}
 R[17557]={n="Elixir of Brute Force",p=171,c=13453,r={8846,2,13466,2,8925,1},s=275,ri={13481},ic={0,3}}
-R[17559]={n="Transmute: Air to Fire",p=171,c=7078,r={7082,1},s=275,tl={9149},ri={13482},ic={5,0}}
-R[17560]={n="Transmute: Fire to Earth",p=171,c=7076,r={7078,1},s=275,tl={9149},ri={13483},ic={5,0}}
-R[17561]={n="Transmute: Earth to Water",p=171,c=7080,r={7076,1},s=275,tl={9149},ri={13484},ic={5,0}}
-R[17562]={n="Transmute: Water to Air",p=171,c=7082,r={7080,1},s=275,tl={9149},ri={13485},ic={5,0}}
-R[17564]={n="Transmute: Water to Undeath",p=171,c=12808,r={7080,1},s=275,tl={9149},ri={13487},ic={5,0}}
-R[17566]={n="Transmute: Earth to Life",p=171,c=12803,r={7076,1},s=275,tl={9149},ri={13489},ic={5,0}}
+R[17559]={n="Transmute: Air to Fire",p=171,c=7078,d="Transmutes Essence of Air into Essence of Fire.",r={7082,1},s=275,tl={9149},ri={13482},ic={5,0}}
+R[17560]={n="Transmute: Fire to Earth",p=171,c=7076,d="Transmutes Essence of Fire into Essence of Earth.",r={7078,1},s=275,tl={9149},ri={13483},ic={5,0}}
+R[17561]={n="Transmute: Earth to Water",p=171,c=7080,d="Transmutes Essence of Earth into Essence of Water.",r={7076,1},s=275,tl={9149},ri={13484},ic={5,0}}
+R[17562]={n="Transmute: Water to Air",p=171,c=7082,d="Transmutes Essence of Water into Essence of Air.",r={7080,1},s=275,tl={9149},ri={13485},ic={5,0}}
+R[17564]={n="Transmute: Water to Undeath",p=171,c=12808,d="Taints Essence of Water, transmuting it into Essence of Undeath.",r={7080,1},s=275,tl={9149},ri={13487},ic={5,0}}
+R[17566]={n="Transmute: Earth to Life",p=171,c=12803,d="Transmutes Essence of Earth into Living Essence.",r={7076,1},s=275,tl={9149},ri={13489},ic={5,0}}
 R[17570]={n="Greater Stoneshield Potion",p=171,c=13455,r={13423,3,10620,1,8925,1},s=280,ri={13490},ic={0,3}}
 R[17571]={n="Elixir of the Mongoose",p=171,c=13452,r={13465,2,13466,2,8925,1},s=280,ri={13491},ic={0,3}}
 R[17572]={n="Purification Potion",p=171,c=13462,r={13467,2,13466,2,8925,1},s=285,ri={13492},ic={0,3}}
-R[17573]={n="Greater Arcane Elixir",p=171,c=13454,r={13463,3,13465,1,8925,1},s=285,ri={13493},ic={0,3}}
+R[17573]={n="Greater Arcane Elixir",p=171,c=13454,r={13463,2,13465,1,8925,1},s=285,ri={13493},ic={0,3}}
 R[17574]={n="Greater Fire Protection Potion",p=171,c=13457,r={7068,1,13463,1,8925,1},s=290,ri={13494},ic={0,3}}
 R[17575]={n="Greater Frost Protection Potion",p=171,c=13456,r={7070,1,13463,1,8925,1},s=290,ri={13495},ic={0,3}}
 R[17576]={n="Greater Nature Protection Potion",p=171,c=13458,r={7067,1,13463,1,8925,1},s=290,ri={13496},ic={0,3}}
 R[17577]={n="Greater Arcane Protection Potion",p=171,c=13461,r={11176,1,13463,1,8925,1},s=290,ri={13497},ic={0,3}}
 R[17578]={n="Greater Shadow Protection Potion",p=171,c=13459,r={3824,1,13463,1,8925,1},s=290,ri={13499},ic={0,3}}
 R[17579]={n="Greater Holy Protection Potion",p=171,c=13460,r={7069,1,13463,1,8925,1},s=290,ri={13500},ic={0,0}}
-R[17580]={n="Major Mana Potion",p=171,c=13444,r={13463,3,13467,2,8925,1},s=295,ri={13501},ic={0,3}}
+R[17580]={n="Major Mana Potion",p=171,c=13444,r={13463,2,13467,1,8925,1},s=295,ri={13501},ic={0,3}}
 R[17632]={n="Alchemist's Stone",p=171,c=13503,r={7078,8,7076,8,7082,8,7080,8,12803,8,9262,2,13468,4},s=300,fo="Alchemy Lab",ri={13517},ic={4,0}}
 R[17634]={n="Flask of Petrification",p=171,c=13506,r={13423,30,13465,10,13468,1,8925,1},s=300,tl={9149},fo="Alchemy Lab",ri={13518},ic={0,3}}
-R[17635]={n="Flask of the Titans",p=171,c=13510,r={8846,30,13423,10,13468,1,8925,1},s=300,fo="Alchemy Lab",ri={13519},ic={0,3}}
-R[17636]={n="Flask of Distilled Wisdom",p=171,c=13511,r={13463,30,13467,10,13468,1,8925,1},s=300,fo="Alchemy Lab",ri={13520},ic={0,3}}
-R[17637]={n="Flask of Supreme Power",p=171,c=13512,r={13463,30,13465,10,13468,1,8925,1},s=300,fo="Alchemy Lab",ri={13521},ic={0,3}}
-R[17638]={n="Flask of Chromatic Resistance",p=171,c=13513,r={13467,30,13465,10,13468,1,8925,1},s=300,fo="Alchemy Lab",ri={13522},ic={0,3}}
+R[17635]={n="Flask of the Titans",p=171,c=13510,r={8846,20,13423,6,13468,1,8925,1},s=300,fo="Alchemy Lab",ri={13519},ic={0,3}}
+R[17636]={n="Flask of Distilled Wisdom",p=171,c=13511,r={13463,20,13467,6,13468,1,8925,1},s=300,fo="Alchemy Lab",ri={13520},ic={0,3}}
+R[17637]={n="Flask of Supreme Power",p=171,c=13512,r={13463,20,13465,6,13468,1,8925,1},s=300,fo="Alchemy Lab",ri={13521},ic={0,3}}
+R[17638]={n="Flask of Chromatic Resistance",p=171,c=13513,r={13467,20,13465,6,13468,1,8925,1},s=300,fo="Alchemy Lab",ri={13522},ic={0,3}}
 R[18238]={n="Spotted Yellowtail",p=185,c=6887,r={4603,1},s=225,fo="Cooking fire",ri={13939},ic={0,0}}
 R[18239]={n="Cooked Glossy Mightfish",p=185,c=13927,r={13754,1,3713,1},s=225,fo="Cooking fire",ri={13940},ic={0,0}}
 R[18240]={n="Grilled Squid",p=185,c=13928,r={13755,1,3713,1},s=240,fo="Cooking fire",ri={13942},ic={0,0}}
@@ -2177,7 +2177,7 @@ R[18455]={n="Bottomless Bag",p=197,c=14156,r={14048,8,14342,12,14344,2,249429,5,
 R[18456]={n="Truefaith Vestments",p=197,c=14154,r={14048,12,14342,8,12811,2,13926,2,9210,8,14341,2,249431,10},s=300,ri={14512},ic={4,1}}
 R[18457]={n="Robe of the Archmage",p=197,c=14152,r={14048,12,7078,8,7082,8,7076,8,7080,8,14341,2,249431,10},s=300,ri={14513},ic={4,1}}
 R[18458]={n="Robe of the Void",p=197,c=14153,r={14048,12,12662,20,14256,40,7078,8,12808,8,14341,2,249431,10},s=300,ri={14514},ic={4,1}}
-R[18560]={n="Mooncloth",p=197,c=14342,r={14256,2},s=250,fo="Moonwell",ri={14526},ic={7,0}}
+R[18560]={n="Mooncloth",p=197,c=14342,d="The purification of tainted Felcloth into Mooncloth can only be done at a moonwell, and only once every 4 days will the waters permit themselves to be used in such a way.",r={14256,2},s=250,fo="Moonwell",ri={14526},ic={7,0}}
 R[18629]={n="Runecloth Bandage",p=129,c=14529,r={14047,1},s=260,t=50,tc=125000,ic={0,5}}
 R[18630]={n="Heavy Runecloth Bandage",p=129,c=14530,r={14047,2},s=290,t=50,tc=150000,ic={0,5}}
 R[19047]={n="Cured Rugged Hide",p=165,c=15407,r={8171,1,15409,1},s=250,t=13,tc=4300,ic={7,0}}
@@ -2258,28 +2258,28 @@ R[19825]={n="Master Engineer's Goggles",p=202,c=16008,r={10500,1,12364,2,12810,4
 R[19830]={n="Arcanite Dragonling",p=202,c=16022,r={10576,1,16006,8,12655,10,15994,6,10558,4,12810,6},s=300,tl={5956,6219},fo="Anvil",ri={16054},ic={4,0}}
 R[19831]={n="Arcane Bomb",p=202,c=16040,r={16006,1,12359,3,14047,1},s=300,cc=3,tl={5956},fo="Anvil",ri={16055},ic={7,2}}
 R[19833]={n="Flawless Arcanite Rifle",p=202,c=16007,r={12360,10,16000,2,7078,2,7076,2,12800,2,12810,2},s=300,tl={5956,6219},fo="Anvil",ri={16056},ic={2,3}}
-R[20008]={n="Enchant Bracer - Greater Intellect",p=333,r={16202,2},s=255,tl={11145},ri={16214}}
-R[20009]={n="Enchant Bracer - Superior Spirit",p=333,r={16202,2,11176,7},s=270,tl={11145},ri={16218}}
-R[20010]={n="Enchant Bracer - Superior Strength",p=333,r={16204,6,16203,6},s=295,tl={11145},ri={16246}}
-R[20011]={n="Enchant Bracer - Superior Stamina",p=333,r={16204,15},s=300,tl={11145},ri={16251}}
-R[20012]={n="Enchant Gloves - Greater Agility",p=333,r={16202,2,16204,2},s=270,tl={11145},ri={16219}}
-R[20013]={n="Enchant Gloves - Greater Strength",p=333,r={16203,4,16204,4},s=295,tl={11145},ri={16244}}
-R[20014]={n="Enchant Cloak - Greater Resistance",p=333,r={16202,1,7077,1,7075,1,7079,1,7081,1,7972,1},s=265,tl={11145},ri={16216}}
-R[20015]={n="Enchant Cloak - Superior Defense",p=333,r={16204,8},s=285,tl={11145},ri={16224}}
-R[20016]={n="Enchant Shield - Superior Spirit",p=333,r={16203,2,16204,4},s=280,tl={11145},ri={16222}}
-R[20017]={n="Enchant Shield - Greater Stamina",p=333,r={11176,6},s=265,tl={11145},ri={16217}}
-R[20020]={n="Enchant Boots - Greater Stamina",p=333,r={11176,6},s=260,tl={11145},ri={16215}}
-R[20023]={n="Enchant Boots - Greater Agility",p=333,r={16203,8},s=295,tl={11145},ri={16245}}
-R[20024]={n="Enchant Boots - Spirit",p=333,r={16203,2,16202,1},s=275,tl={11145},ri={16220}}
-R[20025]={n="Enchant Chest - Greater Stats",p=333,r={14344,4,16204,15,16203,10},s=300,tl={16207},ri={16253}}
-R[20029]={n="Enchant Weapon - Icy Chill",p=333,r={14343,4,7080,1,7082,1,13467,1},s=285,tl={11145},ri={16223}}
-R[20030]={n="Enchant 2H Weapon - Superior Impact",p=333,r={14344,4,16204,10},s=295,tl={16207},ri={16247}}
-R[20031]={n="Enchant Weapon - Superior Striking",p=333,r={14344,2,16203,10},s=300,tl={16207},ri={16250}}
-R[20032]={n="Enchant Weapon - Lifestealing",p=333,r={14344,6,12808,6,12803,6},s=300,tl={16207},ri={16254}}
-R[20033]={n="Enchant Weapon - Unholy Weapon",p=333,r={14344,4,12808,4},s=295,tl={16207},ri={16248}}
-R[20034]={n="Enchant Weapon - Crusader",p=333,r={14344,4,12811,2},s=300,tl={16207},ri={16252}}
-R[20035]={n="Enchant 2H Weapon - Major Spirit",p=333,r={16203,12,14344,2},s=300,tl={16207},ri={16255}}
-R[20036]={n="Enchant 2H Weapon - Major Intellect",p=333,r={16203,12,14344,2},s=300,tl={16207},ri={16249}}
+R[20008]={n="Enchant Bracer - Greater Intellect",p=333,d="Permanently enchant bracers to give +7 Intellect.",r={16202,2},s=255,tl={11145},ri={16214}}
+R[20009]={n="Enchant Bracer - Superior Spirit",p=333,d="Permanently enchant bracers to give +9 Spirit.",r={16202,2,11176,7},s=270,tl={11145},ri={16218}}
+R[20010]={n="Enchant Bracer - Superior Strength",p=333,d="Permanently enchant bracers to give +9 Strength.",r={16204,6,16203,6},s=295,tl={11145},ri={16246}}
+R[20011]={n="Enchant Bracer - Superior Stamina",p=333,d="Permanently enchant bracers to give +9 Stamina.",r={16204,15},s=300,tl={11145},ri={16251}}
+R[20012]={n="Enchant Gloves - Greater Agility",p=333,d="Permanently enchant gloves to grant +10 Agility.",r={16202,2,16204,2},s=270,tl={11145},ri={16219}}
+R[20013]={n="Enchant Gloves - Greater Strength",p=333,d="Permanently enchant gloves to grant +10 Strength.",r={16203,4,16204,4},s=295,tl={11145},ri={16244}}
+R[20014]={n="Enchant Cloak - Greater Resistance",p=333,d="Permanently enchant a cloak to give 5 to all resistances.",r={16202,1,7077,1,7075,1,7079,1,7081,1,7972,1},s=265,tl={11145},ri={16216}}
+R[20015]={n="Enchant Cloak - Superior Defense",p=333,d="Permanently enchant a cloak to give 70 additional armor.",r={16204,8},s=285,tl={11145},ri={16224}}
+R[20016]={n="Enchant Shield - Superior Spirit",p=333,d="Permanently enchant a shield to give +9 Spirit.",r={16203,2,16204,4},s=280,tl={11145},ri={16222}}
+R[20017]={n="Enchant Shield - Greater Stamina",p=333,d="Permanently enchant a shield to give +9 Stamina.",r={11176,6},s=265,tl={11145},ri={16217}}
+R[20020]={n="Enchant Boots - Greater Stamina",p=333,d="Permanently enchant boots to give +7 Stamina.",r={11176,6},s=260,tl={11145},ri={16215}}
+R[20023]={n="Enchant Boots - Greater Agility",p=333,d="Permanently enchant boots to give +7 Agility.",r={16203,8},s=295,tl={11145},ri={16245}}
+R[20024]={n="Enchant Boots - Spirit",p=333,d="Permanently enchant boots to give +5 Spirit.",r={16203,2,16202,1},s=275,tl={11145},ri={16220}}
+R[20025]={n="Enchant Chest - Greater Stats",p=333,d="Permanently enchant a piece of chest armor to grant +4 to all stats.",r={14344,4,16204,15,16203,10},s=300,tl={16207},ri={16253}}
+R[20029]={n="Enchant Weapon - Icy Chill",p=333,d="Permanently enchant a melee weapon to often chill the target reducing their movement and attack speed.",r={14343,4,7080,1,7082,1,13467,1},s=285,tl={11145},ri={16223}}
+R[20030]={n="Enchant 2H Weapon - Superior Impact",p=333,d="Permanently enchant a two-handed melee weapon to do +9 damage.",r={14344,4,16204,10},s=295,tl={16207},ri={16247}}
+R[20031]={n="Enchant Weapon - Superior Striking",p=333,d="Permanently enchant a Melee Weapon to do 5 additional points of damage.",r={14344,2,16203,10},s=300,tl={16207},ri={16250}}
+R[20032]={n="Enchant Weapon - Lifestealing",p=333,d="Permanently enchant a melee weapon to often steal life from the enemy and give it to the wielder.",r={14344,6,12808,6,12803,6},s=300,tl={16207},ri={16254}}
+R[20033]={n="Enchant Weapon - Unholy Weapon",p=333,d="Permanently enchant a melee weapon to often inflict a curse on the target reducing their melee damage.",r={14344,4,12808,4},s=295,tl={16207},ri={16248}}
+R[20034]={n="Enchant Weapon - Crusader",p=333,d="Permanently enchant a melee weapon so that often when attacking in melee it heals for 75 to 125 and increases Strength by 100 for 15 sec.",r={14344,4,12811,2},s=300,tl={16207},ri={16252}}
+R[20035]={n="Enchant 2H Weapon - Major Spirit",p=333,d="Permanently enchant a Two-Handed Melee Weapon to add 9 to Spirit.",r={16203,12,14344,2},s=300,tl={16207},ri={16255}}
+R[20036]={n="Enchant 2H Weapon - Major Intellect",p=333,d="Permanently enchant a Two-Handed Melee Weapon to add 9 to intellect.",r={16203,12,14344,2},s=300,tl={16207},ri={16249}}
 R[20051]={n="Runed Arcanite Rod",p=333,c=16207,r={16206,1,13926,1,16204,10,16203,4,14343,4,14344,2},s=290,ri={16243},ic={7,0}}
 R[20201]={n="Arcanite Rod",p=164,c=16206,r={12360,3,12644,1},s=275,tl={5956},fo="Anvil",t=32,tc=10000,ic={7,0}}
 R[20626]={n="Undermine Clam Chowder",p=185,c=16766,r={7974,2,2692,1,1179,1},s=225,cc=2,fo="Cooking fire",ri={16767},ic={0,0}}
@@ -2304,19 +2304,19 @@ R[21161]={n="Sulfuron Hammer",p=164,c=17193,r={17203,8,11371,20,12360,50,7078,25
 R[21175]={n="Spider Sausage",p=185,c=17222,r={12205,2},s=200,fo="Cooking fire",t=8,tc=4000,ic={0,0}}
 R[21913]={n="Edge of Winter",p=164,c=17704,r={3859,10,3829,1,7070,2,7069,2,4234,2},s=190,tl={5956},fo="Anvil",ri={17706},ic={2,0}}
 R[21923]={n="Elixir of Frost Power",p=171,c=17708,r={3819,2,3358,1,3372,1},s=190,ri={17709},ic={0,3}}
-R[21931]={n="Enchant Weapon - Winter's Might",p=333,r={11135,1,11137,1,11139,1,3819,1},s=190,tl={11130},ri={17725}}
+R[21931]={n="Enchant Weapon - Winter's Might",p=333,d="Permanently enchant a weapon to grant up to 15 additional frost damage when casting frost spells.",r={11135,1,11137,1,11139,1,3819,1},s=190,tl={11130},ri={17725}}
 R[21940]={n="Snowmaster 9000",p=202,c=17716,r={3860,8,4389,4,17202,4,3829,1},s=190,tl={5956,6219},fo="Anvil",ri={17720},ic={7,3}}
 R[21943]={n="Gloves of the Greatfather",p=165,c=17721,r={4234,8,7067,4,4291,1},s=190,ri={17722},ic={4,2}}
 R[21945]={n="Green Holiday Shirt",p=197,c=17723,r={4305,5,2605,4,4291,1},s=190,ri={17724},ic={4,0}}
 R[22331]={n="Rugged Leather",p=165,c=8170,r={4304,6},s=250,t=17,tc=4300,ic={7,0}}
-R[22430]={n="Refined Scale of Onyxia",p=171,c=17967,r={15410,1},s=1,tl={9149},st=1,ic={7,0}}
+R[22430]={n="Refined Scale of Onyxia",p=171,c=17967,d="Transmutes a Scale of Onyxia into a Refined Scale of Onyxia.",r={15410,1},s=1,tl={9149},st=1,ic={7,0}}
 R[22480]={n="Tender Wolf Steak",p=185,c=18045,r={12208,1,3713,1},s=225,fo="Cooking fire",ri={18046},ic={0,0}}
 R[22704]={n="Field Repair Bot 74A",p=202,c=18232,r={12359,12,8170,4,7191,1,7067,2,7068,1},s=300,tl={5956,6219},fo="Anvil",ri={18235},ic={7,3}}
 R[22711]={n="Shadowskin Gloves",p=165,c=18238,r={4304,6,7428,8,7971,2,4236,2,1210,4,8343,1},s=200,ri={18239},ic={4,2}}
 R[22727]={n="Core Armor Kit",p=165,c=18251,r={17012,3,14341,2},s=300,ri={18252},ic={0,0}}
 R[22732]={n="Major Rejuvenation Potion",p=171,c=18253,r={10286,1,13464,4,13463,4,18256,1},s=300,ri={18257},ic={0,3}}
-R[22749]={n="Enchant Weapon - Spell Power",p=333,r={14344,4,16203,12,7078,4,7080,4,7082,4,13926,2},s=300,tl={16207},ri={18259}}
-R[22750]={n="Enchant Weapon - Healing Power",p=333,r={14344,4,16203,8,12803,6,7080,6,12811,1},s=300,tl={16207},ri={18260}}
+R[22749]={n="Enchant Weapon - Spell Power",p=333,d="Permanently enchant a Melee Weapon to add up to 30 damage to spells.",r={14344,4,16203,12,7078,4,7080,4,7082,4,13926,2},s=300,tl={16207},ri={18259}}
+R[22750]={n="Enchant Weapon - Healing Power",p=333,d="Permanently enchant a Melee Weapon to add up to 55 points of healing to healing spells and up to 19 points of damage to damage spells.",r={14344,4,16203,8,12803,6,7080,6,12811,1},s=300,tl={16207},ri={18260}}
 R[22757]={n="Elemental Sharpening Stone",p=164,c=18262,r={7067,2,12365,3},s=300,ri={18264},ic={7,0}}
 R[22759]={n="Flarecore Wraps",p=197,c=18263,r={14342,6,17010,8,7078,2,12810,6,14341,4},s=300,ri={18265},ic={4,1}}
 R[22761]={n="Runn Tum Tuber Surprise",p=185,c=18254,r={18255,1,3713,1},s=275,fo="Cooking fire",ri={18267},ic={0,0}}
@@ -2380,13 +2380,13 @@ R[23707]={n="Lava Belt",p=165,c=19149,r={17011,5,15407,4,14227,4},s=300,ri={1933
 R[23708]={n="Chromatic Gauntlets",p=165,c=19157,r={17010,5,17011,2,17012,4,12607,4,15407,4,14227,4},s=300,ri={19331},ic={4,3}}
 R[23709]={n="Corehound Belt",p=165,c=19162,r={17010,8,17012,12,12810,10,15407,4,14227,4},s=300,ri={19332},ic={4,2}}
 R[23710]={n="Molten Belt",p=165,c=19163,r={17010,2,17011,7,7076,6,15407,4,14227,4},s=300,ri={19333},ic={4,2}}
-R[23787]={n="Powerful Anti-Venom",p=129,c=19440,r={19441,1},s=300,ri={19442},ic={5,0}}
-R[23799]={n="Enchant Weapon - Strength",p=333,r={14344,6,16203,6,16204,4,7076,2},s=290,tl={16207},ri={19444}}
-R[23800]={n="Enchant Weapon - Agility",p=333,r={14344,6,16203,6,16204,4,7082,2},s=290,tl={16207},ri={19445}}
-R[23801]={n="Enchant Bracer - Mana Regeneration",p=333,r={16204,16,16203,4,7080,2},s=290,tl={16207},ri={19446}}
-R[23802]={n="Enchant Bracer - Healing Power",p=333,r={14344,2,16204,20,16203,4,12803,6},s=300,tl={16207},ri={19447}}
-R[23803]={n="Enchant Weapon - Mighty Spirit",p=333,r={14344,10,16203,8,16204,15},s=300,tl={16207},ri={19448}}
-R[23804]={n="Enchant Weapon - Mighty Intellect",p=333,r={14344,15,16203,12,16204,20},s=300,tl={16207},ri={19449}}
+R[23787]={n="Powerful Anti-Venom",p=129,c=19440,d="Creates a Vial of Powerful Anti-Venom.",r={19441,1},s=300,ri={19442},ic={5,0}}
+R[23799]={n="Enchant Weapon - Strength",p=333,d="Permanently enchant a melee weapon to grant +15 strength.",r={14344,6,16203,6,16204,4,7076,2},s=290,tl={16207},ri={19444}}
+R[23800]={n="Enchant Weapon - Agility",p=333,d="Permanently enchant a melee weapon to grant +15 Agility.",r={14344,6,16203,6,16204,4,7082,2},s=290,tl={16207},ri={19445}}
+R[23801]={n="Enchant Bracer - Mana Regeneration",p=333,d="Permanently enchant bracers to restore 4 mana every 5 seconds.",r={16204,16,16203,4,7080,2},s=290,tl={16207},ri={19446}}
+R[23802]={n="Enchant Bracer - Healing Power",p=333,d="Permanently enchant bracers to increase the effects of your healing spells by up to 24 and the effects of your damage spells by up to 8.",r={14344,2,16204,20,16203,4,12803,6},s=300,tl={16207},ri={19447}}
+R[23803]={n="Enchant Weapon - Mighty Spirit",p=333,d="Permanently enchant a melee weapon to grant +22 Spirit.",r={14344,10,16203,8,16204,15},s=300,tl={16207},ri={19448}}
+R[23804]={n="Enchant Weapon - Mighty Intellect",p=333,d="Permanently enchant a melee weapon to grant +22 Intellect.",r={14344,15,16203,12,16204,20},s=300,tl={16207},ri={19449}}
 R[24091]={n="Bloodvine Vest",p=197,c=19682,r={14342,3,19726,5,12804,4,14048,4,14227,2},s=300,ri={19764},ic={4,1}}
 R[24092]={n="Bloodvine Leggings",p=197,c=19683,r={14342,4,19726,4,12804,4,14048,4,14227,2},s=300,ri={19765},ic={4,1}}
 R[24093]={n="Bloodvine Boots",p=197,c=19684,r={14342,3,19726,3,12810,4,14048,4,14227,4},s=300,ri={19766},ic={4,1}}
@@ -2427,25 +2427,25 @@ R[24912]={n="Darkrune Gauntlets",p=164,c=20549,r={12359,12,20520,6,6037,6,12810,
 R[24913]={n="Darkrune Helm",p=164,c=20551,r={12359,16,20520,8,6037,8,11754,1},s=300,tl={5956},fo="Anvil",ri={20555},ic={4,4}}
 R[24914]={n="Darkrune Breastplate",p=164,c=20550,r={12359,20,20520,10,6037,10},s=300,tl={5956},fo="Anvil",ri={20554},ic={4,4}}
 R[24940]={n="Black Whelp Tunic",p=165,c=20575,r={2319,8,7286,8,4231,1,2321,2},s=100,ri={20576},ic={4,2}}
-R[25072]={n="Enchant Gloves - Threat",p=333,r={20725,4,14344,6,18512,8},s=300,tl={16207},ri={20726}}
-R[25073]={n="Enchant Gloves - Shadow Power",p=333,r={20725,3,14344,10,12808,6},s=300,tl={16207},ri={20727}}
-R[25074]={n="Enchant Gloves - Frost Power",p=333,r={20725,3,14344,10,7080,4},s=300,tl={16207},ri={20728}}
-R[25078]={n="Enchant Gloves - Fire Power",p=333,r={20725,2,14344,10,7078,4},s=300,tl={16207},ri={20729}}
-R[25079]={n="Enchant Gloves - Healing Power",p=333,r={20725,3,14344,8,12811,1},s=300,tl={16207},ri={20730}}
-R[25080]={n="Enchant Gloves - Superior Agility",p=333,r={20725,3,14344,8,7082,4},s=300,tl={16207},ri={20731}}
-R[25081]={n="Enchant Cloak - Greater Fire Resistance",p=333,r={20725,3,14344,8,7078,4},s=300,tl={16207},ri={20732}}
-R[25082]={n="Enchant Cloak - Greater Nature Resistance",p=333,r={20725,2,14344,8,12803,4},s=300,tl={16207},ri={20733}}
-R[25083]={n="Enchant Cloak - Stealth",p=333,r={20725,3,14344,8,13468,2},s=300,tl={16207},ri={20734}}
-R[25084]={n="Enchant Cloak - Subtlety",p=333,r={20725,4,14344,6,11754,2},s=300,tl={16207},ri={20735}}
-R[25086]={n="Enchant Cloak - Dodge",p=333,r={20725,3,14344,8,12809,8},s=300,tl={16207},ri={20736}}
-R[25124]={n="Minor Wizard Oil",p=333,c=20744,r={10940,1,17034,1,3371,1},s=45,tl={6218},ri={20758},ic={7,0}}
-R[25125]={n="Minor Mana Oil",p=333,c=20745,r={11083,1,17034,2,3372,1},s=150,tl={6339},ri={20752},ic={7,0}}
-R[25126]={n="Lesser Wizard Oil",p=333,c=20746,r={11137,1,17035,2,3372,1},s=200,tl={11130},ri={20753},ic={7,0}}
-R[25127]={n="Lesser Mana Oil",p=333,c=20747,r={11176,1,8831,1,8925,1},s=250,tl={11145},ri={20754},ic={7,0}}
-R[25128]={n="Wizard Oil",p=333,c=20750,r={16204,3,4625,2,8925,1},s=275,tl={11145},ri={20755},ic={7,0}}
-R[25129]={n="Brilliant Wizard Oil",p=333,c=20749,r={14344,2,4625,3,18256,1},s=300,tl={16207},ri={20756},ic={7,0}}
-R[25130]={n="Brilliant Mana Oil",p=333,c=20748,r={14344,2,8831,3,18256,1},s=300,tl={16207},ri={20757},ic={7,0}}
-R[25146]={n="Transmute: Elemental Fire",p=171,c=7068,r={7077,1},s=300,cc=3,tl={9149},ri={20761},ic={5,0}}
+R[25072]={n="Enchant Gloves - Threat",p=333,d="Permanently enchant gloves to increase threat from all attacks and spells by 2%.",r={20725,4,14344,6,18512,8},s=300,tl={16207},ri={20726}}
+R[25073]={n="Enchant Gloves - Shadow Power",p=333,d="Permanently enchant gloves to increase shadow damage by up to 20.",r={20725,3,14344,10,12808,6},s=300,tl={16207},ri={20727}}
+R[25074]={n="Enchant Gloves - Frost Power",p=333,d="Permanently enchant gloves to increase frost damage by up to 20.",r={20725,3,14344,10,7080,4},s=300,tl={16207},ri={20728}}
+R[25078]={n="Enchant Gloves - Fire Power",p=333,d="Permanently enchant gloves to increase fire damage by up to 20.",r={20725,2,14344,10,7078,4},s=300,tl={16207},ri={20729}}
+R[25079]={n="Enchant Gloves - Healing Power",p=333,d="Permanently enchant gloves to increase the caster's healing spells by up to 35 and damage spells by up to 12.",r={20725,3,14344,8,12811,1},s=300,tl={16207},ri={20730}}
+R[25080]={n="Enchant Gloves - Superior Agility",p=333,d="Permanently enchant gloves to increase agility by 15.",r={20725,3,14344,8,7082,4},s=300,tl={16207},ri={20731}}
+R[25081]={n="Enchant Cloak - Greater Fire Resistance",p=333,d="Permanently enchant a cloak to give 15 fire resistance.",r={20725,3,14344,8,7078,4},s=300,tl={16207},ri={20732}}
+R[25082]={n="Enchant Cloak - Greater Nature Resistance",p=333,d="Permanently enchant a cloak to give 15 nature resistance.",r={20725,2,14344,8,12803,4},s=300,tl={16207},ri={20733}}
+R[25083]={n="Enchant Cloak - Stealth",p=333,d="Permanently enchant a cloak to give an increase to your stealth as if you were 1 level higher.",r={20725,3,14344,8,13468,2},s=300,tl={16207},ri={20734}}
+R[25084]={n="Enchant Cloak - Subtlety",p=333,d="Permanently enchant a cloak to decrease threat caused by the wearer by 2%.",r={20725,4,14344,6,11754,2},s=300,tl={16207},ri={20735}}
+R[25086]={n="Enchant Cloak - Dodge",p=333,d="Permanently enchant a cloak to give a 1% chance to dodge.",r={20725,3,14344,8,12809,8},s=300,tl={16207},ri={20736}}
+R[25124]={n="Minor Wizard Oil",p=333,c=20744,d="Creates Minor Wizard Oil.",r={10940,1,17034,1,3371,1},s=45,tl={6218},ri={20758},ic={7,0}}
+R[25125]={n="Minor Mana Oil",p=333,c=20745,d="Creates Minor Mana Oil.",r={11083,1,17034,2,3372,1},s=150,tl={6339},ri={20752},ic={7,0}}
+R[25126]={n="Lesser Wizard Oil",p=333,c=20746,d="Creates Lesser Wizard Oil.",r={11137,1,17035,2,3372,1},s=200,tl={11130},ri={20753},ic={7,0}}
+R[25127]={n="Lesser Mana Oil",p=333,c=20747,d="Creates Lesser Mana Oil.",r={11176,1,8831,1,8925,1},s=250,tl={11145},ri={20754},ic={7,0}}
+R[25128]={n="Wizard Oil",p=333,c=20750,d="Creates Wizard Oil.",r={16204,3,4625,2,8925,1},s=275,tl={11145},ri={20755},ic={7,0}}
+R[25129]={n="Brilliant Wizard Oil",p=333,c=20749,d="Creates Brilliant Wizard Oil.",r={14344,2,4625,3,18256,1},s=300,tl={16207},ri={20756},ic={7,0}}
+R[25130]={n="Brilliant Mana Oil",p=333,c=20748,d="Creates Brilliant Mana Oil.",r={14344,2,8831,3,18256,1},s=300,tl={16207},ri={20757},ic={7,0}}
+R[25146]={n="Transmute: Elemental Fire",p=171,c=7068,d="Transmutes a Heart of Fire into 3 Elemental Fires.",r={7077,1},s=300,cc=3,tl={9149},ri={20761},ic={5,0}}
 R[25659]={n="Dirge's Kickin' Chimaerok Chops",p=185,c=21023,r={2692,1,9061,1,8150,1,21024,1},s=300,cc=5,fo="Cooking fire",ri={21025},ic={0,0}}
 R[25704]={n="Smoked Sagefish",p=185,c=21072,r={21071,1,2678,1},s=80,fo="Cooking fire",ri={21099},ic={0,0}}
 R[25954]={n="Sagefish Delight",p=185,c=21217,r={21153,1,2692,1},s=175,fo="Cooking fire",ri={21219},ic={0,0}}
@@ -2485,7 +2485,7 @@ R[27725]={n="Satchel of Cenarius",p=197,c=22252,r={14048,6,14342,2,13468,1,14227
 R[27829]={n="Titanic Leggings",p=164,c=22385,r={12360,12,12655,20,7076,10,13510,2},s=300,tl={5956},fo="Anvil",ri={22388},ic={4,4}}
 R[27830]={n="Persuader",p=164,c=22384,r={12360,15,11371,10,12808,20,20520,20,15417,10,12753,2},s=300,tl={5956},fo="Anvil",ri={22390},ic={2,4}}
 R[27832]={n="Sageblade",p=164,c=22383,r={12360,12,20725,2,13512,2,12810,4},s=300,tl={5956},fo="Anvil",ri={22389},ic={2,7}}
-R[27837]={n="Enchant 2H Weapon - Agility",p=333,r={14344,10,16203,6,16204,14,7082,4},s=290,tl={16207},ri={22392}}
+R[27837]={n="Enchant 2H Weapon - Agility",p=333,d="Permanently enchant a two-handed melee weapon to grant +25 Agility.",r={14344,10,16203,6,16204,14,7082,4},s=290,tl={16207},ri={22392}}
 R[28205]={n="Glacial Gloves",p=197,c=22654,r={22682,5,14048,4,7080,4,14227,4},s=300,ri={22684},ic={4,1}}
 R[28207]={n="Glacial Vest",p=197,c=22652,r={22682,7,14048,8,7080,6,14227,8},s=300,ri={22686},ic={4,1}}
 R[28208]={n="Glacial Cloak",p=197,c=22658,r={22682,5,14048,4,7080,2,14227,4},s=300,ri={22685},ic={4,1}}
