@@ -95,5 +95,25 @@ local lr, _, total = F({ limit = 2 })
 check("filter limit + total", #lr == 2 and total == 13)
 check("filter shirt group", ns.SlotSetForGroups({ Shirt = true }).BODY == true)
 
+-- every item, not only gear (Data/OtherItems.lua)
+assert(loadfile("tests/fixtures/OtherItems.lua"))("ForeverItemsFinder", ns)
+check("potion by name", ids(ns.Search("healing potion")) == "96001")
+check("gear and quest item by name " .. ids(ns.Search("hood")), ids(ns.Search("hood")) == "90001,96003")
+check("gear id never listed twice", #ns.Search("duplicate") == 0 and ns.GetItem(90001).n ~= "Duplicate of a gear id")
+check("type:quest", ids(ns.Search("type:quest")) == "96003")
+check("category filter", ids(F({ category = { consumable = true } })) == "96001,96005")
+check("category filter + text", ids(F({ text = "hood", category = { armor = true } })) == "90001")
+check("category weapon", ids(F({ category = { weapon = true }, sort = "ilvl" })) == ids(F({ weapon = { axe1h = true, axe2h = true,
+  bow = true, dagger = true, fist = true, gun = true, mace1h = true, mace2h = true, polearm = true, staff = true,
+  sword1h = true, sword2h = true, crossbow = true, wand = true, thrown = true, fishingpole = true, misc = true } })))
+check("slot filter only gear", ids(F({ text = "hood", slots = { Head = true } })) == "90001")
+check("class tome", ns.CanUse(ns.OtherItems[96004], 8, 60) and not ns.CanUse(ns.OtherItems[96004], 1, 60))
+check("item categories", ns.ItemCategory(ns.OtherItems[96002]) == "container" and ns.ItemCategory(I[90004]) == "armor")
+local _, _, all = F({ quality = { [1] = true } })
+check("other items counted", all == 1 + 5)
+ns.ItemKnown = function(id) return id ~= 96005 end   -- the client does not know this one
+check("unknown classic item hidden", ids(F({ category = { consumable = true } })) == "96001")
+ns.ItemKnown = nil
+
 print(string.format("%d/%d checks passed", count - failures, count))
 os.exit(failures == 0 and 0 or 1)

@@ -280,7 +280,7 @@ end
 
 -- Show all sources of an item on the world map and open the map at the best point.
 function Map.ShowItem(itemId, onlySource)
-  local item = ns.Items and ns.Items[itemId]
+  local item = ns.GetItem and ns.GetItem(itemId)
   local title = item and item.n or ns.SourceItemName(itemId)
   local entries, all = {}, {}
   for _, src in ipairs(onlySource and { onlySource } or ns.GetSources(itemId)) do

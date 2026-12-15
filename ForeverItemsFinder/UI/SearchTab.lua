@@ -13,12 +13,15 @@ local MAX_STAT_ROWS = 6
 local function F() return ns.db.filters end
 
 function S.DefaultFilters()
-  return { text = "", slots = {}, armor = {}, weapon = {}, quality = {}, stats = {}, sort = "relevance" }
+  return { text = "", category = {}, slots = {}, armor = {}, weapon = {}, quality = {}, stats = {}, sort = "relevance" }
 end
 
 -------------------------------------------------------------------------------
 -- option lists
 -------------------------------------------------------------------------------
+local CATEGORY_OPTIONS = {}
+for _, c in ipairs(ns.CATEGORIES) do CATEGORY_OPTIONS[#CATEGORY_OPTIONS + 1] = { text = c.text, value = c.key } end
+
 local SLOT_OPTIONS = {}
 for _, g in ipairs(ns.SLOT_ORDER) do SLOT_OPTIONS[#SLOT_OPTIONS + 1] = { text = g, value = g } end
 SLOT_OPTIONS[#SLOT_OPTIONS + 1] = { text = "Shirt", value = "Shirt" }
@@ -95,7 +98,7 @@ end
 -------------------------------------------------------------------------------
 local function ActiveFilterCount(f)
   local n = 0
-  for _, k in ipairs({ "slots", "armor", "weapon", "quality" }) do if next(f[k] or {}) then n = n + 1 end end
+  for _, k in ipairs({ "category", "slots", "armor", "weapon", "quality" }) do if next(f[k] or {}) then n = n + 1 end end
   for _, k in ipairs({ "lvlMin", "lvlMax", "ilvlMin", "ilvlMax", "classId", "specIndex" }) do if f[k] then n = n + 1 end end
   return n + #(f.stats or {})
 end
@@ -118,7 +121,7 @@ function S.Run()
   local f = F()
   S.UpdateReset()
   local opts = {
-    text = f.text, slots = f.slots, armor = f.armor, weapon = f.weapon, quality = f.quality,
+    text = f.text, category = f.category, slots = f.slots, armor = f.armor, weapon = f.weapon, quality = f.quality,
     lvlMin = f.lvlMin, lvlMax = f.lvlMax, ilvlMin = f.ilvlMin, ilvlMax = f.ilvlMax,
     classId = f.classId, specIndex = f.specIndex, stats = f.stats, sort = f.sort, asc = f.asc, limit = LIMIT,
   }
@@ -280,6 +283,11 @@ local function CreateSidebar(p)
     return d
   end
 
+  local cat = drop("Category", nil, { multi = true, any = "All items", options = function() return CATEGORY_OPTIONS end,
+    get = getter("category"), set = setter("category"), menuWidth = 150 })
+  W.Tooltip(cat, "Category", { "Every item in the game is searched: gear, consumables, bags, reagents,",
+    "trade goods, recipes, quest items, keys and the rest. Pick categories to narrow it down.",
+    "Slot, armor, weapon and stat filters only match gear." })
   drop("Slot", nil, { multi = true, any = "Any slot", options = function() return SLOT_OPTIONS end,
     get = getter("slots"), set = setter("slots"), menuWidth = 130 })
   drop("Armor type", nil, { multi = true, any = "Any armor", options = function() return ARMOR_OPTIONS end,
@@ -353,6 +361,7 @@ local HELP = {
   "|cffffd100lvl<=40  ilvl>=60  q>=rare  q:epic|r",
   "|cffffd100slot:head  slot:2h  slot:ring  slot:offhand|r",
   "|cffffd100type:cloth  type:sword1h  type:staff|r",
+  "|cffffd100type:consumable  type:quest  type:recipe  type:tradegoods|r",
   "|cffffd100class:mage  fx:proc  sort:sp|r",
   " ",
   "Stats: str agi sta int spi sp dmg heal shadow fire frost arcane nature holy",
@@ -374,7 +383,7 @@ function S.Create(parent)
   box:SetPoint("RIGHT", p, "RIGHT", -230, 0)
   box:SetAutoFocus(false)
   local instr = rawget(box, "Instructions")
-  if type(instr) == "table" then instr:SetText("Search items, e.g.  robe   or   shadow>=20 slot:head") end
+  if type(instr) == "table" then instr:SetText("Search any item, e.g.  robe   or   shadow>=20 slot:head") end
   box:HookScript("OnTextChanged", function(self, user)
     if user or (self:GetText() or "") == "" then
       local t = self:GetText() or ""
@@ -472,7 +481,7 @@ function S.Create(parent)
     end,
     emptyText = function()
       if S.lastQuery then return "No items match.  Loosen a filter or press Reset." end
-      return "Type a name or pick filters on the left.\n\n|cff888888Example: Slot Head, Armor Cloth, Stats Shadow Spell Damage at least 20.|r"
+      return "Type a name or pick filters on the left.  Every item in the game is searched, not only gear.\n\n|cff888888Example: Slot Head, Armor Cloth, Stats Shadow Spell Damage at least 20.|r"
     end,
   })
   S.list:SetPoint("TOPLEFT", SIDEBAR_W + 16, -86)

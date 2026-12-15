@@ -343,11 +343,14 @@ loaded[95004] = true
 ns.ItemCache.OnItemInfo(95004, true)
 runTimers()
 local th = ns.Items[95001]
-check("client item read " .. tostring(doneAdded), doneAdded == 2 and th and th.sl == "TWOHWEAPON" and th.c == 2 and th.sc == 5)
+check("client item read " .. tostring(doneAdded), doneAdded == 3 and th and th.sl == "TWOHWEAPON" and th.c == 2 and th.sc == 5)
 check("client item stats", th and th.s.strength == 12 and th.s.dps == 25.5 and th.s.spell_damage_shadow == 7 and th.s.hit == 1)
 check("client weapon damage", th and th.w.min == 40 and th.w.max == 62 and th.w.speed == 2)
 check("renamed classic id skipped", ns.Items[95002] == nil and ForeverItemsFinderDB.itemCache.skip[95002])
-check("non-equipment skipped", ns.Items[95003] == nil and ForeverItemsFinderDB.itemCache.skip[95003])
+local linen = ns.OtherItems and ns.OtherItems[95003]
+check("non-equipment kept as other item", ns.Items[95003] == nil and linen and linen.n == "Linen Cloth"
+  and linen.c == 7 and linen.sc == 5 and linen.src == "client" and not ForeverItemsFinderDB.itemCache.skip[95003])
+check("other item cached", ForeverItemsFinderDB.itemCache.other[95003] == linen)
 check("item loaded when the server answers", ns.Items[95004] and ns.Items[95004].sl == "FINGER")
 check("missing item skipped", ForeverItemsFinderDB.itemCache.skip[95005] and not ns.ItemCache.Running())
 check("nothing pending", #ns.ItemCache.Pending() == 0)

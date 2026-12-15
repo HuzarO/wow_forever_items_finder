@@ -3,6 +3,9 @@
 -- loot table, vendor or quest gives them. The game client knows them, so they are read here
 -- with C_Item / C_TooltipInfo, turned into the same records as Data/Items.lua and saved per
 -- client build in ForeverItemsFinderDB.itemCache.
+-- Items of any other kind (consumables, quest items, ...) that the player comes across
+-- (tooltips, loot) and that no data file lists are read the same way into ns.OtherItems,
+-- so the search grows with what Forever really has.
 local _, ns = ...
 
 local Cache = {}
@@ -12,6 +15,7 @@ local IN_FLIGHT = 25      -- item requests waiting for the server at once (it th
 local TICK = 0.2          -- seconds between queue checks
 local TIMEOUT = 6         -- seconds before an unanswered request is sent again
 local MAX_TRIES = 3       -- unanswered this often: given up for this session
+local CACHE_VERSION = 2   -- 2: non-gear items are kept (version 1 skipped them)
 
 -- C_Item.GetItemStats keys -> our stat keys
 local STAT_KEYS = {
@@ -105,15 +109,29 @@ local function tooltipLines(id)
   return out
 end
 
---- Build an Items.lua record from the client, or false when the id is not armor/weapon
---- (or not the item the data expects), or nil while the client is still loading it.
+--- First "Use:" line and the quoted flavor text of an item's tooltip (either may be nil).
+function Cache.UseText(id)
+  local use, flavor
+  for _, text in ipairs(tooltipLines(id)) do
+    if not use and string.find(string.lower(text), "^use: ") then use = text end
+    if not flavor and string.find(text, '^".+"$') then flavor = text end
+  end
+  return use, flavor
+end
+
+--- Build an Items.lua record from the client (gear), or an OtherItems record (anything
+--- else), or false when it is not the item the data expects, or nil while it is loading.
 function Cache.Read(id, expectName)
   local name, link, quality, ilvl, reqLevel, _, _, _, equipLoc, _, _, classID, subclassID = itemInfo(id)
   if not name then return nil end
-  if classID ~= 2 and classID ~= 4 then return false end
-  local sl = slotOf(equipLoc)
-  if not sl then return false end
   if type(expectName) == "string" and expectName ~= "" and expectName ~= name then return false end
+  local sl = (classID == 2 or classID == 4) and slotOf(equipLoc)
+  if not sl then
+    local other = { n = name, q = quality or 1, il = ilvl or 0, rl = reqLevel or 0, c = classID or 15,
+                    sc = subclassID or 0, src = "client" }
+    other.use = Cache.UseText(id)
+    return other
+  end
   local item = { n = name, q = quality or 1, il = ilvl or 0, rl = reqLevel or 0, c = classID,
                  sc = subclassID or 0, sl = sl, s = {}, src = "client" }
   local raw = (C_Item and C_Item.GetItemStats and link) and C_Item.GetItemStats(link)
@@ -152,10 +170,16 @@ local function store()
     c = { build = build, items = {}, skip = {} }
     ForeverItemsFinderDB.itemCache = c
   end
+  if c.v ~= CACHE_VERSION then
+    c.v, c.skip = CACHE_VERSION, {}   -- version 1 skipped every non-gear item: read them again
+  end
+  c.other = c.other or {}
+  c.seen = c.seen or {}
   return c
 end
 
---- Put cached client items into ns.Items (never over the Web API's own records).
+--- Put cached client items into ns.Items (never over the Web API's own records), and the
+--- non-gear ones into ns.OtherItems (over Classic-DB's, since the client knows Forever's names).
 function Cache.Apply()
   local c = store()
   local n = 0
@@ -165,15 +189,32 @@ function Cache.Apply()
       n = n + 1
     end
   end
+  ns.OtherItems = ns.OtherItems or {}
+  for id, item in pairs(c.other) do
+    if not (ns.Items and ns.Items[id]) then
+      ns.OtherItems[id] = item
+      n = n + 1
+    end
+  end
   return n
+end
+
+local function listed(id)
+  return (ns.Items and ns.Items[id]) or (ns.OtherItems and ns.OtherItems[id])
 end
 
 --- Ids still to read from the client.
 function Cache.Pending()
   local c = store()
   local list = {}
+  local function want(id)
+    return not c.items[id] and not c.other[id] and not c.skip[id] and not listed(id)
+  end
   for id in pairs(ns.ExtraItems or {}) do
-    if not c.items[id] and not c.skip[id] and not (ns.Items and ns.Items[id]) then list[#list + 1] = id end
+    if want(id) then list[#list + 1] = id end
+  end
+  for id in pairs(c.seen) do
+    if want(id) and not (ns.ExtraItems and ns.ExtraItems[id]) then list[#list + 1] = id end
   end
   table.sort(list)
   return list
@@ -186,9 +227,15 @@ local now = function() return GetTime and GetTime() or os.time() end
 
 local function finish(id, item)
   local c = store()
-  if item then
+  c.seen[id] = nil
+  if item and item.sl then
     c.items[id] = item
     if ns.Items and not ns.Items[id] then ns.Items[id] = item end
+    run.added = run.added + 1
+  elseif item then
+    c.other[id] = item
+    ns.OtherItems = ns.OtherItems or {}
+    if not (ns.Items and ns.Items[id]) then ns.OtherItems[id] = item end
     run.added = run.added + 1
   else
     c.skip[id] = true
@@ -198,7 +245,7 @@ local function finish(id, item)
 end
 
 local function try(id)
-  local ok, item = pcall(Cache.Read, id, ns.ExtraItems[id])
+  local ok, item = pcall(Cache.Read, id, ns.ExtraItems and ns.ExtraItems[id])
   if ok and item ~= nil then finish(id, item) return true end
   if not ok then finish(id, false) return true end
   return false
@@ -271,19 +318,72 @@ end
 
 function Cache.Report()
   local c = store()
-  local ni, ns_ = 0, 0
+  local ni, no, ns_ = 0, 0, 0
   for _ in pairs(c.items) do ni = ni + 1 end
+  for _ in pairs(c.other) do no = no + 1 end
   for _ in pairs(c.skip) do ns_ = ns_ + 1 end
-  print(string.format("|cff33ff99ForeverItemsFinder|r: %d items read from the game client " ..
-    "(not in Blizzard's web API), %d ids skipped (not armor/weapons or not on Forever), %d still pending.",
-    ni, ns_, #Cache.Pending()) .. (run and " Still reading..." or ""))
+  print(string.format("|cff33ff99ForeverItemsFinder|r: %d gear items and %d other items read from the " ..
+    "game client (not in the addon's data files), %d ids skipped (not on Forever), %d still pending.",
+    ni, no, ns_, #Cache.Pending()) .. (run and " Still reading..." or ""))
+end
+
+--- An item came up in game (tooltip, loot). Unknown ones are read from the client soon after.
+local noticeQueued = false
+function Cache.Notice(id)
+  id = tonumber(id)
+  if not id or id <= 0 or listed(id) then return end
+  local c = store()
+  if c.skip[id] or c.other[id] or c.items[id] or c.seen[id] then return end
+  c.seen[id] = true
+  if noticeQueued or not (C_Timer and C_Timer.After) then return end
+  noticeQueued = true
+  C_Timer.After(2, function()
+    noticeQueued = false
+    if run then
+      -- the running batch has its queue already: try again once it is done
+      C_Timer.After(10, function() if not run then Cache.Run() end end)
+    else
+      Cache.Run()
+    end
+  end)
+end
+
+local function instantInfo(id)
+  local fn = (C_Item and C_Item.GetItemInfoInstant) or GetItemInfoInstant
+  if not fn then return nil end
+  local ok, itemID = pcall(fn, id)
+  return ok and itemID or nil
+end
+
+-- Hide Classic-DB items the client does not know (removed on Forever). Only switched on when
+-- the client answers for an item every version has (Hearthstone), so a client that cannot
+-- answer instantly never hides everything.
+local function enableKnownCheck()
+  if instantInfo(6948) then
+    ns.ItemKnown = function(id) return instantInfo(id) ~= nil end
+  end
+end
+
+local function hookSeen()
+  if TooltipDataProcessor and TooltipDataProcessor.AddTooltipPostCall and Enum and Enum.TooltipDataType then
+    TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Item, function(_, data)
+      if data and data.id then pcall(Cache.Notice, data.id) end
+    end)
+  end
 end
 
 local ev = CreateFrame("Frame")
 ev:RegisterEvent("PLAYER_LOGIN")
 ev:RegisterEvent("GET_ITEM_INFO_RECEIVED")
+ev:RegisterEvent("CHAT_MSG_LOOT")
 ev:SetScript("OnEvent", function(_, event, id, success)
   if event == "GET_ITEM_INFO_RECEIVED" then return Cache.OnItemInfo(id, success) end
+  if event == "CHAT_MSG_LOOT" then
+    for itemId in string.gmatch(id or "", "|Hitem:(%d+)") do pcall(Cache.Notice, itemId) end
+    return
+  end
+  enableKnownCheck()
+  hookSeen()
   Cache.Apply()
   local function go()
     Cache.Run(function(added)

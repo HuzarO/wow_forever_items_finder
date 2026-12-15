@@ -1,5 +1,9 @@
 # Gearscout Forever
 
+## v1.2.0 (not released yet)
+
+The Search tab now finds every item in the game, not only armor and weapons. Potions, food, bags, reagents, trade goods, recipes and tomes, quest items, keys, ammo and junk all show up when you type a name, with a new Category filter at the top of the sidebar to narrow the list down. The detail panel shows what a consumable does and whether an item starts a quest. Items added by Forever that the addon's data does not list yet are picked up as soon as you see them in a tooltip or in loot, and remembered for next time.
+
 ## v1.1.0
 
 New Recipes tab with all 2494 profession recipes on WoW: Forever, sorted by profession and category. Each recipe shows its reagents and how many you carry, the skill it needs, tools and crafting station, and where to learn it: the closest trainers of your faction with their price, the recipe item with its vendors and drop chances, or the quest that teaches it. Every source has a map pin and a waypoint, and the recipe item can be tracked like any other item. /fif recipes opens the tab.

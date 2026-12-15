@@ -20,7 +20,8 @@ local function levels(l)
 end
 
 local function itemName(id)
-  local n = ns.Items and ns.Items[id] and ns.Items[id].n
+  local it = (ns.Items and ns.Items[id]) or (ns.OtherItems and ns.OtherItems[id])
+  local n = it and it.n
   n = n or (ns.SourceItemNames and ns.SourceItemNames[id])
   if not n and ns.ItemNameLookup then n = ns.ItemNameLookup(id) end
   return n or ("item " .. id)
