@@ -146,7 +146,9 @@ end
 
 local function store()
   ForeverItemsFinderDB = ForeverItemsFinderDB or {}
-  local build = GetBuildInfo and select(2, GetBuildInfo()) or "?"
+  -- Hotfixes change item stats without a new client build, so a data refresh of the addon
+  -- (new ns.DataInfo.generated) also reads the client items again.
+  local build = (GetBuildInfo and select(2, GetBuildInfo()) or "?") .. "|" .. tostring(ns.DataInfo and ns.DataInfo.generated or "?")
   local c = ForeverItemsFinderDB.itemCache
   if not c or c.build ~= build then
     c = { build = build, items = {}, skip = {} }

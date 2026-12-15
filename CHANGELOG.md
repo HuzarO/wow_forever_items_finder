@@ -6,7 +6,7 @@ Enchants now show what they do. Picking a recipe like Enchant Weapon - Insight i
 
 Any recipe can now be tracked, including the ones only a trainer teaches. Track adds the recipe itself to the tracker with the closest place to learn it pinned on the map, and it shows as learned once you know it. Before, the button only worked for recipes that come from a recipe item.
 
-Updated data after the WoW: Forever hotfixes of December 10 and 11: 26 Alchemy recipes need fewer reagents, for example Flask of the Titans now takes 20 Gromsblood and 6 Stonescale Oil, and several elixirs use a Crystal Vial instead of an Imbued Vial. Drop chances come from more player submissions to Forever Drop Tables, and boss loot is updated from Dungeon Crawler Forever.
+Updated data after the WoW: Forever hotfixes of December 10 and 11: 26 Alchemy recipes need fewer reagents, for example Flask of the Titans now takes 20 Gromsblood and 6 Stonescale Oil, and several elixirs use a Crystal Vial instead of an Imbued Vial. The December 14 and 15 hotfixes are in too: 284 Premier PvP items have a higher item level and new stats, and 4 Warden's Signet rings changed. Items the addon reads from the game client, like most new raid loot, are read again after every data update, so the improved raid gear shows its new stats. Drop chances come from more player submissions to Forever Drop Tables, and boss loot is updated from Dungeon Crawler Forever.
 
 ## v1.1.0
 
