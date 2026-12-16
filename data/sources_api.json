@@ -1,6 +1,6 @@
 {
 "namespace": "static-forever-eu",
-"generated": "2026-12-10",
+"generated": "2026-12-16",
 "instances": [],
 "encounters": [],
 "recipes": [
@@ -85,6 +85,7 @@
 "skill": 197,
 "profession": "Tailoring",
 "tier": "Tailoring",
+"description": "The purification of tainted Felcloth into Mooncloth can only be done at a moonwell, and only once every 4 days will the waters permit themselves to be used in such a way.",
 "item": 14342,
 "reagents": [
 {
@@ -13530,6 +13531,7 @@
 "skill": 197,
 "profession": "Tailoring",
 "tier": "Tailoring",
+"description": "Craft a Faction Banner.",
 "item": 279972,
 "reagents": [
 {
@@ -13550,6 +13552,7 @@
 "skill": 197,
 "profession": "Tailoring",
 "tier": "Tailoring",
+"description": "Craft a Faction Banner.",
 "item": 279973,
 "reagents": [
 {
@@ -13570,6 +13573,7 @@
 "skill": 197,
 "profession": "Tailoring",
 "tier": "Tailoring",
+"description": "Craft a Spinning Wheel.",
 "item": 279943,
 "reagents": [
 {
@@ -13595,6 +13599,7 @@
 "skill": 197,
 "profession": "Tailoring",
 "tier": "Tailoring",
+"description": "Craft a Loom.",
 "item": 279959,
 "reagents": [
 {
@@ -15885,6 +15890,7 @@
 "skill": 185,
 "profession": "Cooking",
 "tier": "Cooking",
+"description": "Craft a Basic Campfire.",
 "item": 279981,
 "reagents": [
 {
@@ -15900,6 +15906,7 @@
 "skill": 185,
 "profession": "Cooking",
 "tier": "Cooking",
+"description": "Craft Cookie's Feast.",
 "item": 279957,
 "reagents": [
 {
@@ -15925,6 +15932,7 @@
 "skill": 185,
 "profession": "Cooking",
 "tier": "Cooking",
+"description": "Craft an Iron Oven.",
 "item": 279982,
 "reagents": [
 {
@@ -15950,6 +15958,7 @@
 "skill": 185,
 "profession": "Cooking",
 "tier": "Cooking",
+"description": "Craft a Journeyman Campfire.",
 "item": 279961,
 "reagents": [
 {
@@ -15965,6 +15974,7 @@
 "skill": 185,
 "profession": "Cooking",
 "tier": "Cooking",
+"description": "Craft an Expert Campfire.",
 "item": 279974,
 "reagents": [
 {
@@ -33265,6 +33275,7 @@
 "skill": 165,
 "profession": "Leatherworking",
 "tier": "Leatherworking",
+"description": "Craft a Camp Tent.",
 "item": 279978,
 "reagents": [
 {
@@ -33280,6 +33291,7 @@
 "skill": 165,
 "profession": "Leatherworking",
 "tier": "Leatherworking",
+"description": "Craft a Tanning Rack.",
 "item": 279941,
 "reagents": [
 {
@@ -33305,6 +33317,7 @@
 "skill": 165,
 "profession": "Leatherworking",
 "tier": "Leatherworking",
+"description": "Craft a Sewing Machine.",
 "item": 279945,
 "reagents": [
 {
@@ -33330,6 +33343,7 @@
 "skill": 393,
 "profession": "Skinning",
 "tier": "Skinning",
+"description": "Craft a Camp Chair.",
 "item": 279979,
 "reagents": [
 {
@@ -33350,6 +33364,7 @@
 "skill": 393,
 "profession": "Skinning",
 "tier": "Skinning",
+"description": "Craft a Field Guide.",
 "item": 279969,
 "reagents": [
 {
@@ -33375,6 +33390,7 @@
 "skill": 393,
 "profession": "Skinning",
 "tier": "Skinning",
+"description": "Craft a Trapper's Workbench.",
 "item": 279938,
 "reagents": [
 {
@@ -33400,6 +33416,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant bracers to increase the Stamina of the wearer by 2.",
 "reagents": [
 {
 "id": 247786,
@@ -33414,6 +33431,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant bracers so that the defense skill of the wearer is increased by 3.",
 "reagents": [
 {
 "id": 10938,
@@ -33428,6 +33446,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant bracers so they increase the wearer's Stamina by 3.",
 "reagents": [
 {
 "id": 10940,
@@ -33442,6 +33461,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant bracers so they increase the wearer's Spirit by 3.",
 "reagents": [
 {
 "id": 10938,
@@ -33456,6 +33476,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant bracers so they increase the wearer's Agility by 3.",
 "reagents": [
 {
 "id": 10940,
@@ -33475,6 +33496,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant bracers so they increase the wearer's Strength by 3.",
 "reagents": [
 {
 "id": 10940,
@@ -33489,6 +33511,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a bracer so it increases the wearer's Spirit by 4.",
 "reagents": [
 {
 "id": 10998,
@@ -33503,6 +33526,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a bracer so it increases the wearer's Stamina by 4.",
 "reagents": [
 {
 "id": 11083,
@@ -33517,6 +33541,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a bracer so it increases the wearer's Strength by 4.",
 "reagents": [
 {
 "id": 11083,
@@ -33531,6 +33556,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a bracer so it increases the wearer's Intellect by 3.",
 "reagents": [
 {
 "id": 11082,
@@ -33545,6 +33571,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant bracers to give +5 Spirit.",
 "reagents": [
 {
 "id": 11134,
@@ -33559,6 +33586,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant bracers to give +5 Defense.",
 "reagents": [
 {
 "id": 11134,
@@ -33578,6 +33606,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant bracers to give +5 Stamina.",
 "reagents": [
 {
 "id": 11083,
@@ -33592,6 +33621,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant bracers to give +5 Strength.",
 "reagents": [
 {
 "id": 11137,
@@ -33606,6 +33636,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant bracers to give +5 Intellect.",
 "reagents": [
 {
 "id": 11174,
@@ -33620,6 +33651,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant bracers to give +7 Spirit.",
 "reagents": [
 {
 "id": 11174,
@@ -33639,6 +33671,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant bracers to give +7 Defense.",
 "reagents": [
 {
 "id": 11174,
@@ -33658,6 +33691,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant bracers to give +7 Strength.",
 "reagents": [
 {
 "id": 11176,
@@ -33677,6 +33711,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant bracers to give +7 Stamina.",
 "reagents": [
 {
 "id": 11176,
@@ -33691,6 +33726,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant bracers to give +7 Intellect.",
 "reagents": [
 {
 "id": 16202,
@@ -33705,6 +33741,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant bracers to give +9 Spirit.",
 "reagents": [
 {
 "id": 16202,
@@ -33724,6 +33761,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant bracers to give +9 Strength.",
 "reagents": [
 {
 "id": 16204,
@@ -33743,6 +33781,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant bracers to give +9 Stamina.",
 "reagents": [
 {
 "id": 16204,
@@ -33757,6 +33796,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant bracers to restore 4 mana every 5 seconds.",
 "reagents": [
 {
 "id": 16204,
@@ -33781,6 +33821,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant bracers to increase the effects of your healing spells by up to 24 and the effects of your damage spells by up to 8.",
 "reagents": [
 {
 "id": 14344,
@@ -33810,6 +33851,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant Bracers to add 16 to spell power.",
 "reagents": [
 {
 "id": 16203,
@@ -33839,6 +33881,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant bracers to give +3 Intellect.",
 "reagents": [
 {
 "id": 10938,
@@ -33853,6 +33896,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant bracers so they increase the wearer's healing spells by up to 8 and damage spells by up to 3.",
 "reagents": [
 {
 "id": 10938,
@@ -33867,6 +33911,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant bracers to give +5 Agility.",
 "reagents": [
 {
 "id": 11137,
@@ -33881,6 +33926,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant bracers to give +7 Agility.",
 "reagents": [
 {
 "id": 11176,
@@ -33900,6 +33946,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant bracers to give +9 Agility.",
 "reagents": [
 {
 "id": 16204,
@@ -33924,6 +33971,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant bracers to give +9 Intellect.",
 "reagents": [
 {
 "id": 16203,
@@ -33938,6 +33986,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant bracers to give +9 defense skill.",
 "reagents": [
 {
 "id": 14344,
@@ -33952,6 +34001,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a bracer so it increases the wearer's Agility by 4.",
 "reagents": [
 {
 "id": 11134,
@@ -33966,6 +34016,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant bracers to increase healing by up to 16 and damage by up to 6.",
 "reagents": [
 {
 "id": 11134,
@@ -33980,6 +34031,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a piece of chest armor so that it increases the Stamina of the wearer by 2.",
 "reagents": [
 {
 "id": 10940,
@@ -33994,6 +34046,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Enchant a piece of chest armor so it has a 2% chance per hit of giving you 10 points of damage absorption. Cannot occur more often than once every 5 sec.",
 "reagents": [
 {
 "id": 10938,
@@ -34008,6 +34061,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a piece of chest armor so that it increases the Intellect of the wearer by 2.",
 "reagents": [
 {
 "id": 10938,
@@ -34022,6 +34076,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a piece of chest armor so that it increases the Stamina of the wearer by 3.",
 "reagents": [
 {
 "id": 10940,
@@ -34041,6 +34096,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a piece of chest armor so that it increases the Intellect of the wearer by 3.",
 "reagents": [
 {
 "id": 10938,
@@ -34055,6 +34111,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a piece of chest armor to increase the Stamina of the wearer by 4.",
 "reagents": [
 {
 "id": 10940,
@@ -34074,6 +34131,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Enchant a piece of chest armor so it has a 5% chance per hit of giving you 25 points of damage absorption. Cannot occur more often than once every 5 sec.",
 "reagents": [
 {
 "id": 10940,
@@ -34098,6 +34156,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a piece of chest armor to increase the Intellect of the wearer by 4.",
 "reagents": [
 {
 "id": 11082,
@@ -34112,6 +34171,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a piece of chest armor to grant +1 to all stats.",
 "reagents": [
 {
 "id": 10998,
@@ -34136,6 +34196,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a piece of chest armor to give +6 Stamina.",
 "reagents": [
 {
 "id": 11083,
@@ -34150,6 +34211,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a piece of chest armor to give +6 Intellect.",
 "reagents": [
 {
 "id": 11134,
@@ -34164,6 +34226,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a piece of chest armor to grant +2 to all stats.",
 "reagents": [
 {
 "id": 11135,
@@ -34188,6 +34251,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a piece of chest armor to grant +8 Stamina.",
 "reagents": [
 {
 "id": 11137,
@@ -34202,6 +34266,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a piece of chest armor to give +8 Intellect.",
 "reagents": [
 {
 "id": 11175,
@@ -34216,6 +34281,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a piece of chest armor to grant +3 to all stats.",
 "reagents": [
 {
 "id": 11178,
@@ -34240,6 +34306,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a piece of chest armor to grant +10 Stamina.",
 "reagents": [
 {
 "id": 16204,
@@ -34259,6 +34326,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a piece of chest armor to give +10 Intellect.",
 "reagents": [
 {
 "id": 16203,
@@ -34278,6 +34346,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a piece of chest armor to grant +4 to all stats.",
 "reagents": [
 {
 "id": 14344,
@@ -34302,6 +34371,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Enchant a piece of chest armor so it has a 25% chance per hit of giving you 50 points of damage absorption. Cannot occur more often than once every 5 sec.",
 "reagents": [
 {
 "id": 11176,
@@ -34476,6 +34546,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a cloak so that it increases the resistance to all schools of magic by 2.",
 "reagents": [
 {
 "id": 10940,
@@ -34495,6 +34566,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a cloak to increase armor by 10.",
 "reagents": [
 {
 "id": 10940,
@@ -34509,6 +34581,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a cloak so that it increases resistance to fire by 10.",
 "reagents": [
 {
 "id": 6371,
@@ -34528,6 +34601,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a cloak to grant +3 Agility.",
 "reagents": [
 {
 "id": 10998,
@@ -34542,6 +34616,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a cloak to increase armor by 20.",
 "reagents": [
 {
 "id": 10940,
@@ -34561,6 +34636,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a cloak so that it increases resistance to shadow by 10.",
 "reagents": [
 {
 "id": 10998,
@@ -34580,6 +34656,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a cloak to give 30 additional armor.",
 "reagents": [
 {
 "id": 11138,
@@ -34599,6 +34676,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a cloak to give 12 Fire Resistance.",
 "reagents": [
 {
 "id": 11134,
@@ -34618,6 +34696,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a cloak to give 60 additional armor.",
 "reagents": [
 {
 "id": 11137,
@@ -34632,6 +34711,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a cloak to give 3 to all resistances.",
 "reagents": [
 {
 "id": 11174,
@@ -34646,6 +34726,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a cloak to give 3 Agility.",
 "reagents": [
 {
 "id": 11174,
@@ -34660,6 +34741,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a cloak to give 5 to all resistances.",
 "reagents": [
 {
 "id": 16202,
@@ -34699,6 +34781,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a cloak to give 70 additional armor.",
 "reagents": [
 {
 "id": 16204,
@@ -34713,6 +34796,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a cloak to give 15 fire resistance.",
 "reagents": [
 {
 "id": 20725,
@@ -34737,6 +34821,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a cloak to give 15 nature resistance.",
 "reagents": [
 {
 "id": 20725,
@@ -34761,6 +34846,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a cloak to give an increase to your stealth as if you were 1 level higher.",
 "reagents": [
 {
 "id": 20725,
@@ -34785,6 +34871,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a cloak to decrease threat caused by the wearer by 2%.",
 "reagents": [
 {
 "id": 20725,
@@ -34809,6 +34896,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a cloak to give a 1% chance to dodge.",
 "reagents": [
 {
 "id": 20725,
@@ -34833,6 +34921,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a Cloak to add 5 to agility.",
 "reagents": [
 {
 "id": 16203,
@@ -34857,6 +34946,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a Melee Weapon to do 2 additional points of damage to Beasts.",
 "reagents": [
 {
 "id": 10940,
@@ -34876,6 +34966,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a Melee Weapon to do 1 additional point of damage.",
 "reagents": [
 {
 "id": 10940,
@@ -34900,6 +34991,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a Melee Weapon to do 2 additional points of damage.",
 "reagents": [
 {
 "id": 11083,
@@ -34919,6 +35011,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a Melee Weapon to do 6 additional points of damage to Beasts.",
 "reagents": [
 {
 "id": 5637,
@@ -34938,6 +35031,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a Melee Weapon to do 6 additional damage against Elementals.",
 "reagents": [
 {
 "id": 7067,
@@ -34957,6 +35051,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a Melee Weapon to do 3 additional points of damage.",
 "reagents": [
 {
 "id": 11135,
@@ -34976,6 +35071,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a melee weapon to often strike for 40 additional fire damage.",
 "reagents": [
 {
 "id": 11177,
@@ -34995,6 +35091,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a melee weapon to have a chance of stunning and doing heavy damage to demons.",
 "reagents": [
 {
 "id": 11177,
@@ -35019,6 +35116,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a Melee Weapon to do 4 additional points of damage.",
 "reagents": [
 {
 "id": 11178,
@@ -35038,6 +35136,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a melee weapon to often chill the target reducing their movement and attack speed.",
 "reagents": [
 {
 "id": 14343,
@@ -35067,6 +35166,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a melee weapon to often inflict a curse on the target reducing their melee damage.",
 "reagents": [
 {
 "id": 14344,
@@ -35086,6 +35186,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a Melee Weapon to do 5 additional points of damage.",
 "reagents": [
 {
 "id": 14344,
@@ -35105,6 +35206,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a melee weapon so that often when attacking in melee it heals for 75 to 125 and increases Strength by 100 for 15 sec.",
 "reagents": [
 {
 "id": 14344,
@@ -35124,6 +35226,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a melee weapon to often steal life from the enemy and give it to the wielder.",
 "reagents": [
 {
 "id": 14344,
@@ -35148,6 +35251,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a weapon to grant up to 15 additional frost damage when casting frost spells.",
 "reagents": [
 {
 "id": 11135,
@@ -35177,6 +35281,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a Melee Weapon to add up to 30 damage to spells.",
 "reagents": [
 {
 "id": 14344,
@@ -35216,6 +35321,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a Melee Weapon to add up to 55 points of healing to healing spells and up to 19 points of damage to damage spells.",
 "reagents": [
 {
 "id": 14344,
@@ -35250,6 +35356,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a melee weapon to grant +15 strength.",
 "reagents": [
 {
 "id": 14344,
@@ -35279,6 +35386,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a melee weapon to grant +15 Agility.",
 "reagents": [
 {
 "id": 14344,
@@ -35308,6 +35416,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a melee weapon to grant +22 Spirit.",
 "reagents": [
 {
 "id": 14344,
@@ -35332,6 +35441,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a melee weapon to grant +22 Intellect.",
 "reagents": [
 {
 "id": 14344,
@@ -35356,6 +35466,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a Melee Weapon to have a chance to grant Insight when you cast a spell, increasing Spirit by 100% for 10 sec.",
 "reagents": [
 {
 "id": 10940,
@@ -35390,6 +35501,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a Melee Weapon to trigger Recovery when you are Parried or Dodged, healing you for 5% of your maximum health. Cannot occur more often than once every 10 sec.",
 "reagents": [
 {
 "id": 11083,
@@ -35424,6 +35536,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a Melee Weapon to have a chance to trigger Revelation when a non-periodic spell fails to critically strike. Revelation grants 100% increased critical strike chance to the next non-periodic spell cast. Revelation's chance to trigger is diminished as your critical strike chance increases.",
 "reagents": [
 {
 "id": 11083,
@@ -35458,6 +35571,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a Two-Handed Melee Weapon to do 4 additional points of damage.",
 "reagents": [
 {
 "id": 10940,
@@ -35477,6 +35591,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a Two-Handed Melee Weapon to add 5 to Intellect.",
 "reagents": [
 {
 "id": 10938,
@@ -35491,6 +35606,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a Two-Handed Melee Weapon to add 5 to Spirit.",
 "reagents": [
 {
 "id": 10998,
@@ -35510,6 +35626,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a Two-handed Melee Weapon to do 5 additional points of damage.",
 "reagents": [
 {
 "id": 11083,
@@ -35529,6 +35646,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a Two-handed Melee Weapon to do 6 additional points of damage.",
 "reagents": [
 {
 "id": 11137,
@@ -35548,6 +35666,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a two-handed melee weapon to do +7 damage.",
 "reagents": [
 {
 "id": 11178,
@@ -35567,6 +35686,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a two-handed melee weapon to do +9 damage.",
 "reagents": [
 {
 "id": 14344,
@@ -35586,6 +35706,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a Two-Handed Melee Weapon to add 9 to intellect.",
 "reagents": [
 {
 "id": 16203,
@@ -35605,6 +35726,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a Two-Handed Melee Weapon to add 9 to Spirit.",
 "reagents": [
 {
 "id": 16203,
@@ -35624,6 +35746,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a two-handed melee weapon to grant +25 Agility.",
 "reagents": [
 {
 "id": 14344,
@@ -35653,6 +35776,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a 2H Weapon to add 65 Spell Power.",
 "reagents": [
 {
 "id": 20725,
@@ -35682,6 +35806,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a Two-handed Melee Weapon to grant +15 Agility.",
 "reagents": [
 {
 "id": 11137,
@@ -35706,6 +35831,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a Two-handed Melee Weapon to grant +15 Strength.",
 "reagents": [
 {
 "id": 11137,
@@ -35730,6 +35856,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a two-handed melee weapon to increase damage and healing by up to 55.",
 "reagents": [
 {
 "id": 248819,
@@ -35769,6 +35896,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a two-handed melee weapon to increase healing by up to 100 and damage by up to 34.",
 "reagents": [
 {
 "id": 248819,
@@ -35808,6 +35936,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a two-handed melee weapon to grant +25 Strength.",
 "reagents": [
 {
 "id": 14344,
@@ -35837,6 +35966,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a pair of boots so they increase the wearer's Stamina by 3.",
 "reagents": [
 {
 "id": 10940,
@@ -35851,6 +35981,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a pair of boots so they increase the wearer's Agility by 3.",
 "reagents": [
 {
 "id": 10940,
@@ -35870,6 +36001,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant boots to give +4 Agility.",
 "reagents": [
 {
 "id": 11083,
@@ -35884,6 +36016,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant boots to give +4 Stamina.",
 "reagents": [
 {
 "id": 11083,
@@ -35898,6 +36031,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant boots to give +4 Spirit.",
 "reagents": [
 {
 "id": 11134,
@@ -35912,6 +36046,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant boots to give +5 Stamina.",
 "reagents": [
 {
 "id": 11137,
@@ -35926,6 +36061,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant boots to increase movement speed by 4%.",
 "reagents": [
 {
 "id": 11177,
@@ -35950,6 +36086,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant boots to give +5 Agility.",
 "reagents": [
 {
 "id": 11175,
@@ -35964,6 +36101,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant boots to give +7 Stamina.",
 "reagents": [
 {
 "id": 11176,
@@ -35978,6 +36116,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant boots to give +5 Spirit.",
 "reagents": [
 {
 "id": 16203,
@@ -35997,6 +36136,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant boots to give +7 Agility.",
 "reagents": [
 {
 "id": 16203,
@@ -36011,6 +36151,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant boots to increase movement speed by 8%.",
 "reagents": [
 {
 "id": 11178,
@@ -36040,6 +36181,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a shield so that it increases the Stamina of the bearer by 3.",
 "reagents": [
 {
 "id": 10998,
@@ -36059,6 +36201,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a shield to increase its armor by 30.",
 "reagents": [
 {
 "id": 10940,
@@ -36078,6 +36221,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a shield to give 3 spirit.",
 "reagents": [
 {
 "id": 10998,
@@ -36097,6 +36241,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a shield to give 5 Stamina.",
 "reagents": [
 {
 "id": 11134,
@@ -36111,6 +36256,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a shield to give 5 Spirit.",
 "reagents": [
 {
 "id": 11134,
@@ -36130,6 +36276,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a shield to give +2% chance to block.",
 "reagents": [
 {
 "id": 11135,
@@ -36154,6 +36301,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a shield to give +7 Stamina.",
 "reagents": [
 {
 "id": 11137,
@@ -36168,6 +36316,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a shield to give +7 Spirit.",
 "reagents": [
 {
 "id": 11174,
@@ -36187,6 +36336,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a shield to give +8 Frost Resistance.",
 "reagents": [
 {
 "id": 11178,
@@ -36206,6 +36356,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a shield to give +9 Stamina.",
 "reagents": [
 {
 "id": 11176,
@@ -36220,6 +36371,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a shield to give +9 Spirit.",
 "reagents": [
 {
 "id": 16203,
@@ -36239,6 +36391,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a Shield to add 12 to stamina.",
 "reagents": [
 {
 "id": 14344,
@@ -36263,6 +36416,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a Shield to add 1% critical strike chance.",
 "reagents": [
 {
 "id": 14344,
@@ -36287,6 +36441,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant gloves to grant +2 mining skill.",
 "reagents": [
 {
 "id": 11083,
@@ -36306,6 +36461,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant gloves to grant +2 herbalism skill.",
 "reagents": [
 {
 "id": 11083,
@@ -36325,6 +36481,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant gloves to grant +2 fishing skill.",
 "reagents": [
 {
 "id": 11083,
@@ -36344,6 +36501,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant gloves to grant +5 skinning skill.",
 "reagents": [
 {
 "id": 11137,
@@ -36363,6 +36521,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant gloves to grant +7 Agility.",
 "reagents": [
 {
 "id": 11137,
@@ -36377,6 +36536,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant gloves to grant +5 mining skill.",
 "reagents": [
 {
 "id": 11137,
@@ -36396,6 +36556,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant gloves to grant +5 herbalism skill.",
 "reagents": [
 {
 "id": 11137,
@@ -36415,6 +36576,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant gloves to grant +7 Strength.",
 "reagents": [
 {
 "id": 11174,
@@ -36434,6 +36596,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant gloves to grant a minor movement bonus while mounted.",
 "reagents": [
 {
 "id": 11178,
@@ -36453,6 +36616,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant gloves to grant a +1% attack and casting speed bonus.",
 "reagents": [
 {
 "id": 11178,
@@ -36472,6 +36636,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant gloves to grant +10 Agility.",
 "reagents": [
 {
 "id": 16202,
@@ -36491,6 +36656,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant gloves to grant +10 Strength.",
 "reagents": [
 {
 "id": 16203,
@@ -36510,6 +36676,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant gloves to increase threat from all attacks and spells by 2%.",
 "reagents": [
 {
 "id": 20725,
@@ -36534,6 +36701,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant gloves to increase shadow damage by up to 20.",
 "reagents": [
 {
 "id": 20725,
@@ -36558,6 +36726,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant gloves to increase frost damage by up to 20.",
 "reagents": [
 {
 "id": 20725,
@@ -36582,6 +36751,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant gloves to increase fire damage by up to 20.",
 "reagents": [
 {
 "id": 20725,
@@ -36606,6 +36776,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant gloves to increase the caster's healing spells by up to 35 and damage spells by up to 12.",
 "reagents": [
 {
 "id": 20725,
@@ -36630,6 +36801,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant gloves to increase agility by 15.",
 "reagents": [
 {
 "id": 20725,
@@ -36654,6 +36826,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant gloves to increase holy damage by up to 20.",
 "reagents": [
 {
 "id": 20725,
@@ -36683,6 +36856,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant gloves to increase arcane damage by up to 20.",
 "reagents": [
 {
 "id": 20725,
@@ -36707,6 +36881,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant gloves to grant +10 skinning skill.",
 "reagents": [
 {
 "id": 11176,
@@ -36726,6 +36901,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant gloves to increase Nature damage by up to 20.",
 "reagents": [
 {
 "id": 20725,
@@ -36750,6 +36926,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant gloves to increase Strength by 15.",
 "reagents": [
 {
 "id": 20725,
@@ -36774,6 +36951,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a pair of gloves to give a small chance to acquire Death Lotus when gathering any herb in Hyjal.",
 "reagents": [
 {
 "id": 248822,
@@ -36803,6 +36981,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Creates a lesser magic wand.",
 "item": 11287,
 "reagents": [
 {
@@ -36823,6 +37002,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Creates a greater magic wand.",
 "item": 11288,
 "reagents": [
 {
@@ -36843,6 +37023,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Creates a lesser mystic wand.",
 "item": 11289,
 "reagents": [
 {
@@ -36863,6 +37044,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Creates a greater mystic wand.",
 "item": 217287,
 "reagents": [
 {
@@ -36888,6 +37070,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Creates a lesser magic wand.",
 "item": 247789,
 "reagents": [
 {
@@ -36908,6 +37091,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Creates a twisted nether wand.",
 "item": 249144,
 "reagents": [
 {
@@ -36933,6 +37117,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Creates a dreambough wand.",
 "item": 249234,
 "reagents": [
 {
@@ -36958,6 +37143,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Creates a lesser eternal wand.",
 "item": 249232,
 "reagents": [
 {
@@ -36983,6 +37169,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Creates a greater eternal wand.",
 "item": 249237,
 "reagents": [
 {
@@ -37008,6 +37195,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Creates a brilliant wand.",
 "item": 249385,
 "reagents": [
 {
@@ -37208,6 +37396,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Divides 1 pile of Strange Dust into 3 Motes of Magic.",
 "item": 247786,
 "reagents": [
 {
@@ -37223,6 +37412,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Creates Minor Wizard Oil.",
 "item": 20744,
 "reagents": [
 {
@@ -37248,6 +37438,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Creates Minor Mana Oil.",
 "item": 20745,
 "reagents": [
 {
@@ -37273,6 +37464,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Creates Lesser Wizard Oil.",
 "item": 20746,
 "reagents": [
 {
@@ -37298,6 +37490,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Creates Lesser Mana Oil.",
 "item": 20747,
 "reagents": [
 {
@@ -37323,6 +37516,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Creates Wizard Oil.",
 "item": 20750,
 "reagents": [
 {
@@ -37348,6 +37542,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Creates Brilliant Wizard Oil.",
 "item": 20749,
 "reagents": [
 {
@@ -37373,6 +37568,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Creates Brilliant Mana Oil.",
 "item": 20748,
 "reagents": [
 {
@@ -37398,6 +37594,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Creates Blackfathom Mana Oil.",
 "item": 211848,
 "reagents": [
 {
@@ -37423,6 +37620,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a Weapon to cause all spells and attacks to sometimes deal 60 to 90 additional damage to mechanical creatures.",
 "reagents": [
 {
 "id": 11174,
@@ -37447,6 +37645,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Teaches you how to permanently enchant a piece of chest armor to reflect 9 damage back to the attacker when the bearer is struck in Melee.\r\n",
 "reagents": [
 {
 "id": 11177,
@@ -37466,6 +37665,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Creates a greater mystic wand.",
 "item": 217287,
 "reagents": [
 {
@@ -37521,6 +37721,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Creates a Scroll of Spatial Mending.",
 "item": 220792,
 "reagents": [
 {
@@ -37541,6 +37742,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a Shield to add up to 30 damage to spells and up to 55 points of healing to healing spells.",
 "reagents": [
 {
 "id": 14344,
@@ -37580,6 +37782,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Creates Conductive Shield Coating.",
 "item": 228980,
 "reagents": [
 {
@@ -37620,6 +37823,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Creates Magnificent Trollshine.",
 "item": 232611,
 "reagents": [
 {
@@ -37845,6 +38049,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Creates Enchanted Repellent.",
 "item": 233996,
 "reagents": [
 {
@@ -37870,6 +38075,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a piece of chest armor to increase all stats by 4, and Nature Resistance by 15.",
 "reagents": [
 {
 "id": 20725,
@@ -38289,6 +38495,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant bracers to add up to 12 damage to spells.",
 "reagents": [
 {
 "id": 14344,
@@ -38328,6 +38535,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant bracers to increase Agility by 9.",
 "reagents": [
 {
 "id": 20725,
@@ -38357,6 +38565,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a melee weapon so that often when attacking in melee it heals for 350 to 450 and increases Strength by 120 for 20 sec.",
 "reagents": [
 {
 "id": 14344,
@@ -38386,6 +38595,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a two-handed melee weapon so that often when striking with a spell it restores 350 to 450 mana and increases Spell Power by 140 for 20 sec.",
 "reagents": [
 {
 "id": 14344,
@@ -38415,6 +38625,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a melee weapon so that often when striking with a spell it restores 350 to 450 mana and increases Spell Power by 70 for 20 sec.",
 "reagents": [
 {
 "id": 14344,
@@ -38444,6 +38655,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a two-handed melee weapon so that often when attacking in melee it heals for 350 to 450 and increases Strength by 200 for 20 sec.",
 "reagents": [
 {
 "id": 14344,
@@ -38473,6 +38685,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant an Off-Hand to add 9 to intellect.",
 "reagents": [
 {
 "id": 20725,
@@ -38497,6 +38710,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant an Off-Hand to add 12 to spirit.",
 "reagents": [
 {
 "id": 20725,
@@ -38521,6 +38735,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant an Off-Hand to add 6 to intellect and 5 to spirit.",
 "reagents": [
 {
 "id": 14344,
@@ -38550,6 +38765,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Craft an Enchanted Lute.",
 "item": 279976,
 "reagents": [
 {
@@ -38570,6 +38786,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Craft an Arcane Salvager.",
 "item": 279985,
 "reagents": [
 {
@@ -38590,6 +38807,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Craft an Arcane Forge.",
 "item": 279987,
 "reagents": [
 {
@@ -38615,6 +38833,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Creates a mystic mushroom.",
 "item": 249396,
 "reagents": [
 {
@@ -38645,6 +38864,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Creates a copy of the Tenets of the Silver Hand.",
 "item": 249397,
 "reagents": [
 {
@@ -38675,6 +38895,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Creates a polished driftwood icon.",
 "item": 249398,
 "reagents": [
 {
@@ -38705,6 +38926,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Creates talons of wrath.",
 "item": 249441,
 "reagents": [
 {
@@ -38745,6 +38967,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Creates a libram of invocation.",
 "item": 249442,
 "reagents": [
 {
@@ -38825,6 +39048,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Creates an idol of the dream.",
 "item": 220606,
 "reagents": [
 {
@@ -38870,6 +39094,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Creates a libram of holy alacrity.",
 "item": 228175,
 "reagents": [
 {
@@ -38915,6 +39140,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Creates a totem of thunder.",
 "item": 228176,
 "reagents": [
 {
@@ -39110,6 +39336,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Creates a glimmering staff.",
 "item": 249392,
 "reagents": [
 {
@@ -39150,6 +39377,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Creates a soulstaff.",
 "item": 249393,
 "reagents": [
 {
@@ -39190,6 +39418,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Creates a radiant staff.",
 "item": 249453,
 "reagents": [
 {
@@ -39235,6 +39464,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Creates a dreamstaff.",
 "item": 249454,
 "reagents": [
 {
@@ -39280,6 +39510,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Creates an orb of mystic insight.",
 "item": 249394,
 "reagents": [
 {
@@ -39305,6 +39536,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Creates an orb of souls.",
 "item": 249395,
 "reagents": [
 {
@@ -39330,6 +39562,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Creates a truesilver conduit.",
 "item": 249455,
 "reagents": [
 {
@@ -39375,6 +39608,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Creates a twisting essence jar.",
 "item": 249456,
 "reagents": [
 {
@@ -39410,6 +39644,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a necklace to increase Strength by 5.",
 "reagents": [
 {
 "id": 11175,
@@ -39444,6 +39679,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a necklace to increase spell damage and healing by up to 6.",
 "reagents": [
 {
 "id": 11175,
@@ -39478,6 +39714,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a necklace to increase healing by up to 11 and spell damage by up to 4.",
 "reagents": [
 {
 "id": 11175,
@@ -39512,6 +39749,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a necklace to increase Agility by 5.",
 "reagents": [
 {
 "id": 11175,
@@ -39546,6 +39784,7 @@
 "skill": 333,
 "profession": "Enchanting",
 "tier": "Enchanting",
+"description": "Permanently enchant a necklace to increase defense skill by 5.",
 "reagents": [
 {
 "id": 11175,
@@ -39580,6 +39819,7 @@
 "skill": 186,
 "profession": "Mining",
 "tier": "Mining",
+"description": "Allows the miner to smelt a chunk of silver ore into a silver bar.  Smelting silver requires a forge.",
 "item": 2842,
 "reagents": [
 {
@@ -39595,6 +39835,7 @@
 "skill": 186,
 "profession": "Mining",
 "tier": "Mining",
+"description": "Allows the miner to smelt a tin bar and a copper bar together into two bronze bars.  Smelting bronze requires a forge.",
 "item": 2841,
 "reagents": [
 {
@@ -39615,6 +39856,7 @@
 "skill": 186,
 "profession": "Mining",
 "tier": "Mining",
+"description": "Allows the miner to smelt a chunk of gold ore into a gold bar.  Smelting gold requires a forge.",
 "item": 3577,
 "reagents": [
 {
@@ -39630,6 +39872,7 @@
 "skill": 186,
 "profession": "Mining",
 "tier": "Mining",
+"description": "Allows the miner to smelt a chunk of iron ore into an iron bar.  Smelting iron requires a forge.",
 "item": 3575,
 "reagents": [
 {
@@ -39645,6 +39888,7 @@
 "skill": 186,
 "profession": "Mining",
 "tier": "Mining",
+"description": "Allows the miner to smelt a chunk of tin ore into a tin bar.  Smelting tin requires a forge.",
 "item": 3576,
 "reagents": [
 {
@@ -39660,6 +39904,7 @@
 "skill": 186,
 "profession": "Mining",
 "tier": "Mining",
+"description": "Allows the miner to smelt a chunk of iron ore and a lump of coal together into a steel bar.  Smelting steel requires a forge.",
 "item": 3859,
 "reagents": [
 {
@@ -39680,6 +39925,7 @@
 "skill": 186,
 "profession": "Mining",
 "tier": "Mining",
+"description": "Allows the miner to smelt a chunk of copper ore into a copper bar.  Smelting copper requires a forge.",
 "item": 2840,
 "reagents": [
 {
@@ -39695,6 +39941,7 @@
 "skill": 186,
 "profession": "Mining",
 "tier": "Mining",
+"description": "Allows the miner to smelt a chunk of truesilver ore into a truesilver bar.  Smelting truesilver requires a forge.",
 "item": 6037,
 "reagents": [
 {
@@ -39710,6 +39957,7 @@
 "skill": 186,
 "profession": "Mining",
 "tier": "Mining",
+"description": "Allows the miner to smelt a chunk of mithril ore into a mithril bar.  Smelting mithril requires a forge.",
 "item": 3860,
 "reagents": [
 {
@@ -39725,6 +39973,7 @@
 "skill": 186,
 "profession": "Mining",
 "tier": "Mining",
+"description": "Allows the miner to smelt chunks of dark iron ore into a dark iron bar.  Smelting Dark Iron can only be done at the Black Forge in Blackrock Depths.",
 "item": 11371,
 "reagents": [
 {
@@ -39740,6 +39989,7 @@
 "skill": 186,
 "profession": "Mining",
 "tier": "Mining",
+"description": "Allows the miner to smelt a chunk of thorium ore into a thorium bar.  Smelting thorium requires a forge.",
 "item": 12359,
 "reagents": [
 {
@@ -39785,6 +40035,7 @@
 "skill": 186,
 "profession": "Mining",
 "tier": "Mining",
+"description": "Allows the miner to smelt a chunk of heavy thorium ore into a heavy thorium bar. Smelting heavy thorium requires a molten foundry.",
 "item": 251291,
 "reagents": [
 {
@@ -39820,6 +40071,7 @@
 "skill": 186,
 "profession": "Mining",
 "tier": "Mining",
+"description": "Craft a Lodestone.",
 "item": 279960,
 "reagents": [
 {
@@ -39840,6 +40092,7 @@
 "skill": 186,
 "profession": "Mining",
 "tier": "Mining",
+"description": "Craft a Rock Garden.",
 "item": 279948,
 "reagents": [
 {
@@ -39865,6 +40118,7 @@
 "skill": 186,
 "profession": "Mining",
 "tier": "Mining",
+"description": "Craft a Molten Foundry.",
 "item": 279952,
 "reagents": [
 {
@@ -44985,6 +45239,7 @@
 "skill": 164,
 "profession": "Blacksmithing",
 "tier": "Blacksmithing",
+"description": "Creates two Iron Buckles that are used by other trade skills.",
 "item": 7071,
 "reagents": [
 {
@@ -53915,6 +54170,7 @@
 "skill": 164,
 "profession": "Blacksmithing",
 "tier": "Blacksmithing",
+"description": "Craft a Sharpening Wheel.",
 "item": 279944,
 "reagents": [
 {
@@ -53935,6 +54191,7 @@
 "skill": 164,
 "profession": "Blacksmithing",
 "tier": "Blacksmithing",
+"description": "Craft an Anvil.",
 "item": 279988,
 "reagents": [
 {
@@ -53960,6 +54217,7 @@
 "skill": 164,
 "profession": "Blacksmithing",
 "tier": "Blacksmithing",
+"description": "Craft a Master Forge.",
 "item": 279955,
 "reagents": [
 {
@@ -54800,6 +55058,7 @@
 "skill": 202,
 "profession": "Engineering",
 "tier": "Engineering",
+"description": "A Small Seaforium charge which is enough to blast open some doors.",
 "item": 4367,
 "reagents": [
 {
@@ -55040,6 +55299,7 @@
 "skill": 202,
 "profession": "Engineering",
 "tier": "Engineering",
+"description": "Build a Goblin Land Mine.",
 "item": 4395,
 "reagents": [
 {
@@ -55335,6 +55595,7 @@
 "skill": 202,
 "profession": "Engineering",
 "tier": "Engineering",
+"description": "Reloads an empty Goblin mortar.",
 "item": 10577,
 "reagents": [
 {
@@ -56695,6 +56956,7 @@
 "skill": 202,
 "profession": "Engineering",
 "tier": "Engineering",
+"description": "An improved scope that increases the damage done with your bow or gun.",
 "item": 4406,
 "reagents": [
 {
@@ -61020,6 +61282,7 @@
 "skill": 202,
 "profession": "Engineering",
 "tier": "Engineering",
+"description": "Augment your belt to give the following effect:\r\n\r\nTeleport forward 20 yds.\r\n\r\nThis enhancement is permanent and cannot be removed or replaced.",
 "reagents": [
 {
 "id": 238737,
@@ -61044,6 +61307,7 @@
 "skill": 202,
 "profession": "Engineering",
 "tier": "Engineering",
+"description": "Augment your belt to give the following effect:\r\n\r\nActivate a set of jets to increase your movement speed by up to 160%, for up to 8 sec.\r\n\r\nThis enhancement is permanent and cannot be removed or replaced.",
 "reagents": [
 {
 "id": 238737,
@@ -61068,6 +61332,7 @@
 "skill": 202,
 "profession": "Engineering",
 "tier": "Engineering",
+"description": "Augment your belt to give the following effect:\r\n\r\nDisrupt a magnetic field between you and your nearby enemy target, knocking you both away.\r\n\r\nCan only affect targets up to 2 levels higher than you. Some targets cannot be displaced. Targets can only be affected by this effect once every 2 min.\r\n\r\nThis enhancement is permanent and cannot be removed or replaced.",
 "reagents": [
 {
 "id": 238737,
@@ -61157,6 +61422,7 @@
 "skill": 202,
 "profession": "Engineering",
 "tier": "Engineering",
+"description": "Craft a Reagent Bot.",
 "item": 279950,
 "reagents": [
 {
@@ -61177,6 +61443,7 @@
 "skill": 202,
 "profession": "Engineering",
 "tier": "Engineering",
+"description": "Craft a Repair Bot.",
 "item": 279949,
 "reagents": [
 {
@@ -61202,6 +61469,7 @@
 "skill": 202,
 "profession": "Engineering",
 "tier": "Engineering",
+"description": "Craft an Anarchist's Workbench.",
 "item": 279989,
 "reagents": [
 {
@@ -61297,6 +61565,7 @@
 "skill": 356,
 "profession": "Fishing",
 "tier": "Fishing",
+"description": "Craft a Fish Bowl.",
 "item": 279967,
 "reagents": [
 {
@@ -61317,6 +61586,7 @@
 "skill": 356,
 "profession": "Fishing",
 "tier": "Fishing",
+"description": "Craft a Fishing Rack.",
 "item": 279965,
 "reagents": [
 {
@@ -61342,6 +61612,7 @@
 "skill": 356,
 "profession": "Fishing",
 "tier": "Fishing",
+"description": "Craft a Fishing Hut.",
 "item": 279966,
 "reagents": [
 {
@@ -61922,7 +62193,7 @@
 {
 "id": 8845,
 "name": "Ghost Mushroom",
-"count": 3
+"count": 2
 },
 {
 "id": 8925,
@@ -62067,7 +62338,7 @@
 {
 "id": 13463,
 "name": "Dreamfoil",
-"count": 3
+"count": 2
 },
 {
 "id": 13465,
@@ -62197,7 +62468,7 @@
 {
 "id": 8846,
 "name": "Gromsblood",
-"count": 2
+"count": 1
 },
 {
 "id": 3372,
@@ -62262,7 +62533,7 @@
 {
 "id": 8846,
 "name": "Gromsblood",
-"count": 2
+"count": 1
 },
 {
 "id": 8925,
@@ -62287,7 +62558,7 @@
 {
 "id": 8838,
 "name": "Sungrass",
-"count": 4
+"count": 2
 },
 {
 "id": 8925,
@@ -62382,7 +62653,7 @@
 {
 "id": 8836,
 "name": "Arthas' Tears",
-"count": 3
+"count": 2
 },
 {
 "id": 8831,
@@ -62427,7 +62698,7 @@
 {
 "id": 8838,
 "name": "Sungrass",
-"count": 4
+"count": 3
 },
 {
 "id": 8925,
@@ -62452,7 +62723,7 @@
 {
 "id": 13463,
 "name": "Dreamfoil",
-"count": 2
+"count": 1
 },
 {
 "id": 8925,
@@ -62472,7 +62743,7 @@
 {
 "id": 13463,
 "name": "Dreamfoil",
-"count": 4
+"count": 3
 },
 {
 "id": 13465,
@@ -62480,8 +62751,8 @@
 "count": 2
 },
 {
-"id": 18256,
-"name": "Imbued Vial",
+"id": 8925,
+"name": "Crystal Vial",
 "count": 1
 }
 ]
@@ -62497,7 +62768,7 @@
 {
 "id": 13463,
 "name": "Dreamfoil",
-"count": 4
+"count": 3
 },
 {
 "id": 13464,
@@ -62505,8 +62776,8 @@
 "count": 2
 },
 {
-"id": 18256,
-"name": "Imbued Vial",
+"id": 8925,
+"name": "Crystal Vial",
 "count": 1
 }
 ]
@@ -62562,12 +62833,12 @@
 {
 "id": 8839,
 "name": "Blindweed",
-"count": 3
+"count": 2
 },
 {
 "id": 8836,
 "name": "Arthas' Tears",
-"count": 2
+"count": 1
 },
 {
 "id": 8925,
@@ -62607,12 +62878,12 @@
 {
 "id": 13464,
 "name": "Golden Sansam",
-"count": 4
+"count": 3
 },
 {
 "id": 8838,
 "name": "Sungrass",
-"count": 2
+"count": 1
 },
 {
 "id": 8925,
@@ -62707,7 +62978,7 @@
 {
 "id": 8836,
 "name": "Arthas' Tears",
-"count": 3
+"count": 2
 },
 {
 "id": 8831,
@@ -62732,7 +63003,7 @@
 {
 "id": 13463,
 "name": "Dreamfoil",
-"count": 3
+"count": 2
 },
 {
 "id": 8846,
@@ -62782,7 +63053,7 @@
 {
 "id": 8846,
 "name": "Gromsblood",
-"count": 3
+"count": 2
 },
 {
 "id": 8845,
@@ -62807,7 +63078,7 @@
 {
 "id": 8846,
 "name": "Gromsblood",
-"count": 3
+"count": 2
 },
 {
 "id": 8839,
@@ -63067,12 +63338,12 @@
 {
 "id": 8838,
 "name": "Sungrass",
-"count": 2
+"count": 1
 },
 {
 "id": 8839,
 "name": "Blindweed",
-"count": 2
+"count": 1
 },
 {
 "id": 8925,
@@ -63092,12 +63363,12 @@
 {
 "id": 13463,
 "name": "Dreamfoil",
-"count": 3
+"count": 2
 },
 {
 "id": 13467,
 "name": "Icecap",
-"count": 2
+"count": 1
 },
 {
 "id": 8925,
@@ -63722,7 +63993,7 @@
 {
 "id": 8846,
 "name": "Gromsblood",
-"count": 3
+"count": 2
 },
 {
 "id": 8925,
@@ -64130,8 +64401,8 @@
 "count": 1
 },
 {
-"id": 18256,
-"name": "Imbued Vial",
+"id": 8925,
+"name": "Crystal Vial",
 "count": 1
 }
 ]
@@ -64272,7 +64543,7 @@
 {
 "id": 13466,
 "name": "Plaguebloom",
-"count": 3
+"count": 2
 },
 {
 "id": 8839,
@@ -64280,8 +64551,8 @@
 "count": 2
 },
 {
-"id": 18256,
-"name": "Imbued Vial",
+"id": 8925,
+"name": "Crystal Vial",
 "count": 1
 }
 ]
@@ -64422,7 +64693,7 @@
 {
 "id": 13463,
 "name": "Dreamfoil",
-"count": 3
+"count": 2
 },
 {
 "id": 8838,
@@ -64430,8 +64701,8 @@
 "count": 1
 },
 {
-"id": 18256,
-"name": "Imbued Vial",
+"id": 8925,
+"name": "Crystal Vial",
 "count": 1
 }
 ]
@@ -64987,6 +65258,7 @@
 "skill": 171,
 "profession": "Alchemy",
 "tier": "Alchemy",
+"description": "Transmutes a Scale of Onyxia into a Refined Scale of Onyxia.",
 "item": 17967,
 "reagents": [
 {
@@ -65187,6 +65459,7 @@
 "skill": 171,
 "profession": "Alchemy",
 "tier": "Alchemy",
+"description": "Transmute a bar of Iron into a bar of Gold.\r\n\r\nThis lesser transmutation may only be performed once per hour.",
 "item": 3577,
 "reagents": [
 {
@@ -65202,6 +65475,7 @@
 "skill": 171,
 "profession": "Alchemy",
 "tier": "Alchemy",
+"description": "Transmute a bar of Mithril into a bar of Truesilver.\r\n\r\nThis lesser transmutation may only be performed once per hour.",
 "item": 6037,
 "reagents": [
 {
@@ -65217,6 +65491,7 @@
 "skill": 171,
 "profession": "Alchemy",
 "tier": "Alchemy",
+"description": "Transmutes Essence of Air into Essence of Fire.",
 "item": 7078,
 "reagents": [
 {
@@ -65232,6 +65507,7 @@
 "skill": 171,
 "profession": "Alchemy",
 "tier": "Alchemy",
+"description": "Transmutes Essence of Earth into Essence of Water.",
 "item": 7080,
 "reagents": [
 {
@@ -65247,6 +65523,7 @@
 "skill": 171,
 "profession": "Alchemy",
 "tier": "Alchemy",
+"description": "Transmutes Essence of Earth into Living Essence.",
 "item": 12803,
 "reagents": [
 {
@@ -65262,6 +65539,7 @@
 "skill": 171,
 "profession": "Alchemy",
 "tier": "Alchemy",
+"description": "Transmutes Essence of Fire into Essence of Earth.",
 "item": 7076,
 "reagents": [
 {
@@ -65277,6 +65555,7 @@
 "skill": 171,
 "profession": "Alchemy",
 "tier": "Alchemy",
+"description": "Purifies Essence of Undeath, transmuting it into Essence of Water.",
 "item": 7080,
 "reagents": [
 {
@@ -65292,6 +65571,7 @@
 "skill": 171,
 "profession": "Alchemy",
 "tier": "Alchemy",
+"description": "Transmutes Essence of Water into Essence of Air.",
 "item": 7082,
 "reagents": [
 {
@@ -65307,6 +65587,7 @@
 "skill": 171,
 "profession": "Alchemy",
 "tier": "Alchemy",
+"description": "Taints Essence of Water, transmuting it into Essence of Undeath.",
 "item": 12808,
 "reagents": [
 {
@@ -65322,6 +65603,7 @@
 "skill": 171,
 "profession": "Alchemy",
 "tier": "Alchemy",
+"description": "Transmutes Living Essence into Essence of Earth.",
 "item": 7076,
 "reagents": [
 {
@@ -65337,6 +65619,7 @@
 "skill": 171,
 "profession": "Alchemy",
 "tier": "Alchemy",
+"description": "Transmutes a Heart of Fire into 3 Elemental Fires.",
 "item": 7068,
 "reagents": [
 {
@@ -65352,6 +65635,7 @@
 "skill": 171,
 "profession": "Alchemy",
 "tier": "Alchemy",
+"description": "Transmutes a bar of Thorium and an Arcane Crystal into an Arcanite Bar.",
 "item": 12360,
 "reagents": [
 {
@@ -65372,6 +65656,7 @@
 "skill": 171,
 "profession": "Alchemy",
 "tier": "Alchemy",
+"description": "Transmutes a bar of Heavy Thorium and a Fel Crystal into a Legionite Bar.",
 "item": 251290,
 "reagents": [
 {
@@ -65427,12 +65712,12 @@
 {
 "id": 8846,
 "name": "Gromsblood",
-"count": 30
+"count": 20
 },
 {
 "id": 13423,
 "name": "Stonescale Oil",
-"count": 10
+"count": 6
 },
 {
 "id": 13468,
@@ -65457,12 +65742,12 @@
 {
 "id": 13463,
 "name": "Dreamfoil",
-"count": 30
+"count": 20
 },
 {
 "id": 13467,
 "name": "Icecap",
-"count": 10
+"count": 6
 },
 {
 "id": 13468,
@@ -65487,12 +65772,12 @@
 {
 "id": 13463,
 "name": "Dreamfoil",
-"count": 30
+"count": 20
 },
 {
 "id": 13465,
 "name": "Mountain Silversage",
-"count": 10
+"count": 6
 },
 {
 "id": 13468,
@@ -65517,12 +65802,12 @@
 {
 "id": 13467,
 "name": "Icecap",
-"count": 30
+"count": 20
 },
 {
 "id": 13465,
 "name": "Mountain Silversage",
-"count": 10
+"count": 6
 },
 {
 "id": 13468,
@@ -66082,6 +66367,7 @@
 "skill": 171,
 "profession": "Alchemy",
 "tier": "Alchemy",
+"description": "Craft a Mana Well.",
 "item": 279956,
 "reagents": [
 {
@@ -66102,6 +66388,7 @@
 "skill": 171,
 "profession": "Alchemy",
 "tier": "Alchemy",
+"description": "Craft a Fermenter.",
 "item": 279970,
 "reagents": [
 {
@@ -66127,6 +66414,7 @@
 "skill": 171,
 "profession": "Alchemy",
 "tier": "Alchemy",
+"description": "Craft an Alchemy Laboratory.",
 "item": 279990,
 "reagents": [
 {
@@ -66152,6 +66440,7 @@
 "skill": 182,
 "profession": "Herbalism",
 "tier": "Herbalism",
+"description": "Craft an Incense Candle.",
 "item": 279962,
 "reagents": [
 {
@@ -66172,6 +66461,7 @@
 "skill": 182,
 "profession": "Herbalism",
 "tier": "Herbalism",
+"description": "Craft a Greenhouse.",
 "item": 279964,
 "reagents": [
 {
@@ -66197,6 +66487,7 @@
 "skill": 182,
 "profession": "Herbalism",
 "tier": "Herbalism",
+"description": "Craft a Seed Hybridizer.",
 "item": 279947,
 "reagents": [
 {
@@ -66407,6 +66698,7 @@
 "skill": 129,
 "profession": "First Aid",
 "tier": "First Aid",
+"description": "Creates 3 Vials of Anti-Venom.",
 "item": 6452,
 "reagents": [
 {
@@ -66422,6 +66714,7 @@
 "skill": 129,
 "profession": "First Aid",
 "tier": "First Aid",
+"description": "Creates 3 Vials of Strong Anti-Venom.",
 "item": 6453,
 "reagents": [
 {
@@ -66437,6 +66730,7 @@
 "skill": 129,
 "profession": "First Aid",
 "tier": "First Aid",
+"description": "Creates a Vial of Powerful Anti-Venom.",
 "item": 19440,
 "reagents": [
 {
@@ -66452,6 +66746,7 @@
 "skill": 129,
 "profession": "First Aid",
 "tier": "First Aid",
+"description": "Creates a Surgical Tourniquet.",
 "item": 255722,
 "reagents": [
 {
@@ -66477,6 +66772,7 @@
 "skill": 129,
 "profession": "First Aid",
 "tier": "First Aid",
+"description": "Creates a Leather Tourniquet.",
 "item": 255721,
 "reagents": [
 {
@@ -66497,6 +66793,7 @@
 "skill": 129,
 "profession": "First Aid",
 "tier": "First Aid",
+"description": "Creates a Woolen Tourniquet.",
 "item": 255720,
 "reagents": [
 {
@@ -66632,6 +66929,7 @@
 "skill": 129,
 "profession": "First Aid",
 "tier": "First Aid",
+"description": "Craft a First Aid Kit.",
 "item": 279968,
 "reagents": [
 {
@@ -66652,6 +66950,7 @@
 "skill": 129,
 "profession": "First Aid",
 "tier": "First Aid",
+"description": "Craft a Toxin Study.",
 "item": 279940,
 "reagents": [
 {
@@ -66677,6 +66976,7 @@
 "skill": 129,
 "profession": "First Aid",
 "tier": "First Aid",
+"description": "Craft a Plague Doctor's Laboratory.",
 "item": 279951,
 "reagents": [
 {
@@ -66852,6 +67152,7 @@
 "skill": 2933,
 "profession": "Test Profession [DNT]",
 "tier": "Test Profession [DNT]",
+"description": "Allows the miner to smelt a chunk of copper ore into a copper bar. Smelting copper requires a forge.",
 "item": 2840,
 "reagents": [
 {

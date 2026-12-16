@@ -152,6 +152,7 @@ class BuildSourcesTest(unittest.TestCase):
                            {"id": 80, "name": "Bolt of Silk", "skill": 197, "profession": "Tailoring", "item": 300,
                             "reagents": [{"id": 301, "name": "Silk Cloth", "count": 2}]},
                            {"id": 81, "name": "Enchant Bracer - Silk", "skill": 333, "profession": "Enchanting",
+                            "description": "Permanently enchant bracers to\n increase Stamina by 1.",
                             "reagents": [{"id": 301, "name": "Silk Cloth", "count": 1}]},
                            {"id": 82, "name": "Silk Hat", "skill": 197, "profession": "Tailoring", "item": 4000,
                             "reagents": [{"id": 999001, "name": "Forever Thread", "count": 1}]}]}
@@ -191,7 +192,8 @@ class BuildSourcesTest(unittest.TestCase):
         # starter recipe making 2 per craft
         self.assertEqual(self.recipe("R[602]="), 'R[602]={n="Bolt of Silk",p=197,c=300,r={301,2},s=1,cc=2,st=1,ic={7,0}}')
         # taught by a quest, no crafted item
-        self.assertEqual(self.recipe("R[701]="), 'R[701]={n="Enchant Bracer - Silk",p=333,r={301,1},q={8}}')
+        self.assertEqual(self.recipe("R[701]="), 'R[701]={n="Enchant Bracer - Silk",p=333,d="Permanently enchant bracers to increase Stamina by 1.",'
+                         'r={301,1},q={8}}')
         # not in Classic-DB: new on Forever
         self.assertEqual(self.recipe("R[-82]="), 'R[-82]={n="Silk Hat",p=197,c=4000,r={999001,1},new=1,ic={4,1}}')
         self.assertIn("ns.RecipeTrainers = {[1]={14}}", self.recipes)

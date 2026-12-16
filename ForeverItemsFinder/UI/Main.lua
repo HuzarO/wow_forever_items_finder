@@ -121,6 +121,11 @@ function ns.Toggle()
   frame:SetShown(not frame:IsShown())
 end
 
+function ns.ShowMain()
+  Ensure()
+  frame:Show()
+end
+
 local loader = CreateFrame("Frame")
 loader:RegisterEvent("ADDON_LOADED")
 loader:SetScript("OnEvent", function(self, _, name)
