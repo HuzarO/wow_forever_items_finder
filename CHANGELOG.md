@@ -2,6 +2,8 @@
 
 ## v1.2.0 (not released yet)
 
+The Search tab now finds every item in the game, not only armor and weapons. Potions, food, bags, reagents, trade goods, recipes and tomes, quest items, keys, ammo and junk all show up when you type a name, with a new Category filter at the top of the sidebar to narrow the list down. The detail panel shows what a consumable does and whether an item starts a quest. Items added by Forever that the addon's data does not list yet are picked up as soon as you see them in a tooltip or in loot, and remembered for next time.
+
 Enchants now show what they do. Picking a recipe like Enchant Weapon - Insight in the Recipes tab shows its effect, the tooltip includes it, and searching for a stat such as intellect finds the enchants that give it. Recipes added by Forever that the data does not describe yet are read from your profession window the first time you open it.
 
 Any recipe can now be tracked, including the ones only a trainer teaches. Track adds the recipe itself to the tracker with the closest place to learn it pinned on the map, and it shows as learned once you know it. Before, the button only worked for recipes that come from a recipe item.

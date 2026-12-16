@@ -61,6 +61,17 @@ local function BuildText(entry)
     add(" ")
     for _, l in ipairs(item.fx) do add("|cff1eff00" .. l .. "|r") end
   end
+  if not item.sl then
+    -- non-gear: what it does comes from the game's own tooltip
+    local use, flavor = item.use, nil
+    if ns.ItemCache and ns.ItemCache.UseText then
+      local ok, u, f = pcall(ns.ItemCache.UseText, entry.id)
+      if ok then use, flavor = u or use, f end
+    end
+    if item.qs then add("|cffffd100This item begins a quest|r") end
+    if use then add("|cff1eff00" .. use .. "|r") end
+    if flavor then add("|cffffd100" .. flavor .. "|r") end
+  end
   if entry.score then
     add(" ")
     add(string.format("|cffffd100Spec score: %.1f|r", entry.score))

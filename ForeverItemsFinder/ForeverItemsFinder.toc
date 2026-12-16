@@ -1,6 +1,6 @@
 ## Interface: 16001
 ## Title: Gearscout Forever
-## Notes: Find any armor or weapon on WoW: Forever, the best gear for your spec and where it drops. /fif
+## Notes: Find any item on WoW: Forever, the best gear for your spec and where it drops. /fif
 ## Author: HuzarO
 ## Version: @project-version@
 ## SavedVariables: ForeverItemsFinderDB
@@ -17,6 +17,7 @@ Libs\LibDBIcon-1.0\LibDBIcon-1.0.lua
 Core.lua
 UIHooks.lua
 Data\Items.lua
+Data\OtherItems.lua
 Data\Sources.lua
 Data\Recipes.lua
 Classes.lua

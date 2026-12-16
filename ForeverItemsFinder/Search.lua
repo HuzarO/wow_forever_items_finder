@@ -91,9 +91,40 @@ function ns.ParseQuery(text)
   return q
 end
 
+--- Category key of any item (weapon, armor, consumable, quest, ...).
+function ns.ItemCategory(item)
+  return ns.CATEGORY_OF_CLASS[item.c] or "misc"
+end
+
+function ns.IsGear(item) return item.c == 2 or item.c == 4 end
+
 function ns.ItemTypeName(item)
   if item.c == 2 then return ns.WEAPON_TYPES[item.sc] or "misc" end
-  return ns.ARMOR_TYPES[item.sc] or "misc"
+  if item.c == 4 then return ns.ARMOR_TYPES[item.sc] or "misc" end
+  return ns.ItemCategory(item)
+end
+
+--- Look up any item by id: gear first, then everything else.
+function ns.GetItem(id)
+  return (ns.Items and ns.Items[id]) or (ns.OtherItems and ns.OtherItems[id]) or nil
+end
+
+-- Classic-DB lists vanilla items Forever may have removed. In game ns.ItemKnown (set by
+-- ItemCache.lua) asks the client; without it (tests) every listed item counts as known.
+local function known(id, item)
+  if item.src == "client" or not ns.ItemKnown then return true end
+  local k = item._known
+  if k == nil then k = ns.ItemKnown(id) and true or false; item._known = k end
+  return k
+end
+
+--- Call fn(id, item) for every searchable item: gear, then the rest (never twice).
+function ns.EachItem(fn)
+  local gear = ns.Items or {}
+  for id, item in pairs(gear) do fn(id, item) end
+  for id, item in pairs(ns.OtherItems or {}) do
+    if gear[id] == nil and known(id, item) then fn(id, item) end
+  end
 end
 
 --- Can a class at a level equip this item? classId/level may be nil (= ignore).
@@ -155,6 +186,7 @@ local function matches(item, q)
     if not ok then return false end
   end
   if q.qualitySet and not q.qualitySet[item.q or 1] then return false end
+  if q.catSet and not q.catSet[ns.ItemCategory(item)] then return false end
   for _, n in ipairs(q.nums) do
     if not n.cmp(item[n.field] or 0, n.value) then return false end
   end
@@ -162,7 +194,7 @@ local function matches(item, q)
     if not f.cmp(ns.StatValue(item, f.key), f.value) then return false end
   end
   if #q.fx > 0 then
-    local text = lower(table.concat(item.fx or {}, " "))
+    local text = lower(table.concat(item.fx or {}, " ") .. " " .. (item.use or ""))
     for _, w in ipairs(q.fx) do
       if not find(text, w, 1, true) then return false end
     end
@@ -176,11 +208,11 @@ function ns.Search(text, opts)
   local q = ns.ParseQuery(text)
   local classId = q.class or opts.classId
   local out = {}
-  for id, item in pairs(ns.Items or {}) do
+  ns.EachItem(function(id, item)
     if matches(item, q) and ns.CanUse(item, classId, opts.level) then
       out[#out + 1] = { id = id, item = item }
     end
-  end
+  end)
   local sortKey = q.sort
   table.sort(out, function(a, b)
     local va, vb
@@ -291,6 +323,7 @@ function ns.FilterSearch(f)
   q.slotSet = ns.SlotSetForGroups(f.slots)
   q.armorSet, q.weaponSet = nonEmpty(f.armor), nonEmpty(f.weapon)
   q.qualitySet = nonEmpty(f.quality)
+  q.catSet = nonEmpty(f.category)
   if f.lvlMin then table.insert(q.nums, { field = "rl", cmp = CMP[">="], value = f.lvlMin }) end
   if f.lvlMax then table.insert(q.nums, { field = "rl", cmp = CMP["<="], value = f.lvlMax }) end
   if f.ilvlMin then table.insert(q.nums, { field = "il", cmp = CMP[">="], value = f.ilvlMin }) end
@@ -317,13 +350,13 @@ function ns.FilterSearch(f)
   if sortKey == "name" and asc == nil then asc = true end
 
   local out = {}
-  for id, item in pairs(ns.Items or {}) do
+  ns.EachItem(function(id, item)
     if matches(item, q) and ns.CanUse(item, classId, f.usableLevel) then
       local r = { id = id, item = item }
       if spec then r.score = ns.Score(item, spec.w) end
       out[#out + 1] = r
     end
-  end
+  end)
   table.sort(out, function(a, b)
     if sortKey == "name" then
       local na, nb = a.item.n or "", b.item.n or ""

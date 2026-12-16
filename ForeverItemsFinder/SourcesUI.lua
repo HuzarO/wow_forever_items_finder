@@ -119,7 +119,7 @@ function ns.ShowSourcesWindow(itemId)
   if not itemId then return end
   if not win then createWindow() end
   win.itemId = itemId
-  local item = ns.Items and ns.Items[itemId]
+  local item = ns.GetItem and ns.GetItem(itemId)
   win.icon:SetTexture(itemIcon(itemId))
   win.itemName:SetText("|cff" .. ((item and ns.QUALITY_COLORS[item.q or 1]) or "ffffff") .. ns.SourceItemName(itemId) .. "|r")
   win.track:SetText(ns.IsTracked(itemId) and "Untrack" or "Track")

@@ -1,6 +1,6 @@
 # Gearscout Forever
 
-Gearscout Forever is an item finder for WoW: Forever. Type part of a name or the stats you want, and it lists every matching armor piece and weapon in the game, including the new items Forever added.
+Gearscout Forever is an item finder for WoW: Forever. Type part of a name or the stats you want, and it lists every matching item in the game: armor and weapons, but also potions, bags, reagents, recipes, quest items and keys, including the new items Forever added.
 
 Say you are a priest at level 42 and want a better helm with shadow damage. Open Gearscout Forever with /fif, pick Head, set a minimum for shadow damage and you get the list sorted by what suits your spec. Click an item and you see its stats, who drops it, how often, and whether a vendor or a quest gives it instead.
 

@@ -4,7 +4,8 @@ Nazwa wyświetlana w grze i na CurseForge to **Gearscout Forever** (wcześniej F
 plik TOC i SavedVariables nadal nazywają się `ForeverItemsFinder`, żeby zapisane dane i ustawienia zostały.
 
 Addon do **World of Warcraft: Forever** (klient 1.60, `## Interface: 16001`), który przeszukuje
-zbroje i bronie po nazwie i statystykach oraz dobiera najlepszy gear dla klasy, specu i poziomu.
+wszystkie przedmioty w grze (gear po nazwie i statystykach, a także mikstury, torby, materiały, receptury,
+przedmioty questowe, klucze i resztę) oraz dobiera najlepszy gear dla klasy, specu i poziomu.
 
 Gra nie pozwala addonom łączyć się z internetem, dlatego baza przedmiotów jest pobierana
 z Blizzard Game Data API skryptem w Pythonie i zapisywana jako tabela Lua w addonie.
@@ -41,6 +42,20 @@ albo namespace wprost: `--namespace static-1.60.1_70399-forever-eu`.
 Znany problem: gracze zgłaszają, że część przedmiotów z Forever zwraca 404 w API
 ([wątek na forum](https://us.forums.blizzard.com/en/blizzard/t/wow-forever-about-half-of-equipped-items-404-on-item-api/60802)).
 Takich przedmiotów nie będzie w bazie, dopóki Blizzard tego nie poprawi. Skrypt wypisuje, ile ich było.
+
+### Pozostałe przedmioty (nie gear)
+
+API zwraca tu tylko zbroje i bronie, więc reszta przedmiotów (mikstury, torby, materiały, receptury, przedmioty
+questowe, klucze, amunicja, śmieci) pochodzi z tabeli `item_template` z CMaNGOS Classic-DB:
+
+```bash
+python3 tools/build_other_items.py --classicdb ../classic-db/Full_DB/ClassicDB_1_12_1_z2815.sql.gz
+# -> ForeverItemsFinder/Data/OtherItems.lua
+```
+
+W grze addon ukrywa przedmioty z Classic-DB, których klient Forever nie zna, a nowe przedmioty z Forever
+dopisuje sam (ItemCache.lua): każdy przedmiot, który zobaczysz w tooltipie albo w lootcie, a którego nie ma
+w danych, jest czytany z klienta i zapamiętywany.
 
 ## 2. Instalacja addonu
 
@@ -219,13 +234,15 @@ ForeverItemsFinder/      addon (Lua 5.1)
   ItemCache.lua          przedmioty spoza Web API, czytane z klienta gry
   SourcesUI.lua          okno źródeł, tooltipy, Alt-klik, komendy /fif where|track, przyciski w wynikach
   Recipes.lua            receptury: kategorie, skąd się ich nauczyć, filtry, znane receptury i trenerzy z gry
-  Data/Items.lua         generowana baza przedmiotów
+  Data/Items.lua         generowana baza przedmiotów (gear)
+  Data/OtherItems.lua    generowana baza pozostałych przedmiotów (Classic-DB)
   Data/Sources.lua       generowana baza źródeł
   Data/Recipes.lua       generowana baza receptur
 tools/
   fetch_items.py         pobieranie z Blizzard API (OAuth client credentials)
   normalize.py, stats.py zamiana odpowiedzi API na płaskie statystyki (też z opisów "Equip: ...")
   build_lua.py           data/items.json -> Data/Items.lua
+  build_other_items.py   Classic-DB -> Data/OtherItems.lua (wszystko poza gearem)
   fetch_sources.py       receptury (i Encounter Journal, pusty na Forever) z Blizzard API
   classicdb.py, build_sources.py  Classic-DB + API -> Data/Sources.lua
   recipes.py             łączenie receptur z API z Classic-DB (dla --recipes-out)

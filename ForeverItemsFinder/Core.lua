@@ -62,3 +62,44 @@ ns.CLASS_ALIASES = {
   warrior = 1, paladin = 2, hunter = 3, rogue = 4, priest = 5, shaman = 7, mage = 8, warlock = 9, druid = 11,
 }
 
+
+-- Item categories (item_class ids) for the "Category" filter and "type:" in the search box.
+-- Gear lives in ns.Items; everything else in ns.OtherItems (Data/OtherItems.lua and the client).
+ns.CATEGORIES = {
+  { key = "weapon", text = "Weapons", classes = { 2 } },
+  { key = "armor", text = "Armor", classes = { 4 } },
+  { key = "consumable", text = "Consumables", classes = { 0 } },
+  { key = "container", text = "Bags", classes = { 1 } },
+  { key = "reagent", text = "Reagents", classes = { 5 } },
+  { key = "tradegoods", text = "Trade goods", classes = { 7 } },
+  { key = "recipe", text = "Recipes and tomes", classes = { 9 } },
+  { key = "projectile", text = "Ammo", classes = { 6 } },
+  { key = "quiver", text = "Quivers and pouches", classes = { 11 } },
+  { key = "gem", text = "Gems", classes = { 3 } },
+  { key = "quest", text = "Quest items", classes = { 12 } },
+  { key = "key", text = "Keys", classes = { 13 } },
+  { key = "misc", text = "Miscellaneous", classes = { 15 } },
+}
+ns.CATEGORY_OF_CLASS = {}
+for _, cat in ipairs(ns.CATEGORIES) do
+  for _, c in ipairs(cat.classes) do ns.CATEGORY_OF_CLASS[c] = cat.key end
+end
+
+-- Fallback names for item subclasses of the non-gear classes; the game's own names
+-- (C_Item.GetItemSubClassInfo) are used when the client offers them.
+ns.SUBCLASS_NAMES = {
+  [0] = { [0] = "Consumable", "Potion", "Elixir", "Flask", "Scroll", "Food & Drink", "Item Enhancement",
+          "Bandage", "Other" },
+  [1] = { [0] = "Bag", "Soul Bag", "Herb Bag", "Enchanting Bag", "Engineering Bag" },
+  [3] = { [0] = "Gem" },
+  [5] = { [0] = "Reagent" },
+  [6] = { [2] = "Arrow", [3] = "Bullet" },
+  [7] = { [0] = "Trade Goods", "Parts", "Explosives", "Devices", "Jewelcrafting", "Cloth", "Leather",
+          "Metal & Stone", "Cooking", "Herb", "Elemental", "Other", "Enchanting" },
+  [9] = { [0] = "Book", "Leatherworking", "Tailoring", "Engineering", "Blacksmithing", "Cooking",
+          "Alchemy", "First Aid", "Enchanting", "Fishing" },
+  [11] = { [2] = "Quiver", [3] = "Ammo Pouch" },
+  [12] = { [0] = "Quest" },
+  [13] = { [0] = "Key", "Lockpick" },
+  [15] = { [0] = "Junk", "Reagent", "Pet", "Holiday", "Other", "Mount" },
+}

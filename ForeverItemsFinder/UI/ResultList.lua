@@ -56,7 +56,27 @@ function IU.TypeName(item)
   return TYPE_NAMES[t] or t
 end
 
+--- Subclass name of a non-gear item, e.g. "Potion" or "Quest", from the game when it knows it.
+function IU.SubclassName(item)
+  local fn = C_Item and C_Item.GetItemSubClassInfo or GetItemSubClassInfo
+  if fn and item.c then
+    local ok, name = pcall(fn, item.c, item.sc or 0)
+    if ok and type(name) == "string" and name ~= "" then return name end
+  end
+  local names = ns.SUBCLASS_NAMES[item.c]
+  return names and names[item.sc or 0] or nil
+end
+
+local CATEGORY_TEXT = {}
+for _, c in ipairs(ns.CATEGORIES) do CATEGORY_TEXT[c.key] = c.text end
+
 function IU.SlotText(item)
+  if not item.sl then
+    local cat = CATEGORY_TEXT[ns.ItemCategory(item)] or "Item"
+    local sub = IU.SubclassName(item)
+    if not sub or sub == cat then return cat end
+    return cat .. " / " .. sub
+  end
   local t = IU.TypeName(item)
   local slot = IU.SlotName(item)
   if not t or t == slot then return slot end
