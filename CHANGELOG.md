@@ -1,6 +1,6 @@
 # Gearscout Forever
 
-## v1.2.0 (not released yet)
+## v1.2.0
 
 The Search tab now finds every item in the game, not only armor and weapons. Potions, food, bags, reagents, trade goods, recipes and tomes, quest items, keys, ammo and junk all show up when you type a name, with a new Category filter at the top of the sidebar to narrow the list down. The detail panel shows what a consumable does and whether an item starts a quest. Items added by Forever that the addon's data does not list yet are picked up as soon as you see them in a tooltip or in loot, and remembered for next time.
 
