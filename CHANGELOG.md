@@ -1,5 +1,13 @@
 # Gearscout Forever
 
+## v1.2.0 (not released yet)
+
+Enchants now show what they do. Picking a recipe like Enchant Weapon - Insight in the Recipes tab shows its effect, the tooltip includes it, and searching for a stat such as intellect finds the enchants that give it. Recipes added by Forever that the data does not describe yet are read from your profession window the first time you open it.
+
+Any recipe can now be tracked, including the ones only a trainer teaches. Track adds the recipe itself to the tracker with the closest place to learn it pinned on the map, and it shows as learned once you know it. Before, the button only worked for recipes that come from a recipe item.
+
+Updated data after the WoW: Forever hotfixes of December 10 and 11: 26 Alchemy recipes need fewer reagents, for example Flask of the Titans now takes 20 Gromsblood and 6 Stonescale Oil, and several elixirs use a Crystal Vial instead of an Imbued Vial. The December 14 and 15 hotfixes are in too: 284 Premier PvP items have a higher item level and new stats, and 4 Warden's Signet rings changed. Items the addon reads from the game client, like most new raid loot, are read again after every data update, so the improved raid gear shows its new stats. Drop chances come from more player submissions to Forever Drop Tables, and boss loot is updated from Dungeon Crawler Forever.
+
 ## v1.1.0
 
 New Recipes tab with all 2494 profession recipes on WoW: Forever, sorted by profession and category. Each recipe shows its reagents and how many you carry, the skill it needs, tools and crafting station, and where to learn it: the closest trainers of your faction with their price, the recipe item with its vendors and drop chances, or the quest that teaches it. Every source has a map pin and a waypoint, and the recipe item can be tracked like any other item. /fif recipes opens the tab.

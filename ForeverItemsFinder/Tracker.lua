@@ -1,5 +1,6 @@
 -- Track items like quests: a small movable list with each item's best source,
 -- how many you already have, pins on the world map and a waypoint on click.
+-- Recipes can be tracked too (key "r<recipeKey>"): the line shows where to learn it.
 local addonName, ns = ...
 
 local Tracker = {}
@@ -12,14 +13,28 @@ local lines = {}
 local function db()
   ForeverItemsFinderDB = ForeverItemsFinderDB or {}
   local d = ForeverItemsFinderDB
-  d.tracked = d.tracked or {}       -- [itemId] = order number
+  d.tracked = d.tracked or {}       -- [itemId] or ["r<recipeKey>"] = order number
   d.trackerPos = d.trackerPos or nil
   return d
 end
 
 local function say(msg) print("|cff33ff99Gearscout Forever|r: " .. msg) end
 
+-- Recipe key of a tracker entry, or nil for an item.
+local function recipeKey(id)
+  if type(id) == "string" then return tonumber(string.match(id, "^r(%-?%d+)$")) end
+end
+function Tracker.RecipeId(key) return "r" .. tostring(key) end
+function ns.IsRecipeTracked(key) return db().tracked[Tracker.RecipeId(key)] ~= nil end
+
+local function recipe(id)
+  local key = recipeKey(id)
+  return key, key and ns.RecipeDB and ns.RecipeDB.Get(key)
+end
+
 local function itemTitle(id)
+  local key, r = recipe(id)
+  if key then return "|cffffd100Recipe: " .. (r and r.n or ("#" .. key)) .. "|r" end
   local it = ns.Items and ns.Items[id]
   local name = it and it.n or ns.SourceItemName(id)
   local color = it and ns.QUALITY_COLORS and ns.QUALITY_COLORS[it.q or 1] or "ffffff"
@@ -27,6 +42,7 @@ local function itemTitle(id)
 end
 
 local function countOwned(id)
+  if type(id) ~= "number" then return 0 end
   if C_Item and C_Item.GetItemCount then return C_Item.GetItemCount(id, true) or 0 end
   if GetItemCount then return GetItemCount(id, true) or 0 end
   return 0
@@ -41,18 +57,35 @@ function Tracker.List()
   return t
 end
 
+local function sourcesOf(id)
+  local key, r = recipe(id)
+  if key then
+    if not r or ns.RecipeDB.IsKnown(key) then return {} end
+    return ns.RecipeDB.HowToLearn(key)
+  end
+  return ns.GetSources(id)
+end
+
+local function iconOf(id)
+  local key, r = recipe(id)
+  if key then
+    if r and r.c and C_Item and C_Item.GetItemIconByID then return C_Item.GetItemIconByID(r.c) end
+    return r and ns.RecipeDB.PROF_ICONS and ns.RecipeDB.PROF_ICONS[r.p] or nil
+  end
+  return (C_Item and C_Item.GetItemIconByID and C_Item.GetItemIconByID(id)) or nil
+end
+
 local function updatePins()
   if not ns.Map then return end
   local entries = {}
   for _, e in ipairs(Tracker.List()) do
-    for _, src in ipairs(ns.GetSources(e.id)) do
+    for _, src in ipairs(sourcesOf(e.id)) do
       local pts = ns.Map.SourcePoints(src)
       if #pts > 0 then
         for _, p in ipairs(pts) do
           if src.chance then p.label = p.label .. "  " .. ns.FormatChance(src.chance) end
         end
-        entries[#entries + 1] = { title = itemTitle(e.id), points = pts,
-          icon = (C_Item and C_Item.GetItemIconByID and C_Item.GetItemIconByID(e.id)) or nil }
+        entries[#entries + 1] = { title = itemTitle(e.id), points = pts, icon = iconOf(e.id) }
       end
     end
   end
@@ -60,7 +93,7 @@ local function updatePins()
 end
 
 local function bestSource(id)
-  local src = ns.GetSources(id)
+  local src = sourcesOf(id)
   -- prefer something with a location
   for _, s in ipairs(src) do if s.loc then return s, src end end
   return src[1], src
@@ -76,12 +109,16 @@ function Tracker.Refresh()
     if not e then
       line:Hide()
     else
+      local key = recipeKey(e.id)
+      local known = key and ns.RecipeDB and ns.RecipeDB.IsKnown(key)
       local have = countOwned(e.id)
       local s = bestSource(e.id)
       line.itemId, line.source = e.id, s
-      line.title:SetText((have > 0 and "|cff00ff00\226\156\147|r " or "") .. itemTitle(e.id))
+      line.title:SetText(((have > 0 or known) and "|cff00ff00\226\156\147|r " or "") .. itemTitle(e.id))
       local sub
-      if have > 0 then
+      if known then
+        sub = "|cff00ff00Learned|r"
+      elseif have > 0 then
         sub = "|cff00ff00Obtained (" .. have .. ")|r"
       elseif s then
         sub = s.text .. (s.chance and ("  " .. ns.FormatChance(s.chance)) or "")
@@ -105,8 +142,19 @@ end
 local function lineOnClick(self, button)
   local id = self.itemId
   if not id then return end
+  local key, r = recipe(id)
   if button == "RightButton" then
     Tracker.Untrack(id)
+  elseif key then
+    local s = self.source
+    local pts = (not IsAltKeyDown()) and s and ns.Map and ns.Map.SourcePoints(s) or {}
+    if #pts > 0 then
+      ns.Map.SetWaypoint(ns.Map.NearestPoint(pts), r and r.n or "?")
+      if ns.RecipesTab and ns.RecipesTab.ShowOnMap and r then ns.RecipesTab.ShowOnMap(r.n, sourcesOf(id), false) end
+    elseif ns.RecipesTab and ns.RecipesTab.Open then
+      if ns.ShowMain then ns.ShowMain() end
+      ns.RecipesTab.Open(key)
+    end
   elseif IsShiftKeyDown() then
     local link = select(2, (C_Item and C_Item.GetItemInfo or GetItemInfo)(id))
     if link then
@@ -173,10 +221,22 @@ local function create()
     line:SetScript("OnClick", lineOnClick)
     line:SetScript("OnEnter", function(self)
       GameTooltip:SetOwner(self, "ANCHOR_LEFT")
-      GameTooltip:SetHyperlink("item:" .. self.itemId)
-      GameTooltip:AddLine(" ")
-      GameTooltip:AddLine("Click: waypoint + map   Alt-click: all sources", 0.5, 0.8, 1)
-      GameTooltip:AddLine("Right-click: stop tracking   Shift-click: link", 0.5, 0.8, 1)
+      local key, r = recipe(self.itemId)
+      if key then
+        if r and r.c then GameTooltip:SetHyperlink("item:" .. r.c)
+        elseif key > 0 and GameTooltip.SetSpellByID then GameTooltip:SetSpellByID(key)
+        else GameTooltip:AddLine(r and r.n or "?") end
+        local effect = ns.RecipeDB and ns.RecipeDB.Effect and ns.RecipeDB.Effect(key)
+        if effect and not r.c then GameTooltip:AddLine(effect, 1, 1, 1, true) end
+        GameTooltip:AddLine(" ")
+        GameTooltip:AddLine("Click: waypoint + map   Alt-click: open the recipe", 0.5, 0.8, 1)
+        GameTooltip:AddLine("Right-click: stop tracking", 0.5, 0.8, 1)
+      else
+        GameTooltip:SetHyperlink("item:" .. self.itemId)
+        GameTooltip:AddLine(" ")
+        GameTooltip:AddLine("Click: waypoint + map   Alt-click: all sources", 0.5, 0.8, 1)
+        GameTooltip:AddLine("Right-click: stop tracking   Shift-click: link", 0.5, 0.8, 1)
+      end
       GameTooltip:Show()
     end)
     line:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -212,6 +272,8 @@ local ev = CreateFrame("Frame")
 ev:RegisterEvent("PLAYER_LOGIN")
 ev:RegisterEvent("BAG_UPDATE_DELAYED")
 ev:RegisterEvent("ZONE_CHANGED_NEW_AREA")
+pcall(ev.RegisterEvent, ev, "NEW_RECIPE_LEARNED")
+pcall(ev.RegisterEvent, ev, "TRADE_SKILL_SHOW")
 local owned = {}
 ev:SetScript("OnEvent", function(_, event)
   if event == "PLAYER_LOGIN" then

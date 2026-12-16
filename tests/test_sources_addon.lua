@@ -363,6 +363,12 @@ check("effect parser: spell power", ns.ItemCache.ParseEffect(
 check("effect parser: magical damage", ns.ItemCache.ParseEffect(
   "Equip: Increases damage done by magical spells and effects by up to 9.").spell_damage == 9)
 
+-- a data refresh of the addon (hotfixed stats, same client build) reads the client items again
+local oldGenerated = ns.DataInfo and ns.DataInfo.generated
+ns.DataInfo = ns.DataInfo or {}
+ns.DataInfo.generated = "2099-01-01"
+check("data refresh clears the client item cache", ns.ItemCache.Apply() == 0 and next(ForeverItemsFinderDB.itemCache.skip) == nil)
+ns.DataInfo.generated = oldGenerated
 print = print_
 print(string.format("%d/%d checks passed", count - failures, count))
 if failures > 0 then os.exit(1) end

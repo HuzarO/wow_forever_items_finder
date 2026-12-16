@@ -2,7 +2,7 @@
 "namespace": "static-forever-eu",
 "region": "eu",
 "locale": "en_US",
-"generated": "2026-12-10",
+"generated": "2026-12-16",
 "items": [
 {
 "id": 25,
@@ -1905,7 +1905,7 @@
 "stats": {},
 "bind": "ON_USE",
 "fx": [
-"Use: Hurls a fiery ball that causes 167 to 168 Fire damage and an additional 2 Fire damage over 4 sec. (30 Sec Cooldown)"
+"Use: Hurls a fiery ball that causes 173 to 142 Fire damage and an additional 2 Fire damage over 4 sec. (30 Sec Cooldown)"
 ]
 },
 {
@@ -29303,7 +29303,7 @@
 "stats": {},
 "bind": "ON_ACQUIRE",
 "fx": [
-"Use: Hurls a fiery ball that causes 170 to 169 Fire damage and an additional 2 Fire damage over 4 sec. (30 Sec Cooldown)"
+"Use: Hurls a fiery ball that causes 158 to 151 Fire damage and an additional 2 Fire damage over 4 sec. (30 Sec Cooldown)"
 ]
 },
 {
@@ -53497,7 +53497,7 @@
 ],
 "bind": "ON_ACQUIRE",
 "fx": [
-"Use: Infuses you with Arcane energy, causing your next Arcane Shot fired within 10 sec to detonate at the target. The Arcane Detonation will deal 499 to 559 damage to enemies near the target. (2 Min Cooldown)"
+"Use: Infuses you with Arcane energy, causing your next Arcane Shot fired within 10 sec to detonate at the target. The Arcane Detonation will deal 527 to 550 damage to enemies near the target. (2 Min Cooldown)"
 ]
 },
 {
@@ -92101,20 +92101,20 @@
 "id": 272452,
 "name": "Premier High Warlord's Blade",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 2,
 "sub": 7,
 "slot": "WEAPON",
 "stats": {
-"stamina": 2,
-"crit_rating": 14,
-"attack_power": 24,
-"dps": 47.2
+"stamina": 14,
+"crit_rating": 7,
+"attack_power": 21,
+"dps": 49.7
 },
 "wpn": {
-"min": 109,
-"max": 165,
+"min": 115,
+"max": 173,
 "speed": 2.9
 },
 "bind": "ON_ACQUIRE"
@@ -92959,17 +92959,17 @@
 "id": 272498,
 "name": "Premier Warlord's Magus Cowl",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "HEAD",
 "stats": {
 "intellect": 15,
-"stamina": 37,
+"stamina": 38,
 "crit_rating": 14,
 "spell_power": 14,
-"armor": 81
+"armor": 85
 },
 "classes": [
 8
@@ -92980,17 +92980,17 @@
 "id": 272499,
 "name": "Premier General's Magus Trousers",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "LEGS",
 "stats": {
-"intellect": 17,
-"stamina": 34,
+"intellect": 18,
+"stamina": 35,
 "crit_rating": 7,
-"spell_power": 18,
-"armor": 88
+"spell_power": 19,
+"armor": 94
 },
 "classes": [
 8
@@ -93001,17 +93001,17 @@
 "id": 272500,
 "name": "Premier Warlord's Magus Raiment",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "ROBE",
 "stats": {
-"intellect": 12,
-"stamina": 34,
-"crit_rating": 14,
-"spell_power": 18,
-"armor": 100
+"intellect": 13,
+"stamina": 35,
+"crit_rating": 15,
+"spell_power": 19,
+"armor": 107
 },
 "classes": [
 8
@@ -93022,16 +93022,16 @@
 "id": 272501,
 "name": "Premier General's Magus Amice",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "SHOULDER",
 "stats": {
 "intellect": 17,
-"stamina": 26,
+"stamina": 27,
 "spell_power": 12,
-"armor": 75
+"armor": 78
 },
 "classes": [
 8
@@ -93042,16 +93042,16 @@
 "id": 272502,
 "name": "Premier Legionnaire's Magus Sash",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "WAIST",
 "stats": {
 "intellect": 15,
-"stamina": 26,
+"stamina": 27,
 "spell_power": 14,
-"armor": 56
+"armor": 59
 },
 "classes": [
 8
@@ -93062,16 +93062,16 @@
 "id": 272503,
 "name": "Premier Legionnaire's Magus Cuffs",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "WRIST",
 "stats": {
 "intellect": 10,
-"stamina": 20,
+"stamina": 21,
 "spell_power": 12,
-"armor": 44
+"armor": 46
 },
 "classes": [
 8
@@ -93082,16 +93082,16 @@
 "id": 272504,
 "name": "Premier Centurion's Magus Boots",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "FEET",
 "stats": {
 "intellect": 15,
-"stamina": 26,
+"stamina": 27,
 "spell_power": 14,
-"armor": 69
+"armor": 72
 },
 "classes": [
 8
@@ -93102,16 +93102,16 @@
 "id": 272505,
 "name": "Premier Champion's Magus Handguards",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "HAND",
 "stats": {
 "intellect": 15,
-"stamina": 26,
+"stamina": 27,
 "spell_power": 14,
-"armor": 63
+"armor": 65
 },
 "classes": [
 8
@@ -93125,16 +93125,16 @@
 "id": 272506,
 "name": "Premier Warlord's Mortarplate Armor",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 4,
 "slot": "CHEST",
 "stats": {
-"strength": 21,
-"stamina": 34,
-"crit_rating": 14,
-"armor": 738
+"strength": 22,
+"stamina": 35,
+"crit_rating": 15,
+"armor": 792
 },
 "classes": [
 1
@@ -93145,17 +93145,17 @@
 "id": 272507,
 "name": "Premier Warlord's Mortarplate Headpiece",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 4,
 "slot": "HEAD",
 "stats": {
 "strength": 18,
-"stamina": 34,
+"stamina": 35,
 "crit_rating": 14,
-"bonus_armor": 70,
-"armor": 599
+"bonus_armor": 71,
+"armor": 626
 },
 "classes": [
 1
@@ -93166,16 +93166,16 @@
 "id": 272508,
 "name": "Premier General's Mortarplate Leggings",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 4,
 "slot": "LEGS",
 "stats": {
-"agility": 13,
-"strength": 21,
-"stamina": 34,
-"armor": 646
+"agility": 14,
+"strength": 22,
+"stamina": 35,
+"armor": 693
 },
 "classes": [
 1
@@ -93186,16 +93186,16 @@
 "id": 272509,
 "name": "Premier General's Mortarplate Shoulders",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 4,
 "slot": "SHOULDER",
 "stats": {
 "strength": 14,
-"stamina": 26,
+"stamina": 27,
 "crit_rating": 14,
-"armor": 553
+"armor": 578
 },
 "classes": [
 1
@@ -93206,16 +93206,16 @@
 "id": 272510,
 "name": "Premier Centurion's Mortarplate Boots",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 4,
 "slot": "FEET",
 "stats": {
-"agility": 11,
+"agility": 12,
 "strength": 13,
-"stamina": 28,
-"armor": 507
+"stamina": 29,
+"armor": 530
 },
 "classes": [
 1
@@ -93226,15 +93226,15 @@
 "id": 272511,
 "name": "Premier Legionnaire's Mortarplate Armguards",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 4,
 "slot": "WRIST",
 "stats": {
 "strength": 13,
-"stamina": 21,
-"armor": 323
+"stamina": 22,
+"armor": 337
 },
 "classes": [
 1
@@ -93245,7 +93245,7 @@
 "id": 272512,
 "name": "Premier Legionnaire's Mortarplate Girdle",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 4,
@@ -93253,8 +93253,8 @@
 "stats": {
 "agility": 10,
 "strength": 17,
-"stamina": 26,
-"armor": 415
+"stamina": 27,
+"armor": 433
 },
 "classes": [
 1
@@ -93265,7 +93265,7 @@
 "id": 272513,
 "name": "Premier Champion's Mortarplate Gauntlets",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 4,
@@ -93273,8 +93273,8 @@
 "stats": {
 "agility": 14,
 "strength": 14,
-"stamina": 26,
-"armor": 461
+"stamina": 27,
+"armor": 482
 },
 "classes": [
 1
@@ -93288,17 +93288,17 @@
 "id": 272514,
 "name": "Premier Warlord's Dragonhide Hauberk",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "CHEST",
 "stats": {
 "intellect": 8,
-"strength": 12,
-"stamina": 37,
-"crit_rating": 14,
-"armor": 197
+"strength": 13,
+"stamina": 39,
+"crit_rating": 15,
+"armor": 210
 },
 "classes": [
 11
@@ -93309,17 +93309,17 @@
 "id": 272515,
 "name": "Premier Warlord's Dragonhide Helmet",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "HEAD",
 "stats": {
 "agility": 9,
-"strength": 18,
-"stamina": 37,
-"bonus_armor": 50,
-"armor": 160
+"strength": 19,
+"stamina": 38,
+"bonus_armor": 51,
+"armor": 167
 },
 "classes": [
 11
@@ -93330,7 +93330,7 @@
 "id": 272516,
 "name": "Premier General's Dragonhide Epaulets",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
@@ -93339,9 +93339,9 @@
 "intellect": 6,
 "agility": 8,
 "strength": 12,
-"stamina": 28,
-"bonus_armor": 40,
-"armor": 148
+"stamina": 29,
+"bonus_armor": 41,
+"armor": 154
 },
 "classes": [
 11
@@ -93352,17 +93352,17 @@
 "id": 272517,
 "name": "Premier General's Dragonhide Leggings",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "LEGS",
 "stats": {
 "agility": 11,
-"strength": 17,
-"stamina": 34,
-"dodge": 12,
-"armor": 173
+"strength": 18,
+"stamina": 35,
+"dodge": 13,
+"armor": 184
 },
 "classes": [
 11
@@ -93373,7 +93373,7 @@
 "id": 272518,
 "name": "Premier Legionnaire's Dragonhide Bracers",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
@@ -93381,8 +93381,8 @@
 "stats": {
 "agility": 7,
 "strength": 12,
-"stamina": 20,
-"armor": 86
+"stamina": 21,
+"armor": 90
 },
 "classes": [
 11
@@ -93393,7 +93393,7 @@
 "id": 272519,
 "name": "Premier Centurion's Dragonhide Boots",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
@@ -93402,8 +93402,8 @@
 "intellect": 8,
 "agility": 10,
 "strength": 14,
-"stamina": 26,
-"armor": 136
+"stamina": 27,
+"armor": 141
 },
 "classes": [
 11
@@ -93414,7 +93414,7 @@
 "id": 272520,
 "name": "Premier Champion's Dragonhide Gloves",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
@@ -93422,9 +93422,9 @@
 "stats": {
 "agility": 10,
 "strength": 16,
-"stamina": 26,
-"bonus_armor": 40,
-"armor": 123
+"stamina": 27,
+"bonus_armor": 41,
+"armor": 128
 },
 "classes": [
 11
@@ -93438,7 +93438,7 @@
 "id": 272521,
 "name": "Premier Legionnaire's Dragonhide Belt",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
@@ -93447,8 +93447,8 @@
 "intellect": 8,
 "agility": 10,
 "strength": 14,
-"stamina": 26,
-"armor": 111
+"stamina": 27,
+"armor": 115
 },
 "classes": [
 11
@@ -93459,7 +93459,7 @@
 "id": 272522,
 "name": "Premier Legionnaire's Shadowhide Girdle",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
@@ -93467,8 +93467,8 @@
 "stats": {
 "agility": 17,
 "strength": 10,
-"stamina": 26,
-"armor": 111
+"stamina": 27,
+"armor": 115
 },
 "classes": [
 4
@@ -93479,16 +93479,16 @@
 "id": 272523,
 "name": "Premier Centurion's Shadowhide Treads",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "FEET",
 "stats": {
-"agility": 20,
-"stamina": 26,
-"bonus_armor": 40,
-"armor": 136
+"agility": 21,
+"stamina": 27,
+"bonus_armor": 41,
+"armor": 141
 },
 "classes": [
 4
@@ -93502,15 +93502,15 @@
 "id": 272524,
 "name": "Premier Legionnaire's Shadowhide Armsplints",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "WRIST",
 "stats": {
 "agility": 13,
-"stamina": 21,
-"armor": 86
+"stamina": 22,
+"armor": 90
 },
 "classes": [
 4
@@ -93521,16 +93521,16 @@
 "id": 272525,
 "name": "Premier Champion's Shadowhide Mitts",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "HAND",
 "stats": {
-"stamina": 26,
+"stamina": 27,
 "crit_rating": 14,
-"attack_power": 28,
-"armor": 123
+"attack_power": 29,
+"armor": 128
 },
 "classes": [
 4
@@ -93541,17 +93541,17 @@
 "id": 272526,
 "name": "Premier Warlord's Shadowhide Helm",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "HEAD",
 "stats": {
-"stamina": 37,
+"stamina": 38,
 "dodge": 12,
 "crit_rating": 14,
 "attack_power": 16,
-"armor": 160
+"armor": 167
 },
 "classes": [
 4
@@ -93562,16 +93562,16 @@
 "id": 272527,
 "name": "Premier General's Shadowhide Spaulders",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "SHOULDER",
 "stats": {
-"stamina": 26,
+"stamina": 27,
 "crit_rating": 14,
-"attack_power": 28,
-"armor": 148
+"attack_power": 29,
+"armor": 154
 },
 "classes": [
 4
@@ -93582,16 +93582,16 @@
 "id": 272528,
 "name": "Premier Warlord's Shadowhide Breastplate",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "CHEST",
 "stats": {
-"stamina": 37,
-"crit_rating": 14,
-"attack_power": 32,
-"armor": 197
+"stamina": 39,
+"crit_rating": 15,
+"attack_power": 33,
+"armor": 210
 },
 "classes": [
 4
@@ -93602,16 +93602,16 @@
 "id": 272529,
 "name": "Premier General's Shadowhide Legguards",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "LEGS",
 "stats": {
-"agility": 17,
-"stamina": 37,
-"dodge": 12,
-"armor": 173
+"agility": 18,
+"stamina": 39,
+"dodge": 13,
+"armor": 184
 },
 "classes": [
 4
@@ -93622,17 +93622,17 @@
 "id": 272530,
 "name": "Premier Warlord's Chain Chestpiece",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "CHEST",
 "stats": {
-"intellect": 12,
-"agility": 18,
-"stamina": 34,
-"attack_power": 24,
-"armor": 416
+"intellect": 13,
+"agility": 19,
+"stamina": 35,
+"attack_power": 25,
+"armor": 446
 },
 "classes": [
 3
@@ -93643,7 +93643,7 @@
 "id": 272531,
 "name": "Premier Warlord's Chain Helmet",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
@@ -93651,9 +93651,9 @@
 "stats": {
 "intellect": 12,
 "agility": 18,
-"stamina": 34,
-"attack_power": 24,
-"armor": 338
+"stamina": 35,
+"attack_power": 25,
+"armor": 353
 },
 "classes": [
 3
@@ -93664,17 +93664,17 @@
 "id": 272532,
 "name": "Premier General's Chain Legguards",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "LEGS",
 "stats": {
-"intellect": 12,
-"agility": 17,
-"stamina": 34,
-"dodge": 12,
-"armor": 364
+"intellect": 13,
+"agility": 18,
+"stamina": 35,
+"dodge": 13,
+"armor": 390
 },
 "classes": [
 3
@@ -93685,16 +93685,16 @@
 "id": 272533,
 "name": "Premier General's Chain Shoulders",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "SHOULDER",
 "stats": {
 "agility": 17,
-"stamina": 26,
-"attack_power": 18,
-"armor": 312
+"stamina": 27,
+"attack_power": 19,
+"armor": 326
 },
 "classes": [
 3
@@ -93705,7 +93705,7 @@
 "id": 272534,
 "name": "Premier Centurion's Chain Sabatons",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
@@ -93713,9 +93713,9 @@
 "stats": {
 "intellect": 7,
 "agility": 14,
-"stamina": 26,
-"attack_power": 18,
-"armor": 286
+"stamina": 27,
+"attack_power": 19,
+"armor": 298
 },
 "classes": [
 3
@@ -93726,16 +93726,16 @@
 "id": 272535,
 "name": "Premier Legionnaire's Chain Wristguards",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "WRIST",
 "stats": {
 "intellect": 10,
-"stamina": 21,
+"stamina": 22,
 "attack_power": 12,
-"armor": 182
+"armor": 190
 },
 "classes": [
 3
@@ -93746,7 +93746,7 @@
 "id": 272536,
 "name": "Premier Champion's Chain Gloves",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
@@ -93754,9 +93754,9 @@
 "stats": {
 "intellect": 10,
 "agility": 10,
-"stamina": 27,
-"attack_power": 18,
-"armor": 260
+"stamina": 28,
+"attack_power": 19,
+"armor": 271
 },
 "classes": [
 3
@@ -93770,7 +93770,7 @@
 "id": 272537,
 "name": "Premier Legionnaire's Chain Girdle",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
@@ -93778,8 +93778,8 @@
 "stats": {
 "intellect": 10,
 "agility": 17,
-"stamina": 26,
-"armor": 234
+"stamina": 27,
+"armor": 244
 },
 "classes": [
 3
@@ -93790,7 +93790,7 @@
 "id": 272538,
 "name": "Premier Centurion's Linked Boots",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
@@ -93798,9 +93798,9 @@
 "stats": {
 "intellect": 10,
 "strength": 13,
-"stamina": 21,
+"stamina": 22,
 "spell_power": 12,
-"armor": 286
+"armor": 298
 },
 "classes": [
 7
@@ -93814,7 +93814,7 @@
 "id": 272539,
 "name": "Premier Champion's Linked Gauntlets",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
@@ -93822,9 +93822,9 @@
 "stats": {
 "intellect": 10,
 "strength": 11,
-"stamina": 26,
+"stamina": 27,
 "spell_power": 14,
-"armor": 260
+"armor": 271
 },
 "classes": [
 7
@@ -93835,7 +93835,7 @@
 "id": 272540,
 "name": "Premier Legionnaire's Linked Waistband",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
@@ -93843,8 +93843,8 @@
 "stats": {
 "intellect": 12,
 "strength": 15,
-"stamina": 26,
-"armor": 234
+"stamina": 27,
+"armor": 244
 },
 "classes": [
 7
@@ -93855,7 +93855,7 @@
 "id": 272541,
 "name": "Premier Legionnaire's Linked Bracers",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
@@ -93863,8 +93863,8 @@
 "stats": {
 "intellect": 7,
 "strength": 12,
-"stamina": 20,
-"armor": 182
+"stamina": 21,
+"armor": 190
 },
 "classes": [
 7
@@ -93875,17 +93875,17 @@
 "id": 272542,
 "name": "Premier Warlord's Linked Armor",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "CHEST",
 "stats": {
 "intellect": 11,
-"strength": 16,
-"stamina": 34,
-"crit_rating": 14,
-"armor": 416
+"strength": 17,
+"stamina": 35,
+"crit_rating": 15,
+"armor": 446
 },
 "classes": [
 7
@@ -93896,7 +93896,7 @@
 "id": 272543,
 "name": "Premier Warlord's Linked Helm",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
@@ -93904,9 +93904,9 @@
 "stats": {
 "intellect": 11,
 "strength": 16,
-"stamina": 34,
+"stamina": 35,
 "crit_rating": 14,
-"armor": 338
+"armor": 353
 },
 "classes": [
 7
@@ -93917,17 +93917,17 @@
 "id": 272544,
 "name": "Premier General's Linked Leggings",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "LEGS",
 "stats": {
 "intellect": 10,
-"strength": 18,
-"stamina": 34,
-"dodge": 12,
-"armor": 364
+"strength": 19,
+"stamina": 35,
+"dodge": 13,
+"armor": 390
 },
 "classes": [
 7
@@ -93938,7 +93938,7 @@
 "id": 272545,
 "name": "Premier General's Linked Spaulders",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
@@ -93946,9 +93946,9 @@
 "stats": {
 "intellect": 8,
 "strength": 12,
-"stamina": 26,
+"stamina": 27,
 "spell_power": 14,
-"armor": 312
+"armor": 326
 },
 "classes": [
 7
@@ -94082,16 +94082,16 @@
 "id": 272554,
 "name": "Premier Centurion's Felweave Boots",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "FEET",
 "stats": {
-"intellect": 12,
-"stamina": 26,
-"spell_power": 18,
-"armor": 69
+"intellect": 13,
+"stamina": 27,
+"spell_power": 19,
+"armor": 72
 },
 "classes": [
 9
@@ -94102,16 +94102,16 @@
 "id": 272555,
 "name": "Premier Legionnaire's Felweave Bracers",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "WRIST",
 "stats": {
 "intellect": 10,
-"stamina": 20,
+"stamina": 21,
 "spell_power": 12,
-"armor": 44
+"armor": 46
 },
 "classes": [
 9
@@ -94122,16 +94122,16 @@
 "id": 272556,
 "name": "Premier Champion's Felweave Gloves",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "HAND",
 "stats": {
 "intellect": 17,
-"stamina": 26,
+"stamina": 27,
 "spell_power": 12,
-"armor": 63
+"armor": 65
 },
 "classes": [
 9
@@ -94145,16 +94145,16 @@
 "id": 272557,
 "name": "Premier Legionnaire's Felweave Belt",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "WAIST",
 "stats": {
 "intellect": 17,
-"stamina": 26,
+"stamina": 27,
 "spell_power": 12,
-"armor": 56
+"armor": 59
 },
 "classes": [
 9
@@ -94165,17 +94165,17 @@
 "id": 272558,
 "name": "Premier General's Felweave Mantle",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "SHOULDER",
 "stats": {
 "intellect": 12,
-"stamina": 26,
+"stamina": 27,
 "crit_rating": 7,
 "spell_power": 14,
-"armor": 75
+"armor": 78
 },
 "classes": [
 9
@@ -94186,17 +94186,17 @@
 "id": 272559,
 "name": "Premier Warlord's Felweave Hood",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "HEAD",
 "stats": {
 "intellect": 20,
-"stamina": 34,
+"stamina": 35,
 "spell_power": 16,
-"bonus_armor": 40,
-"armor": 81
+"bonus_armor": 41,
+"armor": 85
 },
 "classes": [
 9
@@ -94207,17 +94207,17 @@
 "id": 272560,
 "name": "Premier Warlord's Felweave Robe",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "ROBE",
 "stats": {
-"intellect": 12,
-"stamina": 34,
+"intellect": 13,
+"stamina": 35,
 "crit_rating": 7,
-"spell_power": 23,
-"armor": 100
+"spell_power": 24,
+"armor": 107
 },
 "classes": [
 9
@@ -94228,16 +94228,16 @@
 "id": 272561,
 "name": "Premier General's Felweave Pants",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "LEGS",
 "stats": {
-"intellect": 20,
-"stamina": 34,
-"spell_power": 18,
-"armor": 88
+"intellect": 21,
+"stamina": 35,
+"spell_power": 19,
+"armor": 94
 },
 "classes": [
 9
@@ -94411,16 +94411,16 @@
 "id": 272570,
 "name": "Premier Centurion's Satin Boots",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "FEET",
 "stats": {
 "intellect": 13,
-"stamina": 26,
-"spell_power": 19,
-"armor": 69
+"stamina": 27,
+"spell_power": 20,
+"armor": 72
 },
 "classes": [
 5
@@ -94431,16 +94431,16 @@
 "id": 272571,
 "name": "Premier Legionnaire's Satin Bracers",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "WRIST",
 "stats": {
 "intellect": 10,
-"stamina": 20,
+"stamina": 21,
 "spell_power": 12,
-"armor": 44
+"armor": 46
 },
 "classes": [
 5
@@ -94451,16 +94451,16 @@
 "id": 272572,
 "name": "Premier Champion's Satin Gloves",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "HAND",
 "stats": {
 "intellect": 15,
-"stamina": 26,
+"stamina": 27,
 "spell_power": 14,
-"armor": 63
+"armor": 65
 },
 "classes": [
 5
@@ -94474,16 +94474,16 @@
 "id": 272573,
 "name": "Premier Legionnaire's Satin Cinch",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "WAIST",
 "stats": {
 "intellect": 17,
-"stamina": 26,
+"stamina": 27,
 "spell_power": 11,
-"armor": 56
+"armor": 59
 },
 "classes": [
 5
@@ -94494,16 +94494,16 @@
 "id": 272574,
 "name": "Premier General's Satin Mantle",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "SHOULDER",
 "stats": {
 "intellect": 14,
-"stamina": 26,
+"stamina": 27,
 "spell_power": 16,
-"armor": 75
+"armor": 78
 },
 "classes": [
 5
@@ -94514,17 +94514,17 @@
 "id": 272575,
 "name": "Premier Warlord's Satin Cowl",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "HEAD",
 "stats": {
 "intellect": 17,
-"stamina": 34,
+"stamina": 35,
 "crit_rating": 7,
 "spell_power": 19,
-"armor": 81
+"armor": 85
 },
 "classes": [
 5
@@ -94535,17 +94535,17 @@
 "id": 272576,
 "name": "Premier Warlord's Satin Robes",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "ROBE",
 "stats": {
-"intellect": 16,
-"stamina": 34,
-"spell_power": 21,
-"bonus_armor": 40,
-"armor": 100
+"intellect": 17,
+"stamina": 35,
+"spell_power": 22,
+"bonus_armor": 42,
+"armor": 107
 },
 "classes": [
 5
@@ -94556,17 +94556,17 @@
 "id": 272577,
 "name": "Premier General's Satin Leggings",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "LEGS",
 "stats": {
-"intellect": 18,
-"stamina": 34,
+"intellect": 19,
+"stamina": 35,
 "crit_rating": 7,
-"spell_power": 18,
-"armor": 88
+"spell_power": 19,
+"armor": 94
 },
 "classes": [
 5
@@ -94690,15 +94690,15 @@
 "id": 272591,
 "name": "Premier High Warlord's Shield Wall",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 6,
 "slot": "SHIELD",
 "stats": {
-"strength": 9,
-"stamina": 21,
-"armor": 2468
+"strength": 11,
+"stamina": 19,
+"armor": 2575
 },
 "bind": "ON_ACQUIRE",
 "fx": [
@@ -94709,20 +94709,20 @@
 "id": 272592,
 "name": "Premier High Warlord's Cleaver",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 2,
 "sub": 0,
 "slot": "WEAPON",
 "stats": {
-"stamina": 2,
-"crit_rating": 14,
-"attack_power": 24,
-"dps": 47.2
+"stamina": 14,
+"crit_rating": 7,
+"attack_power": 21,
+"dps": 49.7
 },
 "wpn": {
-"min": 109,
-"max": 165,
+"min": 115,
+"max": 173,
 "speed": 2.9
 },
 "bind": "ON_ACQUIRE"
@@ -94731,20 +94731,20 @@
 "id": 272593,
 "name": "Premier High Warlord's Battle Axe",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 2,
 "sub": 1,
 "slot": "TWOHWEAPON",
 "stats": {
-"strength": 23,
-"stamina": 35,
+"strength": 19,
+"stamina": 36,
 "crit_rating": 14,
-"dps": 61.6
+"dps": 64.6
 },
 "wpn": {
-"min": 187,
-"max": 281,
+"min": 196,
+"max": 295,
 "speed": 3.8
 },
 "bind": "ON_ACQUIRE"
@@ -94753,19 +94753,19 @@
 "id": 272594,
 "name": "Premier High Warlord's Recurve",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 2,
 "sub": 2,
 "slot": "RANGED",
 "stats": {
-"stamina": 6,
-"attack_power": 32,
-"dps": 36.9
+"stamina": 10,
+"attack_power": 20,
+"dps": 38.6
 },
 "wpn": {
-"min": 53,
-"max": 80,
+"min": 55,
+"max": 84,
 "speed": 1.8
 },
 "bind": "ON_ACQUIRE"
@@ -94774,19 +94774,19 @@
 "id": 272595,
 "name": "Premier High Warlord's Crossbow",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 2,
 "sub": 18,
 "slot": "RANGEDRIGHT",
 "stats": {
-"stamina": 6,
-"attack_power": 32,
-"dps": 36.9
+"stamina": 10,
+"attack_power": 20,
+"dps": 38.8
 },
 "wpn": {
-"min": 85,
-"max": 129,
+"min": 90,
+"max": 135,
 "speed": 2.9
 },
 "bind": "ON_ACQUIRE"
@@ -94795,20 +94795,20 @@
 "id": 272596,
 "name": "Premier High Warlord's Razor",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 2,
 "sub": 15,
 "slot": "WEAPON",
 "stats": {
-"stamina": 2,
-"crit_rating": 14,
-"attack_power": 24,
-"dps": 47.2
+"stamina": 14,
+"crit_rating": 7,
+"attack_power": 21,
+"dps": 49.8
 },
 "wpn": {
-"min": 75,
-"max": 114,
+"min": 79,
+"max": 120,
 "speed": 2.0
 },
 "bind": "ON_ACQUIRE"
@@ -94817,20 +94817,20 @@
 "id": 272597,
 "name": "Premier High Warlord's Right Claw",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 2,
 "sub": 13,
 "slot": "WEAPONMAINHAND",
 "stats": {
-"stamina": 2,
-"crit_rating": 14,
-"attack_power": 24,
-"dps": 47.2
+"stamina": 14,
+"crit_rating": 7,
+"attack_power": 21,
+"dps": 49.7
 },
 "wpn": {
-"min": 109,
-"max": 165,
+"min": 115,
+"max": 173,
 "speed": 2.9
 },
 "bind": "ON_ACQUIRE"
@@ -94839,20 +94839,20 @@
 "id": 272598,
 "name": "Premier High Warlord's Left Claw",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 2,
 "sub": 13,
 "slot": "WEAPONOFFHAND",
 "stats": {
-"stamina": 2,
-"crit_rating": 14,
-"attack_power": 24,
-"dps": 47.2
+"stamina": 14,
+"crit_rating": 7,
+"attack_power": 21,
+"dps": 49.7
 },
 "wpn": {
-"min": 109,
-"max": 165,
+"min": 115,
+"max": 173,
 "speed": 2.9
 },
 "bind": "ON_ACQUIRE"
@@ -94861,19 +94861,19 @@
 "id": 272599,
 "name": "Premier High Warlord's Street Sweeper",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 2,
 "sub": 3,
 "slot": "RANGEDRIGHT",
 "stats": {
-"stamina": 6,
-"attack_power": 32,
-"dps": 36.9
+"stamina": 10,
+"attack_power": 20,
+"dps": 38.8
 },
 "wpn": {
-"min": 85,
-"max": 129,
+"min": 90,
+"max": 135,
 "speed": 2.9
 },
 "bind": "ON_ACQUIRE"
@@ -94882,20 +94882,20 @@
 "id": 272600,
 "name": "Premier High Warlord's Bludgeon",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 2,
 "sub": 4,
 "slot": "WEAPON",
 "stats": {
-"stamina": 2,
-"crit_rating": 14,
-"attack_power": 24,
-"dps": 47.2
+"stamina": 14,
+"crit_rating": 7,
+"attack_power": 21,
+"dps": 49.7
 },
 "wpn": {
-"min": 109,
-"max": 165,
+"min": 115,
+"max": 173,
 "speed": 2.9
 },
 "bind": "ON_ACQUIRE"
@@ -94904,20 +94904,20 @@
 "id": 272601,
 "name": "Premier High Warlord's Pulverizer",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 2,
 "sub": 5,
 "slot": "TWOHWEAPON",
 "stats": {
-"strength": 23,
-"stamina": 35,
+"strength": 19,
+"stamina": 36,
 "crit_rating": 14,
-"dps": 61.6
+"dps": 64.6
 },
 "wpn": {
-"min": 187,
-"max": 281,
+"min": 196,
+"max": 295,
 "speed": 3.8
 },
 "bind": "ON_ACQUIRE"
@@ -94926,20 +94926,20 @@
 "id": 272602,
 "name": "Premier High Warlord's Pig Sticker",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 2,
 "sub": 6,
 "slot": "TWOHWEAPON",
 "stats": {
-"strength": 23,
-"stamina": 35,
+"strength": 19,
+"stamina": 36,
 "crit_rating": 14,
-"dps": 61.6
+"dps": 64.6
 },
 "wpn": {
-"min": 187,
-"max": 281,
+"min": 196,
+"max": 295,
 "speed": 3.8
 },
 "bind": "ON_ACQUIRE"
@@ -94948,20 +94948,20 @@
 "id": 272603,
 "name": "Premier High Warlord's War Staff",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 2,
 "sub": 10,
 "slot": "TWOHWEAPON",
 "stats": {
-"intellect": 20,
-"stamina": 36,
-"spell_penetration": 5,
-"dps": 45.7
+"intellect": 18,
+"stamina": 37,
+"spell_penetration": 10,
+"dps": 48.0
 },
 "wpn": {
-"min": 109,
-"max": 165,
+"min": 115,
+"max": 173,
 "speed": 3.0
 },
 "bind": "ON_ACQUIRE"
@@ -94970,20 +94970,20 @@
 "id": 272604,
 "name": "Premier High Warlord's Greatsword",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 2,
 "sub": 8,
 "slot": "TWOHWEAPON",
 "stats": {
-"strength": 23,
-"stamina": 35,
+"strength": 19,
+"stamina": 36,
 "crit_rating": 14,
-"dps": 61.6
+"dps": 64.6
 },
 "wpn": {
-"min": 187,
-"max": 281,
+"min": 196,
+"max": 295,
 "speed": 3.8
 },
 "bind": "ON_ACQUIRE"
@@ -95654,20 +95654,20 @@
 "id": 272681,
 "name": "Premier High Warlord's Battle Mace",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 2,
 "sub": 4,
 "slot": "WEAPONMAINHAND",
 "stats": {
 "intellect": 7,
-"stamina": 12,
-"mp5": 5,
-"dps": 31.6
+"stamina": 14,
+"mp5": 4,
+"dps": 33.1
 },
 "wpn": {
-"min": 64,
-"max": 119,
+"min": 67,
+"max": 125,
 "speed": 2.9
 },
 "bind": "ON_ACQUIRE"
@@ -95676,21 +95676,21 @@
 "id": 272682,
 "name": "Premier High Warlord's Destroyer",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 2,
 "sub": 5,
 "slot": "TWOHWEAPON",
 "stats": {
-"intellect": 24,
-"strength": 15,
-"stamina": 25,
-"spell_power": 24,
-"dps": 61.6
+"intellect": 21,
+"strength": 14,
+"stamina": 26,
+"spell_power": 25,
+"dps": 64.6
 },
 "wpn": {
-"min": 187,
-"max": 281,
+"min": 196,
+"max": 295,
 "speed": 3.8
 },
 "bind": "ON_ACQUIRE"
@@ -95699,20 +95699,20 @@
 "id": 272683,
 "name": "Premier High Warlord's Spellblade",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 2,
 "sub": 15,
 "slot": "WEAPONMAINHAND",
 "stats": {
-"intellect": 7,
-"stamina": 8,
-"crit_rating": 14,
-"dps": 31.5
+"intellect": 11,
+"stamina": 14,
+"crit_rating": 7,
+"dps": 33.0
 },
 "wpn": {
-"min": 44,
-"max": 82,
+"min": 46,
+"max": 86,
 "speed": 2.0
 },
 "bind": "ON_ACQUIRE"
@@ -95721,20 +95721,20 @@
 "id": 272684,
 "name": "Premier High Warlord's Quickblade",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 2,
 "sub": 7,
 "slot": "WEAPON",
 "stats": {
-"stamina": 2,
-"crit_rating": 14,
-"attack_power": 24,
-"dps": 47.2
+"stamina": 14,
+"crit_rating": 7,
+"attack_power": 21,
+"dps": 49.7
 },
 "wpn": {
-"min": 68,
-"max": 102,
+"min": 71,
+"max": 108,
 "speed": 1.8
 },
 "bind": "ON_ACQUIRE"
@@ -95743,15 +95743,15 @@
 "id": 272685,
 "name": "Premier High Warlord's Tome of Destruction",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 0,
 "slot": "HOLDABLE",
 "stats": {
-"intellect": 14,
-"stamina": 15,
-"spell_power": 18
+"intellect": 12,
+"stamina": 19,
+"spell_power": 15
 },
 "bind": "ON_ACQUIRE"
 },
@@ -95759,17 +95759,17 @@
 "id": 272686,
 "name": "Premier High Warlord's Tome of Mending",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 0,
 "slot": "HOLDABLE",
 "stats": {
-"intellect": 13,
-"stamina": 13,
-"spell_damage": 9,
-"healing": 28,
-"spirit": 13
+"intellect": 12,
+"stamina": 12,
+"spell_damage": 6,
+"healing": 18,
+"spirit": 12
 },
 "bind": "ON_ACQUIRE"
 },
@@ -95777,20 +95777,20 @@
 "id": 272693,
 "name": "Premier Grand Marshal's Longsword",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 2,
 "sub": 7,
 "slot": "WEAPON",
 "stats": {
-"stamina": 2,
-"crit_rating": 14,
-"attack_power": 24,
-"dps": 47.2
+"stamina": 14,
+"crit_rating": 7,
+"attack_power": 21,
+"dps": 49.7
 },
 "wpn": {
-"min": 109,
-"max": 165,
+"min": 115,
+"max": 173,
 "speed": 2.9
 },
 "bind": "ON_ACQUIRE"
@@ -96796,16 +96796,16 @@
 "id": 272746,
 "name": "Premier Knight-Champion's Silk Footwraps",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "FEET",
 "stats": {
 "intellect": 15,
-"stamina": 26,
+"stamina": 27,
 "spell_power": 14,
-"armor": 69
+"armor": 72
 },
 "classes": [
 8
@@ -96816,16 +96816,16 @@
 "id": 272747,
 "name": "Premier Knight-Captain's Silk Bracers",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "WRIST",
 "stats": {
 "intellect": 10,
-"stamina": 20,
+"stamina": 21,
 "spell_power": 12,
-"armor": 44
+"armor": 46
 },
 "classes": [
 8
@@ -96836,16 +96836,16 @@
 "id": 272748,
 "name": "Premier Knight-Captain's Silk Sash",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "WAIST",
 "stats": {
 "intellect": 15,
-"stamina": 26,
+"stamina": 27,
 "spell_power": 14,
-"armor": 56
+"armor": 59
 },
 "classes": [
 8
@@ -96856,16 +96856,16 @@
 "id": 272749,
 "name": "Premier Lieutenant Commander's Silk Gloves",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "HAND",
 "stats": {
 "intellect": 15,
-"stamina": 26,
+"stamina": 27,
 "spell_power": 14,
-"armor": 63
+"armor": 65
 },
 "classes": [
 8
@@ -96879,17 +96879,17 @@
 "id": 272750,
 "name": "Premier Field Marshal's Silk Coronet",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "HEAD",
 "stats": {
 "intellect": 15,
-"stamina": 37,
+"stamina": 38,
 "crit_rating": 14,
 "spell_power": 14,
-"armor": 81
+"armor": 85
 },
 "classes": [
 8
@@ -96900,17 +96900,17 @@
 "id": 272751,
 "name": "Premier Marshal's Silk Leggings",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "LEGS",
 "stats": {
-"intellect": 17,
-"stamina": 34,
+"intellect": 18,
+"stamina": 35,
 "crit_rating": 7,
-"spell_power": 18,
-"armor": 88
+"spell_power": 19,
+"armor": 94
 },
 "classes": [
 8
@@ -96921,17 +96921,17 @@
 "id": 272752,
 "name": "Premier Field Marshal's Silk Vestments",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "ROBE",
 "stats": {
-"intellect": 12,
-"stamina": 34,
-"crit_rating": 14,
-"spell_power": 18,
-"armor": 100
+"intellect": 13,
+"stamina": 35,
+"crit_rating": 15,
+"spell_power": 19,
+"armor": 107
 },
 "classes": [
 8
@@ -96942,16 +96942,16 @@
 "id": 272753,
 "name": "Premier Marshal's Silk Spaulders",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "SHOULDER",
 "stats": {
 "intellect": 17,
-"stamina": 26,
+"stamina": 27,
 "spell_power": 12,
-"armor": 75
+"armor": 78
 },
 "classes": [
 8
@@ -96962,7 +96962,7 @@
 "id": 272754,
 "name": "Premier Knight-Captain's Beasthide Bracers",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
@@ -96970,8 +96970,8 @@
 "stats": {
 "agility": 7,
 "strength": 12,
-"stamina": 20,
-"armor": 86
+"stamina": 21,
+"armor": 90
 },
 "classes": [
 11
@@ -96982,16 +96982,16 @@
 "id": 272755,
 "name": "Premier Knight-Champion's Leather Footguards",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "FEET",
 "stats": {
-"agility": 20,
-"stamina": 26,
-"bonus_armor": 40,
-"armor": 136
+"agility": 21,
+"stamina": 27,
+"bonus_armor": 41,
+"armor": 141
 },
 "classes": [
 4
@@ -97005,7 +97005,7 @@
 "id": 272756,
 "name": "Premier Knight-Captain's Beasthide Waistguard",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
@@ -97014,8 +97014,8 @@
 "intellect": 8,
 "agility": 10,
 "strength": 14,
-"stamina": 26,
-"armor": 111
+"stamina": 27,
+"armor": 115
 },
 "classes": [
 11
@@ -97026,7 +97026,7 @@
 "id": 272757,
 "name": "Premier Lieutenant Commander's Beasthide Gauntlets",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
@@ -97034,9 +97034,9 @@
 "stats": {
 "agility": 10,
 "strength": 16,
-"stamina": 26,
-"bonus_armor": 40,
-"armor": 123
+"stamina": 27,
+"bonus_armor": 41,
+"armor": 128
 },
 "classes": [
 11
@@ -97050,7 +97050,7 @@
 "id": 272758,
 "name": "Premier Marshal's Beasthide Spaulders",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
@@ -97059,9 +97059,9 @@
 "intellect": 6,
 "agility": 8,
 "strength": 12,
-"stamina": 28,
-"bonus_armor": 40,
-"armor": 148
+"stamina": 29,
+"bonus_armor": 41,
+"armor": 154
 },
 "classes": [
 11
@@ -97072,17 +97072,17 @@
 "id": 272759,
 "name": "Premier Marshal's Beasthide Legguards",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "LEGS",
 "stats": {
 "agility": 11,
-"strength": 17,
-"stamina": 34,
-"dodge": 12,
-"armor": 173
+"strength": 18,
+"stamina": 35,
+"dodge": 13,
+"armor": 184
 },
 "classes": [
 11
@@ -97093,7 +97093,7 @@
 "id": 272760,
 "name": "Premier Field Marshal's Beasthide Helmet",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
@@ -97101,9 +97101,9 @@
 "stats": {
 "agility": 9,
 "strength": 18,
-"stamina": 37,
-"bonus_armor": 50,
-"armor": 160
+"stamina": 38,
+"bonus_armor": 51,
+"armor": 167
 },
 "classes": [
 11
@@ -97114,17 +97114,17 @@
 "id": 272761,
 "name": "Premier Field Marshal's Beasthide Breastplate",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "CHEST",
 "stats": {
 "intellect": 8,
-"strength": 12,
-"stamina": 37,
-"crit_rating": 14,
-"armor": 197
+"strength": 13,
+"stamina": 39,
+"crit_rating": 15,
+"armor": 210
 },
 "classes": [
 11
@@ -97135,16 +97135,16 @@
 "id": 272762,
 "name": "Premier Field Marshal's Leather Chestpiece",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "CHEST",
 "stats": {
-"stamina": 37,
-"crit_rating": 14,
-"attack_power": 32,
-"armor": 197
+"stamina": 39,
+"crit_rating": 15,
+"attack_power": 33,
+"armor": 210
 },
 "classes": [
 4
@@ -97155,16 +97155,16 @@
 "id": 272763,
 "name": "Premier Lieutenant Commander's Leather Handgrips",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "HAND",
 "stats": {
-"stamina": 26,
+"stamina": 27,
 "crit_rating": 14,
-"attack_power": 28,
-"armor": 123
+"attack_power": 29,
+"armor": 128
 },
 "classes": [
 4
@@ -97175,17 +97175,17 @@
 "id": 272764,
 "name": "Premier Field Marshal's Leather Mask",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "HEAD",
 "stats": {
-"stamina": 37,
+"stamina": 38,
 "dodge": 12,
 "crit_rating": 14,
 "attack_power": 16,
-"armor": 160
+"armor": 167
 },
 "classes": [
 4
@@ -97196,16 +97196,16 @@
 "id": 272765,
 "name": "Premier Marshal's Leather Leggings",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "LEGS",
 "stats": {
-"agility": 17,
-"stamina": 37,
-"dodge": 12,
-"armor": 173
+"agility": 18,
+"stamina": 39,
+"dodge": 13,
+"armor": 184
 },
 "classes": [
 4
@@ -97216,16 +97216,16 @@
 "id": 272766,
 "name": "Premier Marshal's Leather Epaulets",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "SHOULDER",
 "stats": {
-"stamina": 26,
+"stamina": 27,
 "crit_rating": 14,
-"attack_power": 28,
-"armor": 148
+"attack_power": 29,
+"armor": 154
 },
 "classes": [
 4
@@ -97236,7 +97236,7 @@
 "id": 272767,
 "name": "Premier Knight-Captain's Leather Cinch",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
@@ -97244,8 +97244,8 @@
 "stats": {
 "agility": 17,
 "strength": 10,
-"stamina": 26,
-"armor": 111
+"stamina": 27,
+"armor": 115
 },
 "classes": [
 4
@@ -97256,7 +97256,7 @@
 "id": 272768,
 "name": "Premier Knight-Champion's Beasthide Boots",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
@@ -97265,8 +97265,8 @@
 "intellect": 8,
 "agility": 10,
 "strength": 14,
-"stamina": 26,
-"armor": 136
+"stamina": 27,
+"armor": 141
 },
 "classes": [
 11
@@ -97277,15 +97277,15 @@
 "id": 272769,
 "name": "Premier Knight-Captain's Leather Armsplints",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "WRIST",
 "stats": {
 "agility": 13,
-"stamina": 21,
-"armor": 86
+"stamina": 22,
+"armor": 90
 },
 "classes": [
 4
@@ -97296,16 +97296,16 @@
 "id": 272770,
 "name": "Premier Knight-Captain's Chainmail Bracers",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "WRIST",
 "stats": {
 "intellect": 10,
-"stamina": 21,
+"stamina": 22,
 "attack_power": 12,
-"armor": 182
+"armor": 190
 },
 "classes": [
 3
@@ -97316,7 +97316,7 @@
 "id": 272771,
 "name": "Premier Knight-Champion's Chainmail Boots",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
@@ -97324,9 +97324,9 @@
 "stats": {
 "intellect": 7,
 "agility": 14,
-"stamina": 26,
-"attack_power": 18,
-"armor": 286
+"stamina": 27,
+"attack_power": 19,
+"armor": 298
 },
 "classes": [
 3
@@ -97337,7 +97337,7 @@
 "id": 272772,
 "name": "Premier Lieutenant Commander's Chainmail Grips",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
@@ -97345,9 +97345,9 @@
 "stats": {
 "intellect": 10,
 "agility": 10,
-"stamina": 27,
-"attack_power": 18,
-"armor": 260
+"stamina": 28,
+"attack_power": 19,
+"armor": 271
 },
 "classes": [
 3
@@ -97361,7 +97361,7 @@
 "id": 272773,
 "name": "Premier Knight-Captain's Chainmail Girdle",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
@@ -97369,8 +97369,8 @@
 "stats": {
 "intellect": 10,
 "agility": 17,
-"stamina": 26,
-"armor": 234
+"stamina": 27,
+"armor": 244
 },
 "classes": [
 3
@@ -97381,7 +97381,7 @@
 "id": 272774,
 "name": "Premier Field Marshal's Chainmail Helm",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
@@ -97389,9 +97389,9 @@
 "stats": {
 "intellect": 12,
 "agility": 18,
-"stamina": 34,
-"attack_power": 24,
-"armor": 338
+"stamina": 35,
+"attack_power": 25,
+"armor": 353
 },
 "classes": [
 3
@@ -97402,17 +97402,17 @@
 "id": 272775,
 "name": "Premier Field Marshal's Chainmail Breastplate",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "CHEST",
 "stats": {
-"intellect": 12,
-"agility": 18,
-"stamina": 34,
-"attack_power": 24,
-"armor": 416
+"intellect": 13,
+"agility": 19,
+"stamina": 35,
+"attack_power": 25,
+"armor": 446
 },
 "classes": [
 3
@@ -97423,17 +97423,17 @@
 "id": 272776,
 "name": "Premier Marshal's Chainmail Legguards",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "LEGS",
 "stats": {
-"intellect": 12,
-"agility": 17,
-"stamina": 34,
-"dodge": 12,
-"armor": 364
+"intellect": 13,
+"agility": 18,
+"stamina": 35,
+"dodge": 13,
+"armor": 390
 },
 "classes": [
 3
@@ -97444,16 +97444,16 @@
 "id": 272777,
 "name": "Premier Marshal's Chainmail Spaulders",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "SHOULDER",
 "stats": {
 "agility": 17,
-"stamina": 26,
-"attack_power": 18,
-"armor": 312
+"stamina": 27,
+"attack_power": 19,
+"armor": 326
 },
 "classes": [
 3
@@ -97464,7 +97464,7 @@
 "id": 272778,
 "name": "Premier Knight-Captain's Chevalier Armguards",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 4,
@@ -97472,8 +97472,8 @@
 "stats": {
 "intellect": 7,
 "strength": 12,
-"stamina": 20,
-"armor": 323
+"stamina": 21,
+"armor": 337
 },
 "classes": [
 2
@@ -97484,7 +97484,7 @@
 "id": 272779,
 "name": "Premier Knight-Captain's Chevalier Belt",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 4,
@@ -97492,8 +97492,8 @@
 "stats": {
 "intellect": 10,
 "strength": 17,
-"stamina": 26,
-"armor": 415
+"stamina": 27,
+"armor": 433
 },
 "classes": [
 2
@@ -97504,7 +97504,7 @@
 "id": 272780,
 "name": "Premier Lieutenant Commander's Chevalier Gloves",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 4,
@@ -97512,10 +97512,10 @@
 "stats": {
 "intellect": 7,
 "strength": 13,
-"stamina": 26,
+"stamina": 27,
 "crit_rating": 7,
 "spell_power": 7,
-"armor": 461
+"armor": 482
 },
 "classes": [
 2
@@ -97529,7 +97529,7 @@
 "id": 272781,
 "name": "Premier Knight-Champion's Chevalier Boots",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 4,
@@ -97537,9 +97537,9 @@
 "stats": {
 "intellect": 8,
 "strength": 12,
-"stamina": 26,
+"stamina": 27,
 "spell_power": 14,
-"armor": 507
+"armor": 530
 },
 "classes": [
 2
@@ -97550,17 +97550,17 @@
 "id": 272782,
 "name": "Premier Field Marshal's Chevalier Chestplate",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 4,
 "slot": "CHEST",
 "stats": {
-"intellect": 12,
-"strength": 15,
-"stamina": 34,
-"crit_rating": 14,
-"armor": 738
+"intellect": 13,
+"strength": 16,
+"stamina": 35,
+"crit_rating": 15,
+"armor": 792
 },
 "classes": [
 2
@@ -97571,7 +97571,7 @@
 "id": 272783,
 "name": "Premier Field Marshal's Chevalier Faceguard",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 4,
@@ -97579,10 +97579,10 @@
 "stats": {
 "intellect": 8,
 "strength": 12,
-"stamina": 34,
+"stamina": 35,
 "crit_rating": 14,
 "spell_power": 14,
-"armor": 599
+"armor": 626
 },
 "classes": [
 2
@@ -97593,17 +97593,17 @@
 "id": 272784,
 "name": "Premier Marshal's Chevalier Legplates",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 4,
 "slot": "LEGS",
 "stats": {
-"strength": 15,
-"stamina": 34,
-"crit_rating": 14,
-"spell_power": 14,
-"armor": 646
+"strength": 16,
+"stamina": 35,
+"crit_rating": 15,
+"spell_power": 15,
+"armor": 693
 },
 "classes": [
 2
@@ -97614,7 +97614,7 @@
 "id": 272785,
 "name": "Premier Marshal's Chevalier Pauldrons",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 4,
@@ -97622,9 +97622,9 @@
 "stats": {
 "intellect": 8,
 "strength": 12,
-"stamina": 26,
+"stamina": 27,
 "spell_power": 14,
-"armor": 553
+"armor": 578
 },
 "classes": [
 2
@@ -97635,16 +97635,16 @@
 "id": 272786,
 "name": "Premier Field Marshal's Plate Armor",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 4,
 "slot": "CHEST",
 "stats": {
-"strength": 21,
-"stamina": 34,
-"crit_rating": 14,
-"armor": 738
+"strength": 22,
+"stamina": 35,
+"crit_rating": 15,
+"armor": 792
 },
 "classes": [
 1
@@ -97655,17 +97655,17 @@
 "id": 272787,
 "name": "Premier Field Marshal's Plate Helm",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 4,
 "slot": "HEAD",
 "stats": {
 "strength": 18,
-"stamina": 34,
+"stamina": 35,
 "crit_rating": 14,
-"bonus_armor": 70,
-"armor": 599
+"bonus_armor": 71,
+"armor": 626
 },
 "classes": [
 1
@@ -97676,16 +97676,16 @@
 "id": 272788,
 "name": "Premier Marshal's Plate Legguards",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 4,
 "slot": "LEGS",
 "stats": {
-"agility": 13,
-"strength": 21,
-"stamina": 34,
-"armor": 646
+"agility": 14,
+"strength": 22,
+"stamina": 35,
+"armor": 693
 },
 "classes": [
 1
@@ -97696,16 +97696,16 @@
 "id": 272789,
 "name": "Premier Marshal's Plate Shoulderguards",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 4,
 "slot": "SHOULDER",
 "stats": {
 "strength": 14,
-"stamina": 26,
+"stamina": 27,
 "crit_rating": 14,
-"armor": 553
+"armor": 578
 },
 "classes": [
 1
@@ -97716,15 +97716,15 @@
 "id": 272790,
 "name": "Premier Knight-Captain's Plate Bracers",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 4,
 "slot": "WRIST",
 "stats": {
 "strength": 13,
-"stamina": 21,
-"armor": 323
+"stamina": 22,
+"armor": 337
 },
 "classes": [
 1
@@ -97735,7 +97735,7 @@
 "id": 272791,
 "name": "Premier Knight-Captain's Plate Girdle",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 4,
@@ -97743,8 +97743,8 @@
 "stats": {
 "agility": 10,
 "strength": 17,
-"stamina": 26,
-"armor": 415
+"stamina": 27,
+"armor": 433
 },
 "classes": [
 1
@@ -97755,16 +97755,16 @@
 "id": 272792,
 "name": "Premier Knight-Champion's Plate Boots",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 4,
 "slot": "FEET",
 "stats": {
-"agility": 11,
+"agility": 12,
 "strength": 13,
-"stamina": 28,
-"armor": 507
+"stamina": 29,
+"armor": 530
 },
 "classes": [
 1
@@ -97775,7 +97775,7 @@
 "id": 272793,
 "name": "Premier Lieutenant Commander's Plate Gauntlets",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 4,
@@ -97783,8 +97783,8 @@
 "stats": {
 "agility": 14,
 "strength": 14,
-"stamina": 26,
-"armor": 461
+"stamina": 27,
+"armor": 482
 },
 "classes": [
 1
@@ -97921,17 +97921,17 @@
 "id": 272802,
 "name": "Premier Field Marshal's Dreadweave Coronal",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "HEAD",
 "stats": {
 "intellect": 20,
-"stamina": 34,
+"stamina": 35,
 "spell_power": 16,
-"bonus_armor": 40,
-"armor": 81
+"bonus_armor": 41,
+"armor": 85
 },
 "classes": [
 9
@@ -97942,16 +97942,16 @@
 "id": 272803,
 "name": "Premier Marshal's Dreadweave Leggings",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "LEGS",
 "stats": {
-"intellect": 20,
-"stamina": 34,
-"spell_power": 18,
-"armor": 88
+"intellect": 21,
+"stamina": 35,
+"spell_power": 19,
+"armor": 94
 },
 "classes": [
 9
@@ -97962,17 +97962,17 @@
 "id": 272804,
 "name": "Premier Marshal's Dreadweave Shoulders",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "SHOULDER",
 "stats": {
 "intellect": 12,
-"stamina": 26,
+"stamina": 27,
 "crit_rating": 7,
 "spell_power": 14,
-"armor": 75
+"armor": 78
 },
 "classes": [
 9
@@ -97983,17 +97983,17 @@
 "id": 272805,
 "name": "Premier Field Marshal's Dreadweave Robe",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "ROBE",
 "stats": {
-"intellect": 12,
-"stamina": 34,
+"intellect": 13,
+"stamina": 35,
 "crit_rating": 7,
-"spell_power": 23,
-"armor": 100
+"spell_power": 24,
+"armor": 107
 },
 "classes": [
 9
@@ -98004,16 +98004,16 @@
 "id": 272806,
 "name": "Premier Knight-Captain's Dreadweave Cuffs",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "WRIST",
 "stats": {
 "intellect": 10,
-"stamina": 20,
+"stamina": 21,
 "spell_power": 12,
-"armor": 44
+"armor": 46
 },
 "classes": [
 9
@@ -98024,16 +98024,16 @@
 "id": 272807,
 "name": "Premier Knight-Champion's Dreadweave Boots",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "FEET",
 "stats": {
 "intellect": 12,
-"stamina": 26,
-"spell_power": 18,
-"armor": 69
+"stamina": 27,
+"spell_power": 19,
+"armor": 72
 },
 "classes": [
 9
@@ -98044,16 +98044,16 @@
 "id": 272808,
 "name": "Premier Lieutenant Commander's Dreadweave Gloves",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "HAND",
 "stats": {
 "intellect": 17,
-"stamina": 26,
+"stamina": 27,
 "spell_power": 12,
-"armor": 63
+"armor": 65
 },
 "classes": [
 9
@@ -98067,16 +98067,16 @@
 "id": 272809,
 "name": "Premier Knight-Captain's Dreadweave Sash",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "WAIST",
 "stats": {
 "intellect": 17,
-"stamina": 26,
+"stamina": 27,
 "spell_power": 12,
-"armor": 56
+"armor": 59
 },
 "classes": [
 9
@@ -98250,17 +98250,17 @@
 "id": 272818,
 "name": "Premier Field Marshal's Voidcloth Headdress",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "HEAD",
 "stats": {
 "intellect": 17,
-"stamina": 34,
+"stamina": 35,
 "crit_rating": 7,
 "spell_power": 19,
-"armor": 81
+"armor": 85
 },
 "classes": [
 5
@@ -98271,17 +98271,17 @@
 "id": 272819,
 "name": "Premier Marshal's Voidcloth Pants",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "LEGS",
 "stats": {
-"intellect": 18,
-"stamina": 34,
+"intellect": 19,
+"stamina": 35,
 "crit_rating": 7,
-"spell_power": 18,
-"armor": 88
+"spell_power": 19,
+"armor": 94
 },
 "classes": [
 5
@@ -98292,16 +98292,16 @@
 "id": 272820,
 "name": "Premier Marshal's Voidcloth Mantle",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "SHOULDER",
 "stats": {
 "intellect": 14,
-"stamina": 26,
+"stamina": 27,
 "spell_power": 16,
-"armor": 75
+"armor": 78
 },
 "classes": [
 5
@@ -98312,17 +98312,17 @@
 "id": 272821,
 "name": "Premier Field Marshal's Voidcloth Vestments",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "ROBE",
 "stats": {
-"intellect": 16,
-"stamina": 34,
-"spell_power": 21,
-"bonus_armor": 40,
-"armor": 100
+"intellect": 17,
+"stamina": 35,
+"spell_power": 22,
+"bonus_armor": 42,
+"armor": 107
 },
 "classes": [
 5
@@ -98333,16 +98333,16 @@
 "id": 272822,
 "name": "Premier Knight-Captain's Voidcloth Bracers",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "WRIST",
 "stats": {
 "intellect": 10,
-"stamina": 20,
+"stamina": 21,
 "spell_power": 12,
-"armor": 44
+"armor": 46
 },
 "classes": [
 5
@@ -98353,16 +98353,16 @@
 "id": 272823,
 "name": "Premier Knight-Champion's Voidcloth Sandals",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "FEET",
 "stats": {
 "intellect": 13,
-"stamina": 26,
-"spell_power": 19,
-"armor": 69
+"stamina": 27,
+"spell_power": 20,
+"armor": 72
 },
 "classes": [
 5
@@ -98373,16 +98373,16 @@
 "id": 272824,
 "name": "Premier Lieutenant Commander's Voidcloth Gloves",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "HAND",
 "stats": {
 "intellect": 15,
-"stamina": 26,
+"stamina": 27,
 "spell_power": 14,
-"armor": 63
+"armor": 65
 },
 "classes": [
 5
@@ -98396,16 +98396,16 @@
 "id": 272825,
 "name": "Premier Knight-Captain's Voidcloth Sash",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "WAIST",
 "stats": {
 "intellect": 17,
-"stamina": 26,
+"stamina": 27,
 "spell_power": 11,
-"armor": 56
+"armor": 59
 },
 "classes": [
 5
@@ -98496,15 +98496,15 @@
 "id": 272838,
 "name": "Premier Grand Marshal's Aegis",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 6,
 "slot": "SHIELD",
 "stats": {
-"strength": 9,
-"stamina": 21,
-"armor": 2468
+"strength": 11,
+"stamina": 19,
+"armor": 2575
 },
 "bind": "ON_ACQUIRE",
 "fx": [
@@ -98515,20 +98515,20 @@
 "id": 272839,
 "name": "Premier Grand Marshal's Handaxe",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 2,
 "sub": 0,
 "slot": "WEAPON",
 "stats": {
-"stamina": 2,
-"crit_rating": 14,
-"attack_power": 24,
-"dps": 47.2
+"stamina": 14,
+"crit_rating": 7,
+"attack_power": 21,
+"dps": 49.7
 },
 "wpn": {
-"min": 109,
-"max": 165,
+"min": 115,
+"max": 173,
 "speed": 2.9
 },
 "bind": "ON_ACQUIRE"
@@ -98537,20 +98537,20 @@
 "id": 272840,
 "name": "Premier Grand Marshal's Sunderer",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 2,
 "sub": 1,
 "slot": "TWOHWEAPON",
 "stats": {
-"strength": 23,
-"stamina": 35,
+"strength": 19,
+"stamina": 36,
 "crit_rating": 14,
-"dps": 61.6
+"dps": 64.6
 },
 "wpn": {
-"min": 187,
-"max": 281,
+"min": 196,
+"max": 295,
 "speed": 3.8
 },
 "bind": "ON_ACQUIRE"
@@ -98559,19 +98559,19 @@
 "id": 272841,
 "name": "Premier Grand Marshal's Bullseye",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 2,
 "sub": 2,
 "slot": "RANGED",
 "stats": {
-"stamina": 6,
-"attack_power": 32,
-"dps": 36.9
+"stamina": 10,
+"attack_power": 20,
+"dps": 38.6
 },
 "wpn": {
-"min": 53,
-"max": 80,
+"min": 55,
+"max": 84,
 "speed": 1.8
 },
 "bind": "ON_ACQUIRE"
@@ -98580,19 +98580,19 @@
 "id": 272842,
 "name": "Premier Grand Marshal's Repeater",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 2,
 "sub": 18,
 "slot": "RANGEDRIGHT",
 "stats": {
-"stamina": 6,
-"attack_power": 32,
-"dps": 36.9
+"stamina": 10,
+"attack_power": 20,
+"dps": 38.8
 },
 "wpn": {
-"min": 85,
-"max": 129,
+"min": 90,
+"max": 135,
 "speed": 2.9
 },
 "bind": "ON_ACQUIRE"
@@ -98601,20 +98601,20 @@
 "id": 272843,
 "name": "Premier Grand Marshal's Dirk",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 2,
 "sub": 15,
 "slot": "WEAPON",
 "stats": {
-"stamina": 2,
-"crit_rating": 14,
-"attack_power": 24,
-"dps": 47.2
+"stamina": 14,
+"crit_rating": 7,
+"attack_power": 21,
+"dps": 49.8
 },
 "wpn": {
-"min": 75,
-"max": 114,
+"min": 79,
+"max": 120,
 "speed": 2.0
 },
 "bind": "ON_ACQUIRE"
@@ -98623,20 +98623,20 @@
 "id": 272844,
 "name": "Premier Grand Marshal's Right Hand Blade",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 2,
 "sub": 13,
 "slot": "WEAPONMAINHAND",
 "stats": {
-"stamina": 2,
-"crit_rating": 14,
-"attack_power": 24,
-"dps": 47.2
+"stamina": 14,
+"crit_rating": 7,
+"attack_power": 21,
+"dps": 49.7
 },
 "wpn": {
-"min": 109,
-"max": 165,
+"min": 115,
+"max": 173,
 "speed": 2.9
 },
 "bind": "ON_ACQUIRE"
@@ -98645,20 +98645,20 @@
 "id": 272845,
 "name": "Premier Grand Marshal's Left Hand Blade",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 2,
 "sub": 13,
 "slot": "WEAPONOFFHAND",
 "stats": {
-"stamina": 2,
-"crit_rating": 14,
-"attack_power": 24,
-"dps": 47.2
+"stamina": 14,
+"crit_rating": 7,
+"attack_power": 21,
+"dps": 49.7
 },
 "wpn": {
-"min": 109,
-"max": 165,
+"min": 115,
+"max": 173,
 "speed": 2.9
 },
 "bind": "ON_ACQUIRE"
@@ -98667,19 +98667,19 @@
 "id": 272846,
 "name": "Premier Grand Marshal's Hand Cannon",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 2,
 "sub": 3,
 "slot": "RANGEDRIGHT",
 "stats": {
-"stamina": 6,
-"attack_power": 32,
-"dps": 36.9
+"stamina": 10,
+"attack_power": 20,
+"dps": 38.8
 },
 "wpn": {
-"min": 85,
-"max": 129,
+"min": 90,
+"max": 135,
 "speed": 2.9
 },
 "bind": "ON_ACQUIRE"
@@ -98688,20 +98688,20 @@
 "id": 272847,
 "name": "Premier Grand Marshal's Punisher",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 2,
 "sub": 4,
 "slot": "WEAPON",
 "stats": {
-"stamina": 2,
-"crit_rating": 14,
-"attack_power": 24,
-"dps": 47.2
+"stamina": 14,
+"crit_rating": 7,
+"attack_power": 21,
+"dps": 49.7
 },
 "wpn": {
-"min": 109,
-"max": 165,
+"min": 115,
+"max": 173,
 "speed": 2.9
 },
 "bind": "ON_ACQUIRE"
@@ -98710,20 +98710,20 @@
 "id": 272848,
 "name": "Premier Grand Marshal's Battle Hammer",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 2,
 "sub": 5,
 "slot": "TWOHWEAPON",
 "stats": {
-"strength": 23,
-"stamina": 35,
+"strength": 19,
+"stamina": 36,
 "crit_rating": 14,
-"dps": 61.6
+"dps": 64.6
 },
 "wpn": {
-"min": 187,
-"max": 281,
+"min": 196,
+"max": 295,
 "speed": 3.8
 },
 "bind": "ON_ACQUIRE"
@@ -98732,20 +98732,20 @@
 "id": 272849,
 "name": "Premier Grand Marshal's Glaive",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 2,
 "sub": 6,
 "slot": "TWOHWEAPON",
 "stats": {
-"strength": 23,
-"stamina": 35,
+"strength": 19,
+"stamina": 36,
 "crit_rating": 14,
-"dps": 61.6
+"dps": 64.6
 },
 "wpn": {
-"min": 187,
-"max": 281,
+"min": 196,
+"max": 295,
 "speed": 3.8
 },
 "bind": "ON_ACQUIRE"
@@ -98754,20 +98754,20 @@
 "id": 272850,
 "name": "Premier Grand Marshal's Stave",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 2,
 "sub": 10,
 "slot": "TWOHWEAPON",
 "stats": {
-"intellect": 20,
-"stamina": 36,
-"spell_penetration": 5,
-"dps": 45.7
+"intellect": 18,
+"stamina": 37,
+"spell_penetration": 10,
+"dps": 48.0
 },
 "wpn": {
-"min": 109,
-"max": 165,
+"min": 115,
+"max": 173,
 "speed": 3.0
 },
 "bind": "ON_ACQUIRE"
@@ -98776,20 +98776,20 @@
 "id": 272851,
 "name": "Premier Grand Marshal's Claymore",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 2,
 "sub": 8,
 "slot": "TWOHWEAPON",
 "stats": {
-"strength": 23,
-"stamina": 35,
+"strength": 19,
+"stamina": 36,
 "crit_rating": 14,
-"dps": 61.6
+"dps": 64.6
 },
 "wpn": {
-"min": 187,
-"max": 281,
+"min": 196,
+"max": 295,
 "speed": 3.8
 },
 "bind": "ON_ACQUIRE"
@@ -98885,20 +98885,20 @@
 "id": 272856,
 "name": "Premier Grand Marshal's Mageblade",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 2,
 "sub": 15,
 "slot": "WEAPONMAINHAND",
 "stats": {
-"intellect": 7,
-"stamina": 8,
-"crit_rating": 14,
-"dps": 31.5
+"intellect": 11,
+"stamina": 14,
+"crit_rating": 7,
+"dps": 33.0
 },
 "wpn": {
-"min": 44,
-"max": 82,
+"min": 46,
+"max": 86,
 "speed": 2.0
 },
 "bind": "ON_ACQUIRE"
@@ -98907,20 +98907,20 @@
 "id": 272857,
 "name": "Premier Grand Marshal's Warhammer",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 2,
 "sub": 4,
 "slot": "WEAPONMAINHAND",
 "stats": {
 "intellect": 7,
-"stamina": 12,
-"mp5": 5,
-"dps": 31.6
+"stamina": 14,
+"mp5": 4,
+"dps": 33.1
 },
 "wpn": {
-"min": 64,
-"max": 119,
+"min": 67,
+"max": 125,
 "speed": 2.9
 },
 "bind": "ON_ACQUIRE"
@@ -98929,21 +98929,21 @@
 "id": 272858,
 "name": "Premier Grand Marshal's Demolisher",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 2,
 "sub": 5,
 "slot": "TWOHWEAPON",
 "stats": {
-"intellect": 24,
-"strength": 15,
-"stamina": 25,
-"spell_power": 24,
-"dps": 61.6
+"intellect": 21,
+"strength": 14,
+"stamina": 26,
+"spell_power": 25,
+"dps": 64.6
 },
 "wpn": {
-"min": 187,
-"max": 281,
+"min": 196,
+"max": 295,
 "speed": 3.8
 },
 "bind": "ON_ACQUIRE"
@@ -98952,20 +98952,20 @@
 "id": 272859,
 "name": "Premier Grand Marshal's Swiftblade",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 2,
 "sub": 7,
 "slot": "WEAPON",
 "stats": {
-"stamina": 2,
-"crit_rating": 14,
-"attack_power": 24,
-"dps": 47.2
+"stamina": 14,
+"crit_rating": 7,
+"attack_power": 21,
+"dps": 49.7
 },
 "wpn": {
-"min": 68,
-"max": 102,
+"min": 71,
+"max": 108,
 "speed": 1.8
 },
 "bind": "ON_ACQUIRE"
@@ -99014,17 +99014,17 @@
 "id": 273327,
 "name": "Premier Knight-Captain's Luminous Armguards",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 4,
 "slot": "WRIST",
 "stats": {
 "intellect": 12,
-"stamina": 20,
+"stamina": 21,
 "spell_damage": 6,
-"healing": 18,
-"armor": 323
+"healing": 19,
+"armor": 337
 },
 "classes": [
 2
@@ -99035,18 +99035,18 @@
 "id": 273328,
 "name": "Premier Knight-Captain's Luminous Belt",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 4,
 "slot": "WAIST",
 "stats": {
 "intellect": 11,
-"stamina": 26,
+"stamina": 27,
 "spell_damage": 8,
-"healing": 24,
+"healing": 25,
 "mp5": 4,
-"armor": 415
+"armor": 433
 },
 "classes": [
 2
@@ -99057,17 +99057,17 @@
 "id": 273329,
 "name": "Premier Lieutenant Commander's Luminous Gloves",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 4,
 "slot": "HAND",
 "stats": {
 "intellect": 12,
-"stamina": 28,
+"stamina": 29,
 "spell_damage": 8,
-"healing": 26,
-"armor": 461
+"healing": 27,
+"armor": 482
 },
 "classes": [
 2
@@ -99081,18 +99081,18 @@
 "id": 273330,
 "name": "Premier Knight-Champion's Luminous Boots",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 4,
 "slot": "FEET",
 "stats": {
 "intellect": 11,
-"stamina": 26,
+"stamina": 27,
 "spell_damage": 8,
-"healing": 26,
+"healing": 27,
 "mp5": 4,
-"armor": 507
+"armor": 530
 },
 "classes": [
 2
@@ -99103,19 +99103,19 @@
 "id": 273331,
 "name": "Premier Field Marshal's Luminous Chestplate",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 4,
 "slot": "CHEST",
 "stats": {
-"intellect": 13,
-"stamina": 33,
+"intellect": 14,
+"stamina": 34,
 "crit_rating": 7,
 "spell_damage": 11,
-"healing": 33,
+"healing": 34,
 "mp5": 5,
-"armor": 738
+"armor": 792
 },
 "classes": [
 2
@@ -99126,18 +99126,18 @@
 "id": 273332,
 "name": "Premier Field Marshal's Luminous Faceguard",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 4,
 "slot": "HEAD",
 "stats": {
 "intellect": 15,
-"stamina": 34,
+"stamina": 35,
 "spell_damage": 10,
-"healing": 29,
+"healing": 30,
 "mp5": 5,
-"armor": 599
+"armor": 626
 },
 "classes": [
 2
@@ -99148,18 +99148,18 @@
 "id": 273333,
 "name": "Premier Marshal's Luminous Legplates",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 4,
 "slot": "LEGS",
 "stats": {
-"intellect": 18,
-"stamina": 34,
+"intellect": 19,
+"stamina": 35,
 "crit_rating": 7,
 "spell_damage": 11,
-"healing": 33,
-"armor": 646
+"healing": 34,
+"armor": 693
 },
 "classes": [
 2
@@ -99170,18 +99170,18 @@
 "id": 273334,
 "name": "Premier Marshal's Luminous Pauldrons",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 4,
 "slot": "SHOULDER",
 "stats": {
 "intellect": 12,
-"stamina": 26,
+"stamina": 27,
 "spell_damage": 8,
-"healing": 24,
+"healing": 25,
 "mp5": 4,
-"armor": 553
+"armor": 578
 },
 "classes": [
 2
@@ -99192,17 +99192,17 @@
 "id": 273336,
 "name": "Premier Centurion's Mail Boots",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "FEET",
 "stats": {
 "intellect": 10,
-"stamina": 21,
+"stamina": 22,
 "crit_rating": 14,
 "spell_power": 10,
-"armor": 286
+"armor": 298
 },
 "classes": [
 7
@@ -99216,16 +99216,16 @@
 "id": 273337,
 "name": "Premier Champion's Mail Gauntlets",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "HAND",
 "stats": {
 "intellect": 14,
-"stamina": 26,
-"spell_power": 16,
-"armor": 260
+"stamina": 27,
+"spell_power": 17,
+"armor": 271
 },
 "classes": [
 7
@@ -99236,16 +99236,16 @@
 "id": 273338,
 "name": "Premier Legionnaire's Mail Waistband",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "WAIST",
 "stats": {
-"intellect": 18,
-"stamina": 28,
+"intellect": 19,
+"stamina": 29,
 "spell_power": 14,
-"armor": 234
+"armor": 244
 },
 "classes": [
 7
@@ -99256,16 +99256,16 @@
 "id": 273339,
 "name": "Premier Legionnaire's Mail Bracers",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "WRIST",
 "stats": {
 "intellect": 10,
-"stamina": 20,
+"stamina": 21,
 "spell_power": 12,
-"armor": 182
+"armor": 190
 },
 "classes": [
 7
@@ -99276,17 +99276,17 @@
 "id": 273340,
 "name": "Premier Warlord's Mail Armor",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "CHEST",
 "stats": {
-"intellect": 14,
-"stamina": 34,
-"crit_rating": 14,
-"spell_power": 16,
-"armor": 416
+"intellect": 15,
+"stamina": 35,
+"crit_rating": 15,
+"spell_power": 17,
+"armor": 446
 },
 "classes": [
 7
@@ -99297,17 +99297,17 @@
 "id": 273341,
 "name": "Premier Warlord's Mail Helm",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "HEAD",
 "stats": {
 "intellect": 14,
-"stamina": 34,
+"stamina": 35,
 "crit_rating": 14,
 "spell_power": 16,
-"armor": 338
+"armor": 353
 },
 "classes": [
 7
@@ -99318,17 +99318,17 @@
 "id": 273342,
 "name": "Premier General's Mail Leggings",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "LEGS",
 "stats": {
-"intellect": 14,
-"stamina": 34,
-"crit_rating": 14,
-"spell_power": 16,
-"armor": 364
+"intellect": 15,
+"stamina": 35,
+"crit_rating": 15,
+"spell_power": 17,
+"armor": 390
 },
 "classes": [
 7
@@ -99339,16 +99339,16 @@
 "id": 273343,
 "name": "Premier General's Mail Spaulders",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "SHOULDER",
 "stats": {
 "intellect": 12,
-"stamina": 28,
+"stamina": 29,
 "spell_power": 14,
-"armor": 312
+"armor": 326
 },
 "classes": [
 7
@@ -99359,17 +99359,17 @@
 "id": 273344,
 "name": "Premier Centurion's Ringmail Boots",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "FEET",
 "stats": {
 "intellect": 14,
-"stamina": 21,
+"stamina": 22,
 "spell_damage": 10,
-"healing": 31,
-"armor": 286
+"healing": 32,
+"armor": 298
 },
 "classes": [
 7
@@ -99383,18 +99383,18 @@
 "id": 273345,
 "name": "Premier Champion's Ringmail Gauntlets",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "HAND",
 "stats": {
 "intellect": 10,
-"stamina": 26,
+"stamina": 27,
 "spell_damage": 8,
-"healing": 26,
+"healing": 27,
 "spirit": 11,
-"armor": 260
+"armor": 271
 },
 "classes": [
 7
@@ -99405,18 +99405,18 @@
 "id": 273346,
 "name": "Premier Legionnaire's Ringmail Waistband",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "WAIST",
 "stats": {
 "intellect": 12,
-"stamina": 26,
+"stamina": 27,
 "spell_damage": 7,
-"healing": 22,
+"healing": 23,
 "spirit": 11,
-"armor": 234
+"armor": 244
 },
 "classes": [
 7
@@ -99427,17 +99427,17 @@
 "id": 273347,
 "name": "Premier Legionnaire's Ringmail Bracers",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "WRIST",
 "stats": {
 "intellect": 12,
-"stamina": 20,
+"stamina": 21,
 "spell_damage": 6,
-"healing": 18,
-"armor": 182
+"healing": 19,
+"armor": 190
 },
 "classes": [
 7
@@ -99448,18 +99448,18 @@
 "id": 273348,
 "name": "Premier Warlord's Ringmail Armor",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "CHEST",
 "stats": {
-"intellect": 14,
-"stamina": 34,
-"crit_rating": 14,
+"intellect": 15,
+"stamina": 35,
+"crit_rating": 15,
 "spell_damage": 10,
-"healing": 31,
-"armor": 416
+"healing": 32,
+"armor": 446
 },
 "classes": [
 7
@@ -99470,18 +99470,18 @@
 "id": 273349,
 "name": "Premier Warlord's Ringmail Helm",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "HEAD",
 "stats": {
 "intellect": 11,
-"stamina": 37,
+"stamina": 38,
 "spell_damage": 11,
-"healing": 33,
+"healing": 34,
 "spirit": 10,
-"armor": 338
+"armor": 353
 },
 "classes": [
 7
@@ -99492,18 +99492,18 @@
 "id": 273350,
 "name": "Premier General's Ringmail Leggings",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "LEGS",
 "stats": {
-"intellect": 14,
-"stamina": 34,
-"crit_rating": 14,
+"intellect": 15,
+"stamina": 35,
+"crit_rating": 15,
 "spell_damage": 10,
-"healing": 31,
-"armor": 364
+"healing": 32,
+"armor": 390
 },
 "classes": [
 7
@@ -99514,18 +99514,18 @@
 "id": 273351,
 "name": "Premier General's Ringmail Spaulders",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "SHOULDER",
 "stats": {
 "intellect": 13,
-"stamina": 26,
+"stamina": 27,
 "spell_damage": 7,
-"healing": 22,
+"healing": 23,
 "spirit": 9,
-"armor": 312
+"armor": 326
 },
 "classes": [
 7
@@ -100290,16 +100290,16 @@
 "id": 273389,
 "name": "Premier Knight-Captain's Lunarhide Bracers",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "WRIST",
 "stats": {
 "intellect": 10,
-"stamina": 21,
+"stamina": 22,
 "spell_power": 7,
-"armor": 86
+"armor": 90
 },
 "classes": [
 11
@@ -100310,16 +100310,16 @@
 "id": 273390,
 "name": "Premier Knight-Captain's Lunarhide Waistguard",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "WAIST",
 "stats": {
 "intellect": 14,
-"stamina": 28,
+"stamina": 29,
 "spell_power": 11,
-"armor": 111
+"armor": 115
 },
 "classes": [
 11
@@ -100330,16 +100330,16 @@
 "id": 273391,
 "name": "Premier Lieutenant Commander's Lunarhide Gauntlets",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "HAND",
 "stats": {
 "intellect": 14,
-"stamina": 28,
-"spell_power": 11,
-"armor": 123
+"stamina": 29,
+"spell_power": 12,
+"armor": 128
 },
 "classes": [
 11
@@ -100353,17 +100353,17 @@
 "id": 273392,
 "name": "Premier Marshal's Lunarhide Spaulders",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "SHOULDER",
 "stats": {
 "intellect": 11,
-"stamina": 28,
+"stamina": 29,
 "spell_power": 11,
-"bonus_armor": 70,
-"armor": 148
+"bonus_armor": 72,
+"armor": 154
 },
 "classes": [
 11
@@ -100374,17 +100374,17 @@
 "id": 273393,
 "name": "Premier Marshal's Lunarhide Legguards",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "LEGS",
 "stats": {
-"intellect": 15,
-"stamina": 34,
-"crit_rating": 14,
-"spell_power": 14,
-"armor": 173
+"intellect": 16,
+"stamina": 35,
+"crit_rating": 15,
+"spell_power": 15,
+"armor": 184
 },
 "classes": [
 11
@@ -100395,16 +100395,16 @@
 "id": 273394,
 "name": "Premier Field Marshal's Lunarhide Helmet",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "HEAD",
 "stats": {
 "intellect": 18,
-"stamina": 37,
+"stamina": 38,
 "spell_power": 13,
-"armor": 160
+"armor": 167
 },
 "classes": [
 11
@@ -100415,17 +100415,17 @@
 "id": 273395,
 "name": "Premier Field Marshal's Lunarhide Breastplate",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "CHEST",
 "stats": {
-"intellect": 15,
-"stamina": 34,
-"crit_rating": 14,
-"spell_power": 14,
-"armor": 197
+"intellect": 16,
+"stamina": 35,
+"crit_rating": 15,
+"spell_power": 15,
+"armor": 210
 },
 "classes": [
 11
@@ -100436,16 +100436,16 @@
 "id": 273396,
 "name": "Premier Knight-Champion's Lunarhide Boots",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "FEET",
 "stats": {
 "intellect": 14,
-"stamina": 28,
+"stamina": 29,
 "spell_power": 11,
-"armor": 136
+"armor": 141
 },
 "classes": [
 11
@@ -100456,17 +100456,17 @@
 "id": 273397,
 "name": "Premier Knight-Captain's Dreamhide Bracers",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "WRIST",
 "stats": {
 "intellect": 12,
-"stamina": 20,
+"stamina": 21,
 "spell_damage": 6,
-"healing": 18,
-"armor": 86
+"healing": 19,
+"armor": 90
 },
 "classes": [
 11
@@ -100477,18 +100477,18 @@
 "id": 273398,
 "name": "Premier Knight-Captain's Dreamhide Waistguard",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "WAIST",
 "stats": {
 "intellect": 12,
-"stamina": 26,
+"stamina": 27,
 "spell_damage": 6,
-"healing": 18,
+"healing": 19,
 "spirit": 12,
-"armor": 111
+"armor": 115
 },
 "classes": [
 11
@@ -100499,18 +100499,18 @@
 "id": 273399,
 "name": "Premier Lieutenant Commander's Dreamhide Gauntlets",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "HAND",
 "stats": {
 "intellect": 14,
-"stamina": 26,
+"stamina": 27,
 "spell_damage": 7,
-"healing": 22,
+"healing": 23,
 "spirit": 8,
-"armor": 123
+"armor": 128
 },
 "classes": [
 11
@@ -100524,18 +100524,18 @@
 "id": 273400,
 "name": "Premier Marshal's Dreamhide Spaulders",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "SHOULDER",
 "stats": {
 "intellect": 10,
-"stamina": 28,
+"stamina": 29,
 "spell_damage": 7,
-"healing": 22,
+"healing": 23,
 "spirit": 7,
-"armor": 148
+"armor": 154
 },
 "classes": [
 11
@@ -100546,18 +100546,18 @@
 "id": 273401,
 "name": "Premier Marshal's Dreamhide Legguards",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "LEGS",
 "stats": {
-"intellect": 14,
-"stamina": 37,
+"intellect": 15,
+"stamina": 39,
 "spell_damage": 11,
-"healing": 33,
+"healing": 34,
 "spirit": 5,
-"armor": 173
+"armor": 184
 },
 "classes": [
 11
@@ -100568,18 +100568,18 @@
 "id": 273402,
 "name": "Premier Field Marshal's Dreamhide Helmet",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "HEAD",
 "stats": {
 "intellect": 14,
-"stamina": 34,
+"stamina": 35,
 "spell_damage": 11,
-"healing": 33,
+"healing": 34,
 "spirit": 13,
-"armor": 160
+"armor": 167
 },
 "classes": [
 11
@@ -100590,18 +100590,18 @@
 "id": 273403,
 "name": "Premier Field Marshal's Dreamhide Breastplate",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "CHEST",
 "stats": {
-"intellect": 12,
-"stamina": 34,
-"spell_damage": 15,
-"healing": 44,
+"intellect": 13,
+"stamina": 35,
+"spell_damage": 16,
+"healing": 46,
 "spirit": 8,
-"armor": 197
+"armor": 210
 },
 "classes": [
 11
@@ -100612,18 +100612,18 @@
 "id": 273404,
 "name": "Premier Knight-Champion's Dreamhide Boots",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "FEET",
 "stats": {
 "intellect": 14,
-"stamina": 26,
+"stamina": 27,
 "spell_damage": 7,
-"healing": 22,
+"healing": 23,
 "spirit": 8,
-"armor": 136
+"armor": 141
 },
 "classes": [
 11
@@ -100634,17 +100634,17 @@
 "id": 273405,
 "name": "Premier Warlord's Wyrmhide Hauberk",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "CHEST",
 "stats": {
-"intellect": 15,
-"stamina": 34,
-"crit_rating": 14,
-"spell_power": 14,
-"armor": 197
+"intellect": 16,
+"stamina": 35,
+"crit_rating": 15,
+"spell_power": 15,
+"armor": 210
 },
 "classes": [
 11
@@ -100655,16 +100655,16 @@
 "id": 273406,
 "name": "Premier Warlord's Wyrmhide Helmet",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "HEAD",
 "stats": {
 "intellect": 18,
-"stamina": 37,
+"stamina": 38,
 "spell_power": 13,
-"armor": 160
+"armor": 167
 },
 "classes": [
 11
@@ -100675,17 +100675,17 @@
 "id": 273407,
 "name": "Premier General's Wyrmhide Epaulets",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "SHOULDER",
 "stats": {
 "intellect": 11,
-"stamina": 28,
+"stamina": 29,
 "spell_power": 11,
-"bonus_armor": 70,
-"armor": 148
+"bonus_armor": 72,
+"armor": 154
 },
 "classes": [
 11
@@ -100696,17 +100696,17 @@
 "id": 273408,
 "name": "Premier General's Wyrmhide Leggings",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "LEGS",
 "stats": {
-"intellect": 15,
-"stamina": 34,
-"crit_rating": 14,
-"spell_power": 14,
-"armor": 173
+"intellect": 16,
+"stamina": 35,
+"crit_rating": 15,
+"spell_power": 15,
+"armor": 184
 },
 "classes": [
 11
@@ -100717,16 +100717,16 @@
 "id": 273409,
 "name": "Premier Legionnaire's Wyrmhide Bracers",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "WRIST",
 "stats": {
 "intellect": 10,
-"stamina": 21,
+"stamina": 22,
 "spell_power": 7,
-"armor": 86
+"armor": 90
 },
 "classes": [
 11
@@ -100737,16 +100737,16 @@
 "id": 273410,
 "name": "Premier Centurion's Wyrmhide Boots",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "FEET",
 "stats": {
 "intellect": 14,
-"stamina": 28,
+"stamina": 29,
 "spell_power": 11,
-"armor": 136
+"armor": 141
 },
 "classes": [
 11
@@ -100757,16 +100757,16 @@
 "id": 273411,
 "name": "Premier Champion's Wyrmhide Gloves",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "HAND",
 "stats": {
 "intellect": 14,
-"stamina": 28,
-"spell_power": 11,
-"armor": 123
+"stamina": 29,
+"spell_power": 12,
+"armor": 128
 },
 "classes": [
 11
@@ -100780,16 +100780,16 @@
 "id": 273412,
 "name": "Premier Legionnaire's Wyrmhide Belt",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "WAIST",
 "stats": {
 "intellect": 14,
-"stamina": 28,
+"stamina": 29,
 "spell_power": 11,
-"armor": 111
+"armor": 115
 },
 "classes": [
 11
@@ -100800,18 +100800,18 @@
 "id": 273413,
 "name": "Premier Warlord's Kodohide Hauberk",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "CHEST",
 "stats": {
-"intellect": 12,
-"stamina": 34,
-"spell_damage": 15,
-"healing": 44,
+"intellect": 13,
+"stamina": 35,
+"spell_damage": 16,
+"healing": 46,
 "spirit": 8,
-"armor": 197
+"armor": 210
 },
 "classes": [
 11
@@ -100822,18 +100822,18 @@
 "id": 273414,
 "name": "Premier Warlord's Kodohide Helmet",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "HEAD",
 "stats": {
 "intellect": 14,
-"stamina": 34,
+"stamina": 35,
 "spell_damage": 11,
-"healing": 33,
+"healing": 34,
 "spirit": 13,
-"armor": 160
+"armor": 167
 },
 "classes": [
 11
@@ -100844,18 +100844,18 @@
 "id": 273415,
 "name": "Premier General's Kodohide Epaulets",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "SHOULDER",
 "stats": {
 "intellect": 10,
-"stamina": 28,
+"stamina": 29,
 "spell_damage": 7,
-"healing": 22,
+"healing": 23,
 "spirit": 7,
-"armor": 148
+"armor": 154
 },
 "classes": [
 11
@@ -100866,18 +100866,18 @@
 "id": 273416,
 "name": "Premier General's Kodohide Leggings",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "LEGS",
 "stats": {
-"intellect": 14,
-"stamina": 37,
+"intellect": 15,
+"stamina": 39,
 "spell_damage": 11,
-"healing": 33,
+"healing": 34,
 "spirit": 5,
-"armor": 173
+"armor": 184
 },
 "classes": [
 11
@@ -100888,17 +100888,17 @@
 "id": 273417,
 "name": "Premier Legionnaire's Kodohide Bracers",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "WRIST",
 "stats": {
 "intellect": 12,
-"stamina": 20,
+"stamina": 21,
 "spell_damage": 6,
-"healing": 18,
-"armor": 86
+"healing": 19,
+"armor": 90
 },
 "classes": [
 11
@@ -100909,18 +100909,18 @@
 "id": 273418,
 "name": "Premier Centurion's Kodohide Boots",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "FEET",
 "stats": {
 "intellect": 14,
-"stamina": 26,
+"stamina": 27,
 "spell_damage": 7,
-"healing": 22,
+"healing": 23,
 "spirit": 8,
-"armor": 136
+"armor": 141
 },
 "classes": [
 11
@@ -100931,18 +100931,18 @@
 "id": 273419,
 "name": "Premier Champion's Kodohide Gloves",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "HAND",
 "stats": {
 "intellect": 14,
-"stamina": 26,
+"stamina": 27,
 "spell_damage": 7,
-"healing": 22,
+"healing": 23,
 "spirit": 8,
-"armor": 123
+"armor": 128
 },
 "classes": [
 11
@@ -100956,18 +100956,18 @@
 "id": 273420,
 "name": "Premier Legionnaire's Kodohide Belt",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 2,
 "slot": "WAIST",
 "stats": {
 "intellect": 12,
-"stamina": 26,
+"stamina": 27,
 "spell_damage": 6,
-"healing": 18,
+"healing": 19,
 "spirit": 12,
-"armor": 111
+"armor": 115
 },
 "classes": [
 11
@@ -100978,18 +100978,18 @@
 "id": 273421,
 "name": "Premier Field Marshal's Mooncloth Headdress",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "HEAD",
 "stats": {
 "intellect": 14,
-"stamina": 34,
+"stamina": 35,
 "spell_damage": 11,
-"healing": 33,
+"healing": 34,
 "spirit": 13,
-"armor": 81
+"armor": 85
 },
 "classes": [
 5
@@ -101000,18 +101000,18 @@
 "id": 273422,
 "name": "Premier Marshal's Mooncloth Pants",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "LEGS",
 "stats": {
-"intellect": 17,
-"stamina": 34,
+"intellect": 18,
+"stamina": 35,
 "spell_damage": 11,
-"healing": 33,
+"healing": 34,
 "spirit": 8,
-"armor": 88
+"armor": 94
 },
 "classes": [
 5
@@ -101022,18 +101022,18 @@
 "id": 273423,
 "name": "Premier Marshal's Mooncloth Mantle",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "SHOULDER",
 "stats": {
 "intellect": 10,
-"stamina": 26,
+"stamina": 27,
 "spell_damage": 9,
-"healing": 26,
+"healing": 27,
 "spirit": 10,
-"armor": 75
+"armor": 78
 },
 "classes": [
 5
@@ -101044,18 +101044,18 @@
 "id": 273424,
 "name": "Premier Field Marshal's Mooncloth Vestments",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "ROBE",
 "stats": {
-"intellect": 14,
-"stamina": 34,
-"spell_damage": 13,
-"healing": 40,
+"intellect": 15,
+"stamina": 35,
+"spell_damage": 14,
+"healing": 42,
 "spirit": 9,
-"armor": 100
+"armor": 107
 },
 "classes": [
 5
@@ -101066,17 +101066,17 @@
 "id": 273425,
 "name": "Premier Knight-Captain's Mooncloth Bracers",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "WRIST",
 "stats": {
 "intellect": 12,
-"stamina": 20,
+"stamina": 21,
 "spell_damage": 6,
-"healing": 18,
-"armor": 44
+"healing": 19,
+"armor": 46
 },
 "classes": [
 5
@@ -101087,18 +101087,18 @@
 "id": 273426,
 "name": "Premier Knight-Champion's Mooncloth Sandals",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "FEET",
 "stats": {
 "intellect": 12,
-"stamina": 26,
+"stamina": 27,
 "spell_damage": 7,
-"healing": 22,
+"healing": 23,
 "spirit": 11,
-"armor": 69
+"armor": 72
 },
 "classes": [
 5
@@ -101109,17 +101109,17 @@
 "id": 273427,
 "name": "Premier Lieutenant Commander's Mooncloth Gloves",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "HAND",
 "stats": {
-"intellect": 12,
-"stamina": 28,
+"intellect": 13,
+"stamina": 29,
 "spell_damage": 9,
-"healing": 26,
-"armor": 63
+"healing": 27,
+"armor": 65
 },
 "classes": [
 5
@@ -101133,18 +101133,18 @@
 "id": 273428,
 "name": "Premier Knight-Captain's Mooncloth Sash",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "WAIST",
 "stats": {
 "intellect": 12,
-"stamina": 26,
+"stamina": 27,
 "spell_damage": 7,
-"healing": 22,
+"healing": 23,
 "spirit": 11,
-"armor": 56
+"armor": 59
 },
 "classes": [
 5
@@ -101155,18 +101155,18 @@
 "id": 273429,
 "name": "Premier Centurion's Silken Boots",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "FEET",
 "stats": {
 "intellect": 12,
-"stamina": 26,
+"stamina": 27,
 "spell_damage": 7,
-"healing": 22,
+"healing": 23,
 "spirit": 11,
-"armor": 69
+"armor": 72
 },
 "classes": [
 5
@@ -101177,17 +101177,17 @@
 "id": 273430,
 "name": "Premier Legionnaire's Silken Bracers",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "WRIST",
 "stats": {
 "intellect": 12,
-"stamina": 20,
+"stamina": 21,
 "spell_damage": 6,
-"healing": 18,
-"armor": 44
+"healing": 19,
+"armor": 46
 },
 "classes": [
 5
@@ -101198,17 +101198,17 @@
 "id": 273431,
 "name": "Premier Champion's Silken Gloves",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "HAND",
 "stats": {
-"intellect": 12,
-"stamina": 28,
+"intellect": 13,
+"stamina": 29,
 "spell_damage": 9,
-"healing": 26,
-"armor": 63
+"healing": 27,
+"armor": 65
 },
 "classes": [
 5
@@ -101222,18 +101222,18 @@
 "id": 273432,
 "name": "Premier Legionnaire's Silken Cinch",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "WAIST",
 "stats": {
 "intellect": 12,
-"stamina": 26,
+"stamina": 27,
 "spell_damage": 7,
-"healing": 22,
+"healing": 23,
 "spirit": 11,
-"armor": 56
+"armor": 59
 },
 "classes": [
 5
@@ -101244,18 +101244,18 @@
 "id": 273433,
 "name": "Premier General's Silken Mantle",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "SHOULDER",
 "stats": {
 "intellect": 10,
-"stamina": 26,
+"stamina": 27,
 "spell_damage": 9,
-"healing": 26,
+"healing": 27,
 "spirit": 10,
-"armor": 75
+"armor": 78
 },
 "classes": [
 5
@@ -101266,18 +101266,18 @@
 "id": 273434,
 "name": "Premier Warlord's Silken Cowl",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "HEAD",
 "stats": {
 "intellect": 14,
-"stamina": 34,
+"stamina": 35,
 "spell_damage": 11,
-"healing": 33,
+"healing": 34,
 "spirit": 13,
-"armor": 81
+"armor": 85
 },
 "classes": [
 5
@@ -101288,18 +101288,18 @@
 "id": 273435,
 "name": "Premier Warlord's Silken Robes",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "ROBE",
 "stats": {
-"intellect": 14,
-"stamina": 34,
-"spell_damage": 13,
-"healing": 40,
+"intellect": 15,
+"stamina": 35,
+"spell_damage": 14,
+"healing": 42,
 "spirit": 9,
-"armor": 100
+"armor": 107
 },
 "classes": [
 5
@@ -101310,18 +101310,18 @@
 "id": 273436,
 "name": "Premier General's Silken Leggings",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 1,
 "slot": "LEGS",
 "stats": {
-"intellect": 17,
-"stamina": 34,
+"intellect": 18,
+"stamina": 35,
 "spell_damage": 11,
-"healing": 33,
+"healing": 34,
 "spirit": 8,
-"armor": 88
+"armor": 94
 },
 "classes": [
 5
@@ -101899,7 +101899,7 @@
 "id": 274183,
 "name": "Premier Knight-Champion's Flatmail Boots",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
@@ -101907,9 +101907,9 @@
 "stats": {
 "intellect": 10,
 "strength": 13,
-"stamina": 21,
+"stamina": 22,
 "spell_power": 12,
-"armor": 286
+"armor": 298
 },
 "classes": [
 7
@@ -101923,7 +101923,7 @@
 "id": 274184,
 "name": "Premier Lieutenant Commander's Flatmail Gauntlets",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
@@ -101931,9 +101931,9 @@
 "stats": {
 "intellect": 10,
 "strength": 11,
-"stamina": 26,
+"stamina": 27,
 "spell_power": 14,
-"armor": 260
+"armor": 271
 },
 "classes": [
 7
@@ -101944,7 +101944,7 @@
 "id": 274185,
 "name": "Premier Knight-Captain's Flatmail Waistband",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
@@ -101952,8 +101952,8 @@
 "stats": {
 "intellect": 12,
 "strength": 15,
-"stamina": 26,
-"armor": 234
+"stamina": 27,
+"armor": 244
 },
 "classes": [
 7
@@ -101964,7 +101964,7 @@
 "id": 274186,
 "name": "Premier Knight-Captain's Flatmail Bracers",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
@@ -101972,8 +101972,8 @@
 "stats": {
 "intellect": 7,
 "strength": 12,
-"stamina": 20,
-"armor": 182
+"stamina": 21,
+"armor": 190
 },
 "classes": [
 7
@@ -101984,17 +101984,17 @@
 "id": 274187,
 "name": "Premier Field Marshal's Flatmail Armor",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "CHEST",
 "stats": {
 "intellect": 11,
-"strength": 16,
-"stamina": 34,
-"crit_rating": 14,
-"armor": 416
+"strength": 17,
+"stamina": 35,
+"crit_rating": 15,
+"armor": 446
 },
 "classes": [
 7
@@ -102005,7 +102005,7 @@
 "id": 274188,
 "name": "Premier Field Marshal's Flatmail Helm",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
@@ -102013,9 +102013,9 @@
 "stats": {
 "intellect": 11,
 "strength": 16,
-"stamina": 34,
+"stamina": 35,
 "crit_rating": 14,
-"armor": 338
+"armor": 353
 },
 "classes": [
 7
@@ -102026,17 +102026,17 @@
 "id": 274189,
 "name": "Premier Marshal's Flatmail Leggings",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "LEGS",
 "stats": {
 "intellect": 10,
-"strength": 18,
-"stamina": 34,
-"dodge": 12,
-"armor": 364
+"strength": 19,
+"stamina": 35,
+"dodge": 13,
+"armor": 390
 },
 "classes": [
 7
@@ -102047,7 +102047,7 @@
 "id": 274190,
 "name": "Premier Marshal's Flatmail Spaulders",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
@@ -102055,9 +102055,9 @@
 "stats": {
 "intellect": 8,
 "strength": 12,
-"stamina": 26,
+"stamina": 27,
 "spell_power": 14,
-"armor": 312
+"armor": 326
 },
 "classes": [
 7
@@ -102195,17 +102195,17 @@
 "id": 274198,
 "name": "Premier Knight-Champion's Scalemail Boots",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "FEET",
 "stats": {
 "intellect": 10,
-"stamina": 21,
+"stamina": 22,
 "crit_rating": 14,
 "spell_power": 10,
-"armor": 286
+"armor": 298
 },
 "classes": [
 7
@@ -102219,16 +102219,16 @@
 "id": 274199,
 "name": "Premier Lieutenant Commander's Scalemail Gauntlets",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "HAND",
 "stats": {
 "intellect": 14,
-"stamina": 26,
-"spell_power": 16,
-"armor": 260
+"stamina": 27,
+"spell_power": 17,
+"armor": 271
 },
 "classes": [
 7
@@ -102239,16 +102239,16 @@
 "id": 274200,
 "name": "Premier Knight-Captain's Scalemail Waistband",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "WAIST",
 "stats": {
-"intellect": 18,
-"stamina": 28,
+"intellect": 19,
+"stamina": 29,
 "spell_power": 14,
-"armor": 234
+"armor": 244
 },
 "classes": [
 7
@@ -102259,16 +102259,16 @@
 "id": 274201,
 "name": "Premier Knight-Captain's Scalemail Bracers",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "WRIST",
 "stats": {
 "intellect": 10,
-"stamina": 20,
+"stamina": 21,
 "spell_power": 12,
-"armor": 182
+"armor": 190
 },
 "classes": [
 7
@@ -102279,17 +102279,17 @@
 "id": 274202,
 "name": "Premier Field Marshal's Scalemail Armor",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "CHEST",
 "stats": {
-"intellect": 14,
-"stamina": 34,
-"crit_rating": 14,
-"spell_power": 16,
-"armor": 416
+"intellect": 15,
+"stamina": 35,
+"crit_rating": 15,
+"spell_power": 17,
+"armor": 446
 },
 "classes": [
 7
@@ -102300,17 +102300,17 @@
 "id": 274203,
 "name": "Premier Field Marshal's Scalemail Helm",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "HEAD",
 "stats": {
 "intellect": 14,
-"stamina": 34,
+"stamina": 35,
 "crit_rating": 14,
 "spell_power": 16,
-"armor": 338
+"armor": 353
 },
 "classes": [
 7
@@ -102321,17 +102321,17 @@
 "id": 274204,
 "name": "Premier Marshal's Scalemail Leggings",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "LEGS",
 "stats": {
-"intellect": 14,
-"stamina": 34,
-"crit_rating": 14,
-"spell_power": 16,
-"armor": 364
+"intellect": 15,
+"stamina": 35,
+"crit_rating": 15,
+"spell_power": 17,
+"armor": 390
 },
 "classes": [
 7
@@ -102342,16 +102342,16 @@
 "id": 274205,
 "name": "Premier Marshal's Scalemail Spaulders",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "SHOULDER",
 "stats": {
 "intellect": 12,
-"stamina": 28,
+"stamina": 29,
 "spell_power": 14,
-"armor": 312
+"armor": 326
 },
 "classes": [
 7
@@ -102362,17 +102362,17 @@
 "id": 274206,
 "name": "Premier Knight-Champion's Linkmail Boots",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "FEET",
 "stats": {
 "intellect": 14,
-"stamina": 21,
+"stamina": 22,
 "spell_damage": 10,
-"healing": 31,
-"armor": 286
+"healing": 32,
+"armor": 298
 },
 "classes": [
 7
@@ -102386,18 +102386,18 @@
 "id": 274207,
 "name": "Premier Lieutenant Commander's Linkmail Gauntlets",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "HAND",
 "stats": {
 "intellect": 10,
-"stamina": 26,
+"stamina": 27,
 "spell_damage": 8,
-"healing": 26,
+"healing": 27,
 "spirit": 11,
-"armor": 260
+"armor": 271
 },
 "classes": [
 7
@@ -102408,18 +102408,18 @@
 "id": 274208,
 "name": "Premier Knight-Captain's Linkmail Waistband",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "WAIST",
 "stats": {
 "intellect": 12,
-"stamina": 26,
+"stamina": 27,
 "spell_damage": 7,
-"healing": 22,
+"healing": 23,
 "spirit": 11,
-"armor": 234
+"armor": 244
 },
 "classes": [
 7
@@ -102430,17 +102430,17 @@
 "id": 274209,
 "name": "Premier Knight-Captain's Linkmail Bracers",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "WRIST",
 "stats": {
 "intellect": 12,
-"stamina": 20,
+"stamina": 21,
 "spell_damage": 6,
-"healing": 18,
-"armor": 182
+"healing": 19,
+"armor": 190
 },
 "classes": [
 7
@@ -102451,18 +102451,18 @@
 "id": 274210,
 "name": "Premier Field Marshal's Linkmail Armor",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "CHEST",
 "stats": {
-"intellect": 14,
-"stamina": 34,
-"crit_rating": 14,
+"intellect": 15,
+"stamina": 35,
+"crit_rating": 15,
 "spell_damage": 10,
-"healing": 31,
-"armor": 416
+"healing": 32,
+"armor": 446
 },
 "classes": [
 7
@@ -102473,18 +102473,18 @@
 "id": 274211,
 "name": "Premier Field Marshal's Linkmail Helm",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "HEAD",
 "stats": {
 "intellect": 11,
-"stamina": 37,
+"stamina": 38,
 "spell_damage": 11,
-"healing": 33,
+"healing": 34,
 "spirit": 10,
-"armor": 338
+"armor": 353
 },
 "classes": [
 7
@@ -102495,18 +102495,18 @@
 "id": 274212,
 "name": "Premier Marshal's Linkmail Leggings",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "LEGS",
 "stats": {
-"intellect": 14,
-"stamina": 34,
-"crit_rating": 14,
+"intellect": 15,
+"stamina": 35,
+"crit_rating": 15,
 "spell_damage": 10,
-"healing": 31,
-"armor": 364
+"healing": 32,
+"armor": 390
 },
 "classes": [
 7
@@ -102517,18 +102517,18 @@
 "id": 274213,
 "name": "Premier Marshal's Linkmail Spaulders",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 3,
 "slot": "SHOULDER",
 "stats": {
 "intellect": 13,
-"stamina": 26,
+"stamina": 27,
 "spell_damage": 7,
-"healing": 22,
+"healing": 23,
 "spirit": 9,
-"armor": 312
+"armor": 326
 },
 "classes": [
 7
@@ -102946,7 +102946,7 @@
 "id": 274234,
 "name": "Premier Legionnaire's Scaled Armguards",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 4,
@@ -102954,8 +102954,8 @@
 "stats": {
 "intellect": 7,
 "strength": 12,
-"stamina": 20,
-"armor": 323
+"stamina": 21,
+"armor": 337
 },
 "classes": [
 2
@@ -102966,7 +102966,7 @@
 "id": 274235,
 "name": "Premier Legionnaire's Scaled Belt",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 4,
@@ -102974,8 +102974,8 @@
 "stats": {
 "intellect": 10,
 "strength": 17,
-"stamina": 26,
-"armor": 415
+"stamina": 27,
+"armor": 433
 },
 "classes": [
 2
@@ -102986,7 +102986,7 @@
 "id": 274236,
 "name": "Premier Champion's Scaled Gloves",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 4,
@@ -102994,10 +102994,10 @@
 "stats": {
 "intellect": 7,
 "strength": 13,
-"stamina": 26,
+"stamina": 27,
 "crit_rating": 7,
 "spell_power": 7,
-"armor": 461
+"armor": 482
 },
 "classes": [
 2
@@ -103011,7 +103011,7 @@
 "id": 274237,
 "name": "Premier Centurion's Scaled Boots",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 4,
@@ -103019,9 +103019,9 @@
 "stats": {
 "intellect": 8,
 "strength": 12,
-"stamina": 26,
+"stamina": 27,
 "spell_power": 14,
-"armor": 507
+"armor": 530
 },
 "classes": [
 2
@@ -103032,17 +103032,17 @@
 "id": 274238,
 "name": "Premier Warlord's Scaled Chestplate",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 4,
 "slot": "CHEST",
 "stats": {
-"intellect": 12,
-"strength": 15,
-"stamina": 34,
-"crit_rating": 14,
-"armor": 738
+"intellect": 13,
+"strength": 16,
+"stamina": 35,
+"crit_rating": 15,
+"armor": 792
 },
 "classes": [
 2
@@ -103053,7 +103053,7 @@
 "id": 274239,
 "name": "Premier Warlord's Scaled Faceguard",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 4,
@@ -103061,10 +103061,10 @@
 "stats": {
 "intellect": 8,
 "strength": 12,
-"stamina": 34,
+"stamina": 35,
 "crit_rating": 14,
 "spell_power": 14,
-"armor": 599
+"armor": 626
 },
 "classes": [
 2
@@ -103075,17 +103075,17 @@
 "id": 274240,
 "name": "Premier General's Scaled Legplates",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 4,
 "slot": "LEGS",
 "stats": {
-"strength": 15,
-"stamina": 34,
-"crit_rating": 14,
-"spell_power": 14,
-"armor": 646
+"strength": 16,
+"stamina": 35,
+"crit_rating": 15,
+"spell_power": 15,
+"armor": 693
 },
 "classes": [
 2
@@ -103096,7 +103096,7 @@
 "id": 274241,
 "name": "Premier General's Scaled Pauldrons",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 4,
@@ -103104,9 +103104,9 @@
 "stats": {
 "intellect": 8,
 "strength": 12,
-"stamina": 26,
+"stamina": 27,
 "spell_power": 14,
-"armor": 553
+"armor": 578
 },
 "classes": [
 2
@@ -103204,17 +103204,17 @@
 "id": 274248,
 "name": "Premier Legionnaire's Lamellar Armguards",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 4,
 "slot": "WRIST",
 "stats": {
 "intellect": 12,
-"stamina": 20,
+"stamina": 21,
 "spell_damage": 6,
-"healing": 18,
-"armor": 323
+"healing": 19,
+"armor": 337
 },
 "classes": [
 2
@@ -103225,18 +103225,18 @@
 "id": 274249,
 "name": "Premier Legionnaire's Lamellar Belt",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 4,
 "slot": "WAIST",
 "stats": {
 "intellect": 11,
-"stamina": 26,
+"stamina": 27,
 "spell_damage": 8,
-"healing": 24,
+"healing": 25,
 "mp5": 4,
-"armor": 415
+"armor": 433
 },
 "classes": [
 2
@@ -103247,17 +103247,17 @@
 "id": 274250,
 "name": "Premier Champion's Lamellar Gloves",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 4,
 "slot": "HAND",
 "stats": {
 "intellect": 12,
-"stamina": 28,
+"stamina": 29,
 "spell_damage": 8,
-"healing": 26,
-"armor": 461
+"healing": 27,
+"armor": 482
 },
 "classes": [
 2
@@ -103271,18 +103271,18 @@
 "id": 274251,
 "name": "Premier Centurion's Lamellar Boots",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 4,
 "slot": "FEET",
 "stats": {
 "intellect": 11,
-"stamina": 26,
+"stamina": 27,
 "spell_damage": 8,
-"healing": 26,
+"healing": 27,
 "mp5": 4,
-"armor": 507
+"armor": 530
 },
 "classes": [
 2
@@ -103293,19 +103293,19 @@
 "id": 274252,
 "name": "Premier Warlord's Lamellar Chestplate",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 4,
 "slot": "CHEST",
 "stats": {
-"intellect": 13,
-"stamina": 33,
+"intellect": 14,
+"stamina": 34,
 "crit_rating": 7,
 "spell_damage": 11,
-"healing": 33,
+"healing": 34,
 "mp5": 5,
-"armor": 738
+"armor": 792
 },
 "classes": [
 2
@@ -103316,18 +103316,18 @@
 "id": 274253,
 "name": "Premier Warlord's Lamellar Faceguard",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 4,
 "slot": "HEAD",
 "stats": {
 "intellect": 15,
-"stamina": 34,
+"stamina": 35,
 "spell_damage": 10,
-"healing": 29,
+"healing": 30,
 "mp5": 5,
-"armor": 599
+"armor": 626
 },
 "classes": [
 2
@@ -103338,18 +103338,18 @@
 "id": 274254,
 "name": "Premier General's Lamellar Legplates",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 4,
 "slot": "LEGS",
 "stats": {
-"intellect": 18,
-"stamina": 34,
+"intellect": 19,
+"stamina": 35,
 "crit_rating": 7,
 "spell_damage": 11,
-"healing": 33,
-"armor": 646
+"healing": 34,
+"armor": 693
 },
 "classes": [
 2
@@ -103360,18 +103360,18 @@
 "id": 274255,
 "name": "Premier General's Lamellar Pauldrons",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 4,
 "slot": "SHOULDER",
 "stats": {
 "intellect": 12,
-"stamina": 26,
+"stamina": 27,
 "spell_damage": 8,
-"healing": 24,
+"healing": 25,
 "mp5": 4,
-"armor": 553
+"armor": 578
 },
 "classes": [
 2
@@ -106013,15 +106013,15 @@
 "id": 275981,
 "name": "Warden's Signet of Ferocity",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 0,
 "slot": "FINGER",
 "stats": {
-"stamina": 14,
+"stamina": 15,
 "hit_rating": 10,
-"attack_power": 34
+"attack_power": 35
 },
 "bind": "ON_ACQUIRE"
 },
@@ -106029,15 +106029,15 @@
 "id": 275982,
 "name": "Warden's Signet of Brilliance",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 0,
 "slot": "FINGER",
 "stats": {
-"stamina": 12,
+"stamina": 13,
 "crit_rating": 14,
-"spell_power": 17
+"spell_power": 18
 },
 "bind": "ON_ACQUIRE"
 },
@@ -106045,16 +106045,16 @@
 "id": 275983,
 "name": "Warden's Signet of Resolve",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 0,
 "slot": "FINGER",
 "stats": {
 "stamina": 10,
-"spell_damage": 12,
-"healing": 37,
-"spirit": 14
+"spell_damage": 13,
+"healing": 39,
+"spirit": 15
 },
 "bind": "ON_ACQUIRE"
 },
@@ -106062,13 +106062,13 @@
 "id": 275984,
 "name": "Warden's Signet of Vigilance",
 "q": 4,
-"ilvl": 65,
+"ilvl": 70,
 "req": 60,
 "cls": 4,
 "sub": 0,
 "slot": "FINGER",
 "stats": {
-"stamina": 18,
+"stamina": 19,
 "defense": 8,
 "expertise": 10
 },
@@ -109748,17 +109748,17 @@
 "id": 278157,
 "name": "Premier Grand Marshal's Tome of Restoration",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 0,
 "slot": "HOLDABLE",
 "stats": {
-"intellect": 13,
-"stamina": 13,
-"spell_damage": 9,
-"healing": 28,
-"spirit": 13
+"intellect": 12,
+"stamina": 12,
+"spell_damage": 6,
+"healing": 18,
+"spirit": 12
 },
 "bind": "ON_ACQUIRE"
 },
@@ -109766,15 +109766,15 @@
 "id": 278158,
 "name": "Premier Grand Marshal's Tome of Power",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 0,
 "slot": "HOLDABLE",
 "stats": {
-"intellect": 14,
-"stamina": 15,
-"spell_power": 18
+"intellect": 12,
+"stamina": 19,
+"spell_power": 15
 },
 "bind": "ON_ACQUIRE"
 },
@@ -109782,17 +109782,17 @@
 "id": 278468,
 "name": "Premier Grand Marshal's Barricade",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 6,
 "slot": "SHIELD",
 "stats": {
-"intellect": 9,
-"stamina": 21,
+"intellect": 12,
+"stamina": 19,
 "spell_damage": 6,
 "healing": 18,
-"armor": 2468
+"armor": 2575
 },
 "bind": "ON_ACQUIRE"
 },
@@ -109800,17 +109800,17 @@
 "id": 278469,
 "name": "Premier High Warlord's Barricade",
 "q": 4,
-"ilvl": 65,
+"ilvl": 68,
 "req": 60,
 "cls": 4,
 "sub": 6,
 "slot": "SHIELD",
 "stats": {
-"intellect": 9,
-"stamina": 21,
+"intellect": 12,
+"stamina": 19,
 "spell_damage": 6,
 "healing": 18,
-"armor": 2468
+"armor": 2575
 },
 "bind": "ON_ACQUIRE"
 },
