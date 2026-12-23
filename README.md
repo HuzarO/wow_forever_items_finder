@@ -91,7 +91,8 @@ albo dowolna statystyka), przycisk ze strzałką odwraca kolejność, można te�
 
 Wyniki: ikona z ramką w kolorze jakości, nazwa, slot i typ, wymagany poziom, item level i wartość
 sortowanej statystyki lub score. Najechanie pokazuje tooltip gry, klik otwiera panel szczegółów obok okna
-(statystyki, obrażenia broni, efekty, przyciski Link / Preview), Shift-klik wstawia link do czatu,
+(statystyki, obrażenia broni, efekty, przyciski Link / Preview), Shift-klik wstawia link do czatu
+(na każdej liście w addonie, a gdy czat jest zamknięty, sam go otwiera),
 Ctrl-klik pokazuje podgląd, prawy klik otwiera menu. Listy rozwijane zamykają się po kliknięciu obok,
 klawiszem Esc, po zmianie zakładki i po zamknięciu okna.
 

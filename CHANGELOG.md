@@ -2,6 +2,8 @@
 
 ## v1.2.1
 
+Shift-click now puts a link in the chat from every list in the addon: Search, Best gear, Recipes, Materials, the tracker and the "Where to get it" window. If no chat box is open, it opens one for you. Before, nothing happened in that case. Items your game has not loaded yet are linked as soon as they arrive, and enchants link the recipe item or the spell because they do not make an item.
+
 Updated data after the WoW: Forever hotfixes of December 16 to 22. The bosses of Hyjal Summit and The Barrow Deeps now have their loot listed, along with trash drops from both raids and more items from Onyxia. Drop chances come from 264 player submissions to Forever Drop Tables, up from 143. Arcane Infused Gem shows its new damage, and the Red and Green Winter Hats are in the gear list. Items the addon reads from the game client are read again after this update, so their hotfixed stats show up.
 
 ## v1.2.0

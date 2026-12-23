@@ -53,12 +53,25 @@ local function showRecipeTooltip(owner, key)
   GameTooltip:Show()
 end
 
-local function itemLink(id)
-  local link
-  if C_Item and C_Item.GetItemInfo then link = select(2, C_Item.GetItemInfo(id))
-  elseif GetItemInfo then link = select(2, GetItemInfo(id)) end
-  return link
+--- What a recipe links to in chat: the item it makes, else the recipe item that teaches it,
+--- else (enchants from a trainer) the spell. Returns item id, spell link.
+local function recipeLinkTarget(key)
+  local r = RDB().Get(key)
+  if not r then return nil end
+  local id = r.c or T.RecipeItem(key)
+  if id then return id end
+  local getLink = C_Spell and C_Spell.GetSpellLink or GetSpellLink
+  if getLink and type(key) == "number" and key > 0 then return nil, (getLink(key)) end
 end
+
+local function insertTarget(id, link)
+  if id then ns.ItemUI.LinkItem(id) return true end
+  if link then ns.ItemUI.InsertLink(link) return true end
+  return false
+end
+
+--- Put a recipe's link in the chat; false when there is nothing to link.
+function T.LinkRecipe(key) return insertTarget(recipeLinkTarget(key)) end
 
 -------------------------------------------------------------------------------
 -- map
@@ -95,7 +108,6 @@ local function showOnMap(title, sources, waypoint)
 end
 T.ShowOnMap = showOnMap
 T.ItemIcon = itemIcon
-T.ItemLink = itemLink
 T.QualityColor = qualityColor
 
 -------------------------------------------------------------------------------
@@ -249,10 +261,7 @@ local function CreateDetail(p)
   icon:SetScript("OnEnter", function(self) if d.onIconEnter then d.onIconEnter(self) end end)
   icon:SetScript("OnLeave", function() GameTooltip:Hide() end)
   icon:SetScript("OnClick", function()
-    if d.linkItem and IsShiftKeyDown() then
-      local link = itemLink(d.linkItem)
-      if link and ns.ItemUI then ns.ItemUI.InsertLink(link) end
-    end
+    if IsShiftKeyDown() then insertTarget(d.linkItem, d.linkText) end
   end)
   d.icon = icon
   d.name = W.Text(d, "GameFontNormalLarge")
@@ -273,12 +282,9 @@ local function CreateDetail(p)
   W.Tooltip(d.track, function() return d.trackTip or "Track" end, function()
     return d.trackLines or { "Adds the item to the tracker like a quest,", "with its sources pinned on the map." }
   end)
-  d.link = W.Button(d, "Link", 60, function()
-    local link = d.linkItem and itemLink(d.linkItem)
-    if link and ns.ItemUI then ns.ItemUI.InsertLink(link) end
-  end)
+  d.link = W.Button(d, "Link", 60, function() insertTarget(d.linkItem, d.linkText) end)
   d.link:SetPoint("LEFT", d.track, "RIGHT", 4, 0)
-  W.Tooltip(d.link, "Put the crafted item's link in the chat box")
+  W.Tooltip(d.link, "Put the link in the chat box")
 
   -- scrollable body
   local scroll = CreateFrame("ScrollFrame", nil, d)
@@ -335,8 +341,7 @@ local function Line(d, i)
     if self.onClick then return self.onClick() end
     if self.itemId then
       if IsShiftKeyDown() then
-        local link = itemLink(self.itemId)
-        if link and ns.ItemUI then ns.ItemUI.InsertLink(link) end
+        ns.ItemUI.LinkItem(self.itemId)
       elseif ns.ShowSourcesWindow and ns.HasSources and ns.HasSources(self.itemId) then
         ns.ShowSourcesWindow(self.itemId)
       end
@@ -447,7 +452,7 @@ function T.ShowDetail()
   end
   d.trackTip = "Track this recipe"
   d.trackLines = { "Adds the recipe to the tracker with the closest", "place to learn it pinned on the map." }
-  d.linkItem = r.c
+  d.linkItem, d.linkText = recipeLinkTarget(key)
   d.onIconEnter = function(self) showRecipeTooltip(self, key) end
 
   local need = RDB().SkillOf(key)
@@ -460,7 +465,7 @@ function T.ShowDetail()
   if r.new then bits[#bits + 1] = "|cff33ff99new in Forever|r" end
   d.track:SetEnabled(trackId ~= nil)
   d.track:SetText((trackId and ns.IsTracked(trackId)) and "Untrack" or "Track")
-  d.link:SetEnabled(r.c ~= nil)
+  d.link:SetEnabled((d.linkItem or d.linkText) ~= nil)
 
   local lines = {}
   local effect = RDB().Effect(key)
@@ -482,8 +487,7 @@ function T.ShowDetail()
         icon = itemIcon(id), item = id,
         onClick = function()
           if IsShiftKeyDown() then
-            local link = itemLink(id)
-            if link and ns.ItemUI then ns.ItemUI.InsertLink(link) end
+            ns.ItemUI.LinkItem(id)
           elseif ns.MaterialsTab and ns.MaterialsTab.Open then
             ns.MaterialsTab.Open(id)
           elseif ns.ShowSourcesWindow then
@@ -663,12 +667,7 @@ function T.Create(parent)
   T.list = CreateList(p, {
     render = renderRecipeRow,
     onClick = function(key)
-      local r = RDB().Get(key)
-      if IsShiftKeyDown() and r and r.c then
-        local link = itemLink(r.c)
-        if link and ns.ItemUI then ns.ItemUI.InsertLink(link) end
-        return
-      end
+      if IsShiftKeyDown() and T.LinkRecipe(key) then return end
       T.Select(key)
     end,
     onEnter = function(row, key) showRecipeTooltip(row, key) end,
