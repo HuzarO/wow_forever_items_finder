@@ -1,5 +1,9 @@
 # Gearscout Forever
 
+## v1.2.1
+
+Updated data after the WoW: Forever hotfixes of December 16 to 22. The bosses of Hyjal Summit and The Barrow Deeps now have their loot listed, along with trash drops from both raids and more items from Onyxia. Drop chances come from 264 player submissions to Forever Drop Tables, up from 143. Arcane Infused Gem shows its new damage, and the Red and Green Winter Hats are in the gear list. Items the addon reads from the game client are read again after this update, so their hotfixed stats show up.
+
 ## v1.2.0
 
 The Search tab now finds every item in the game, not only armor and weapons. Potions, food, bags, reagents, trade goods, recipes and tomes, quest items, keys, ammo and junk all show up when you type a name, with a new Category filter at the top of the sidebar to narrow the list down. The detail panel shows what a consumable does and whether an item starts a quest. Items added by Forever that the addon's data does not list yet are picked up as soon as you see them in a tooltip or in loot, and remembered for next time.
