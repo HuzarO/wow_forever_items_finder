@@ -8,6 +8,7 @@ ns.ItemUI = IU
 local DEFAULT_ICON = 134400 -- question mark
 local ROW_H = 26
 local HEADER_H = 20
+local LINK_TIMEOUT = 2 -- seconds to wait for an item the client has not loaded yet
 
 function IU.Color(item) return ns.QUALITY_COLORS[item.q or 1] or "ffffff" end
 function IU.ColorName(item) return "|cff" .. IU.Color(item) .. (item.n or "?") .. "|r" end
@@ -25,9 +26,38 @@ function IU.Link(id, item)
   return link or ("|cff" .. IU.Color(item) .. "|Hitem:" .. id .. "::::::::|h[" .. (item.n or id) .. "]|h|r")
 end
 
+--- Put a link where the player is typing. The game's own insert does nothing while no chat
+--- box is open, so in that case the chat box is opened first.
 function IU.InsertLink(link)
-  if ChatFrameUtil and ChatFrameUtil.InsertLink then return ChatFrameUtil.InsertLink(link) end
-  if ChatEdit_InsertLink then return ChatEdit_InsertLink(link) end
+  if not link then return false end
+  local insert = ChatFrameUtil and ChatFrameUtil.InsertLink or ChatEdit_InsertLink
+  if insert and insert(link) then return true end
+  local open = ChatFrameUtil and ChatFrameUtil.OpenChat or ChatFrame_OpenChat
+  if not open then return false end
+  open()                                          -- without text, so an unsent message stays
+  if not (insert and insert(link)) then open(link) end
+  return true
+end
+
+--- Put an item's link in the chat. The client only has a real link once the item is loaded,
+--- so an item it has not seen yet is requested first and linked as soon as it arrives.
+function IU.LinkItem(id, item)
+  if not id then return end
+  local getInfo = C_Item and C_Item.GetItemInfo or GetItemInfo
+  local link = getInfo and select(2, getInfo(id))
+  if link then return IU.InsertLink(link) end
+  local done = false
+  local function finish()
+    if done then return end
+    done = true
+    item = item or (ns.GetItem and ns.GetItem(id)) or { n = ns.SourceItemName and ns.SourceItemName(id) }
+    IU.InsertLink(IU.Link(id, item))
+  end
+  local loading = false
+  if Item and Item.CreateFromItemID and C_Timer and C_Timer.After then
+    loading = pcall(function() Item:CreateFromItemID(id):ContinueOnItemLoad(finish) end)
+  end
+  if loading then C_Timer.After(LINK_TIMEOUT, finish) else finish() end
 end
 
 function IU.Preview(id, item)
@@ -102,7 +132,7 @@ function IU.ShowItemMenu(anchor, id, item, extra)
     opts[#opts + 1] = { text = text, value = a }
   end
   W.ShowMenu(anchor, opts, function(v)
-    if v == "link" then IU.InsertLink(IU.Link(id, item))
+    if v == "link" then IU.LinkItem(id, item)
     elseif v == "preview" then IU.Preview(id, item)
     elseif type(v) == "function" then v(id, item)
     elseif type(v) == "table" and v.onClick then v.onClick(id, item) end
@@ -214,7 +244,7 @@ local function CreateRow(list, i)
     if mb == "RightButton" then
       IU.ShowItemMenu(self, e.id, e.item)
     elseif IsShiftKeyDown() then
-      IU.InsertLink(IU.Link(e.id, e.item))
+      IU.LinkItem(e.id, e.item)
     elseif IsControlKeyDown() then
       IU.Preview(e.id, e.item)
     else

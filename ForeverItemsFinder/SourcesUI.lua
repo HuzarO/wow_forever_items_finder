@@ -62,6 +62,20 @@ local function createWindow()
   win.itemName:SetPoint("RIGHT", -200, 0)
   win.itemName:SetJustifyH("LEFT")
 
+  -- the icon and the name: game tooltip on hover, Shift-click links the item, drag moves the window
+  win.itemButton = CreateFrame("Button", nil, win)
+  win.itemButton:SetPoint("TOPLEFT", win.icon, "TOPLEFT")
+  win.itemButton:SetPoint("BOTTOM", win.icon, "BOTTOM")
+  win.itemButton:SetPoint("RIGHT", win.itemName, "RIGHT")
+  win.itemButton:RegisterForDrag("LeftButton")
+  win.itemButton:SetScript("OnDragStart", function() win:StartMoving() end)
+  win.itemButton:SetScript("OnDragStop", function() win:StopMovingOrSizing() end)
+  win.itemButton:SetScript("OnEnter", function(self) ns.ItemUI.ShowTooltip(self, win.itemId) end)
+  win.itemButton:SetScript("OnLeave", function() GameTooltip:Hide() end)
+  win.itemButton:SetScript("OnClick", function()
+    if IsShiftKeyDown() then ns.ItemUI.LinkItem(win.itemId) end
+  end)
+
   win.track = CreateFrame("Button", nil, win, "UIPanelButtonTemplate")
   win.track:SetSize(90, 22)
   win.track:SetPoint("TOPRIGHT", -14, -32)
