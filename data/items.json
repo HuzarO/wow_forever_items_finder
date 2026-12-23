@@ -2,7 +2,7 @@
 "namespace": "static-forever-eu",
 "region": "eu",
 "locale": "en_US",
-"generated": "2026-12-16",
+"generated": "2026-12-23",
 "items": [
 {
 "id": 25,
@@ -1905,7 +1905,7 @@
 "stats": {},
 "bind": "ON_USE",
 "fx": [
-"Use: Hurls a fiery ball that causes 173 to 142 Fire damage and an additional 2 Fire damage over 4 sec. (30 Sec Cooldown)"
+"Use: Hurls a fiery ball that causes 135 to 138 Fire damage and an additional 2 Fire damage over 4 sec. (30 Sec Cooldown)"
 ]
 },
 {
@@ -29303,7 +29303,7 @@
 "stats": {},
 "bind": "ON_ACQUIRE",
 "fx": [
-"Use: Hurls a fiery ball that causes 158 to 151 Fire damage and an additional 2 Fire damage over 4 sec. (30 Sec Cooldown)"
+"Use: Hurls a fiery ball that causes 153 to 148 Fire damage and an additional 2 Fire damage over 4 sec. (30 Sec Cooldown)"
 ]
 },
 {
@@ -53497,7 +53497,7 @@
 ],
 "bind": "ON_ACQUIRE",
 "fx": [
-"Use: Infuses you with Arcane energy, causing your next Arcane Shot fired within 10 sec to detonate at the target. The Arcane Detonation will deal 527 to 550 damage to enemies near the target. (2 Min Cooldown)"
+"Use: Infuses you with Arcane energy, causing your next Arcane Shot fired within 10 sec to detonate at the target. The Arcane Detonation will deal 185 to 215 damage to enemies near the target. (2 Min Cooldown)"
 ]
 },
 {
@@ -65197,6 +65197,30 @@
 "max": 90,
 "speed": 1.8
 },
+"bind": "ON_ACQUIRE"
+},
+{
+"id": 21524,
+"name": "Red Winter Hat",
+"q": 2,
+"ilvl": 1,
+"req": 0,
+"cls": 4,
+"sub": 5,
+"slot": "HEAD",
+"stats": {},
+"bind": "ON_ACQUIRE"
+},
+{
+"id": 21525,
+"name": "Green Winter Hat",
+"q": 2,
+"ilvl": 1,
+"req": 0,
+"cls": 4,
+"sub": 5,
+"slot": "HEAD",
+"stats": {},
 "bind": "ON_ACQUIRE"
 },
 {

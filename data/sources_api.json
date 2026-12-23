@@ -1,6 +1,6 @@
 {
 "namespace": "static-forever-eu",
-"generated": "2026-12-16",
+"generated": "2026-12-23",
 "instances": [],
 "encounters": [],
 "recipes": [
@@ -20555,41 +20555,6 @@
 ]
 },
 {
-"id": 12696,
-"name": "Might of the Timbermaw",
-"skill": 165,
-"profession": "Leatherworking",
-"tier": "Leatherworking",
-"item": 19044,
-"reagents": [
-{
-"id": 8170,
-"name": "Rugged Leather",
-"count": 30
-},
-{
-"id": 12804,
-"name": "Powerful Mojo",
-"count": 2
-},
-{
-"id": 12803,
-"name": "Living Essence",
-"count": 4
-},
-{
-"id": 15407,
-"name": "Cured Rugged Hide",
-"count": 2
-},
-{
-"id": 14341,
-"name": "Rune Thread",
-"count": 2
-}
-]
-},
-{
 "id": 12819,
 "name": "Blood Tiger Breastplate",
 "skill": 165,
@@ -23601,6 +23566,41 @@
 "id": 14341,
 "name": "Rune Thread",
 "count": 4
+}
+]
+},
+{
+"id": 12696,
+"name": "Might of the Timbermaw",
+"skill": 165,
+"profession": "Leatherworking",
+"tier": "Leatherworking",
+"item": 19044,
+"reagents": [
+{
+"id": 8170,
+"name": "Rugged Leather",
+"count": 30
+},
+{
+"id": 12804,
+"name": "Powerful Mojo",
+"count": 2
+},
+{
+"id": 12803,
+"name": "Living Essence",
+"count": 4
+},
+{
+"id": 15407,
+"name": "Cured Rugged Hide",
+"count": 2
+},
+{
+"id": 14341,
+"name": "Rune Thread",
+"count": 2
 }
 ]
 },
