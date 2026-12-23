@@ -104,6 +104,9 @@ local function Create(main)
   icon.border:SetTexture("Interface\\Common\\WhiteIconFrame")
   icon:SetScript("OnEnter", function(self) if panel.entry then IU.ShowTooltip(self, panel.entry.id) end end)
   icon:SetScript("OnLeave", function() GameTooltip:Hide() end)
+  icon:SetScript("OnClick", function()
+    if panel.entry and IsShiftKeyDown() then IU.LinkItem(panel.entry.id, panel.entry.item) end
+  end)
   panel.icon = icon
 
   panel.name = W.Text(panel, "GameFontNormalLarge")
@@ -114,7 +117,7 @@ local function Create(main)
   panel.idText:SetPoint("TOPLEFT", panel.name, "BOTTOMLEFT", 0, -3)
 
   -- actions
-  local link = W.Button(panel, "Link", 80, function() IU.InsertLink(IU.Link(panel.entry.id, panel.entry.item)) end)
+  local link = W.Button(panel, "Link", 80, function() IU.LinkItem(panel.entry.id, panel.entry.item) end)
   link:SetPoint("TOPLEFT", icon, "BOTTOMLEFT", -2, -10)
   W.Tooltip(link, "Put the item link in the chat box")
   local preview = W.Button(panel, "Preview", 80, function() IU.Preview(panel.entry.id, panel.entry.item) end)

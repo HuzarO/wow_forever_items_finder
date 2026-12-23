@@ -145,6 +145,8 @@ local function lineOnClick(self, button)
   local key, r = recipe(id)
   if button == "RightButton" then
     Tracker.Untrack(id)
+  elseif IsShiftKeyDown() then
+    if key then ns.RecipesTab.LinkRecipe(key) else ns.ItemUI.LinkItem(id) end
   elseif key then
     local s = self.source
     local pts = (not IsAltKeyDown()) and s and ns.Map and ns.Map.SourcePoints(s) or {}
@@ -154,12 +156,6 @@ local function lineOnClick(self, button)
     elseif ns.RecipesTab and ns.RecipesTab.Open then
       if ns.ShowMain then ns.ShowMain() end
       ns.RecipesTab.Open(key)
-    end
-  elseif IsShiftKeyDown() then
-    local link = select(2, (C_Item and C_Item.GetItemInfo or GetItemInfo)(id))
-    if link then
-      if ChatFrameUtil and ChatFrameUtil.InsertLink then ChatFrameUtil.InsertLink(link)
-      elseif ChatEdit_InsertLink then ChatEdit_InsertLink(link) end
     end
   elseif IsAltKeyDown() then
     if ns.ShowSourcesWindow then ns.ShowSourcesWindow(id) end
@@ -230,7 +226,7 @@ local function create()
         if effect and not r.c then GameTooltip:AddLine(effect, 1, 1, 1, true) end
         GameTooltip:AddLine(" ")
         GameTooltip:AddLine("Click: waypoint + map   Alt-click: open the recipe", 0.5, 0.8, 1)
-        GameTooltip:AddLine("Right-click: stop tracking", 0.5, 0.8, 1)
+        GameTooltip:AddLine("Right-click: stop tracking   Shift-click: link", 0.5, 0.8, 1)
       else
         GameTooltip:SetHyperlink("item:" .. self.itemId)
         GameTooltip:AddLine(" ")

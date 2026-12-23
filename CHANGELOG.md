@@ -1,5 +1,9 @@
 # Gearscout Forever
 
+## v1.2.1
+
+Shift-click now puts a link in the chat from every list in the addon: Search, Best gear, Recipes, Materials, the tracker and the "Where to get it" window. If no chat box is open, it opens one for you. Before, nothing happened in that case. Items your game has not loaded yet are linked as soon as they arrive, and enchants link the recipe item or the spell because they do not make an item.
+
 ## v1.2.0
 
 The Search tab now finds every item in the game, not only armor and weapons. Potions, food, bags, reagents, trade goods, recipes and tomes, quest items, keys, ammo and junk all show up when you type a name, with a new Category filter at the top of the sidebar to narrow the list down. The detail panel shows what a consumable does and whether an item starts a quest. Items added by Forever that the addon's data does not list yet are picked up as soon as you see them in a tooltip or in loot, and remembered for next time.

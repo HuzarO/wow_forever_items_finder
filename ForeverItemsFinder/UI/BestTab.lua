@@ -93,7 +93,7 @@ function B.Create(parent)
   W.Tooltip(me, "Use my character", { "Your class and level." })
 
   local hint = W.Text(p, "GameFontDisableSmall",
-    "Top items per slot by weighted stats (weights live in Classes.lua). Click an item for details.")
+    "Top items per slot by weighted stats (weights live in Classes.lua). Click an item for details, Shift-click to link it in chat.")
   hint:SetPoint("TOPLEFT", 20, -66)
 
   B.list = ns.ResultList.Create(p, {

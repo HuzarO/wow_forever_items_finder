@@ -77,7 +77,10 @@ function M.ShowDetail()
     lines[#lines + 1] = {
       text = string.format("%s  |cffaaaaaa%s%s, needs %d|r", r.n, RDB().ProfName(r.p), need and (" " .. need) or "", count or 1),
       icon = r.c and RT().ItemIcon(r.c) or RDB().PROF_ICONS[r.p],
-      onClick = function() RT().Open(key) end }
+      onClick = function()
+        if IsShiftKeyDown() and RT().LinkRecipe(key) then return end
+        RT().Open(key)
+      end }
   end
   RT().RenderDetail(d, { icon = RT().ItemIcon(id), name = "|cff" .. RT().QualityColor(id) .. title .. "|r",
     sub = sub, lines = lines, title = title })
@@ -195,7 +198,7 @@ function M.Create(parent)
     "crafted, dropped by mobs or given by a quest." })
 
   local hint = W.Text(p, "GameFontDisableSmall",
-    "Reagents used by profession recipes. Click one to see where to gather, buy or farm it.")
+    "Reagents used by profession recipes. Click one to see where to gather, buy or farm it, Shift-click to link it.")
   hint:SetPoint("TOPLEFT", 20, -66)
   M.count = W.Text(p, "GameFontDisableSmall", "", "RIGHT")
   M.count:SetPoint("TOPRIGHT", -20, -66)
@@ -204,8 +207,7 @@ function M.Create(parent)
     render = renderRow,
     onClick = function(id)
       if IsShiftKeyDown() then
-        local link = RT().ItemLink(id)
-        if link and ns.ItemUI then ns.ItemUI.InsertLink(link) end
+        ns.ItemUI.LinkItem(id)
         return
       end
       M.Select(id)
