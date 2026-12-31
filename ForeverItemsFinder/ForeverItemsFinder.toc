@@ -4,6 +4,7 @@
 ## Author: HuzarO
 ## Version: @project-version@
 ## SavedVariables: ForeverItemsFinderDB
+## OptionalDeps: ForeverForge, ForeverForge_Auction
 ## IconTexture: Interface\AddOns\ForeverItemsFinder\Media\Icon
 ## X-License: GPL-3.0-or-later
 ## X-Website: https://github.com/HuzarO/wow_forever_items_finder
@@ -22,6 +23,7 @@ Data\Sources.lua
 Data\Recipes.lua
 Classes.lua
 Search.lua
+Disenchant.lua
 UI\Widgets.lua
 UI\ResultList.lua
 UI\Detail.lua
@@ -29,6 +31,7 @@ UI\SearchTab.lua
 UI\BestTab.lua
 UI\RecipesTab.lua
 UI\MaterialsTab.lua
+UI\DisenchantTab.lua
 UI\Main.lua
 Sources.lua
 MapPins.lua

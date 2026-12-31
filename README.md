@@ -164,6 +164,18 @@ receptur, które go używają (klik otwiera recepturę). Przycisk **Map** przy �
 **Track** śledzi materiał jak quest. W zakładce Recipes klik na składnik otwiera go w zakładce Materials.
 `/fif where <nazwa>` też znajduje materiały, a ich tooltipy w grze mają sekcję *Where to get it*.
 
+### Disenchant
+
+Zakładka **Disenchant** (albo `/fif de`) pokazuje najtańsze przedmioty na AH, które po disenchancie dają wybrany
+materiał, np. Nexus Crystal. Kolumna *Per material* to cena przedmiotu podzielona przez średnią liczbę sztuk materiału,
+*Profit* to średnia wartość wszystkich materiałów po 5% prowizji minus cena. Bez wybranego materiału lista jest
+posortowana po zysku.
+
+Ceny pochodzą z addonu **ForeverForge Auction** (musi być włączony). Gearscout czyta jego bazę cen z pamięci w trakcie
+gry i odświeża otwartą zakładkę po skanie lub wyszukiwaniu na AH, bez `/reload`. Niczego z niej nie zapisuje.
+Shift+klik szuka przedmiotu w otwartym oknie AH ForeverForge. Szanse pochodzą z tabel z Classic-DB, a listę
+przedmiotów, których nie da się rozbić, podaje ForeverForge.
+
 ### Skąd są dane o źródłach i czego nie da się wiarygodnie ustalić
 
 | Dane | Źródło | Uwagi |
@@ -218,6 +230,7 @@ ForeverItemsFinder/      addon (Lua 5.1)
   Core.lua               stałe: sloty, typy, aliasy
   Classes.lua            proficiencje klas i wagi statystyk per spec
   Search.lua             parser zapytań, filtrowanie, ocena gearu (bez API WoW, testowalne)
+  Disenchant.lua         tabele disenchantu i odczyt cen z ForeverForge Auction w trakcie gry
   UIHooks.lua            punkty rozszerzeń UI dla innych modułów (przyciski w wierszach, menu, sekcje szczegółów)
   UI/Widgets.lua         listy rozwijane, przyciski, pola liczbowe, wspólne menu
   UI/ResultList.lua      tabela wyników (kolumny, ikony, tooltipy, przewijanie)
@@ -226,6 +239,7 @@ ForeverItemsFinder/      addon (Lua 5.1)
   UI/BestTab.lua         zakładka Best gear
   UI/RecipesTab.lua      zakładka Recipes (lista, filtry, szczegóły receptury, mapa)
   UI/MaterialsTab.lua    zakładka Materials (składniki i skąd je wziąć)
+  UI/DisenchantTab.lua   zakładka Disenchant (najtańsze aukcje na wybrany materiał)
   UI/Main.lua            okno główne, zakładki, zapis ustawień, /fif
   Sources.lua            źródła przedmiotu (dane + to, czego addon nauczył się w grze)
   MapPins.lua            pinezki na mapie świata, waypointy (Blizzard + TomTom)

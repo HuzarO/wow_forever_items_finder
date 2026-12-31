@@ -1,5 +1,11 @@
 # Gearscout Forever
 
+## v1.3.0
+
+New Disenchant tab that finds the cheapest auctions to disenchant for a material. Pick Nexus Crystal, or any shard, essence or dust, and it lists the armor and weapons on your auction house that give it, sorted by what one crystal ends up costing you. It also shows the chance, how many are listed, when the price was seen, and what the materials sell for on average after the 5% cut. With no material picked it sorts everything by profit. /fif de opens the tab.
+
+Prices come from ForeverForge Auction, which you need installed and enabled. The tab reads them while you play and updates itself after a scan or a search, without a reload. Shift-click an item to search for it in the ForeverForge auction window, which no longer opens the chat as well.
+
 ## v1.2.1
 
 Shift-click now puts a link in the chat from every list in the addon: Search, Best gear, Recipes, Materials, the tracker and the "Where to get it" window. If no chat box is open, it opens one for you. Before, nothing happened in that case. Items your game has not loaded yet are linked as soon as they arrive, and enchants link the recipe item or the spell because they do not make an item.
