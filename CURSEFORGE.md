@@ -12,6 +12,8 @@ The Recipes tab lists every profession recipe on Forever by profession and categ
 
 The Materials tab covers the reagents. Look up Peacebloom or Mithril Ore and it pins the herb or ore nodes on the map, lists the creatures to skin, the fishing zones, the vendors that sell it and the mobs that drop it most, plus every recipe that needs it.
 
+The Disenchant tab finds cheap gear to disenchant. Pick a material such as Nexus Crystal and it lists the auctions that give it, sorted by what each crystal costs you that way, next to the chance and the average profit. It needs ForeverForge Auction for the prices and follows them while you play.
+
 Forever changed a lot of loot, so Gearscout Forever keeps learning while you play. Drops you loot, vendors you visit and quest rewards you see are saved on your computer and fill in what the bundled data does not know yet.
 
 The Gearscout Forever button on the minimap opens the window with a left click and the options with a right click. Drag it to move it, or hide it in the options. It also appears in Titan Panel, ChocolateBar and other broker displays.
@@ -24,6 +26,7 @@ The Gearscout Forever button on the minimap opens the window with a left click a
 | /fif text | search right away, for example /fif shadow>=20 slot:head |
 | /fif recipes | open the Recipes tab, /fif recipes name searches all professions |
 | /fif mats | open the Materials tab, /fif mats name searches it |
+| /fif de | open the Disenchant tab |
 | /fif where item | every known source of an item (name, link or id) |
 | /fif track item | track an item on the map and in the tracker list |
 | /fif untrack item | stop tracking it |

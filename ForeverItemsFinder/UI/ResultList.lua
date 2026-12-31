@@ -32,6 +32,8 @@ function IU.InsertLink(link)
   if not link then return false end
   local insert = ChatFrameUtil and ChatFrameUtil.InsertLink or ChatEdit_InsertLink
   if insert and insert(link) then return true end
+  -- ForeverForge's auction window has searched for the link by now: no need for the chat.
+  if insert and ns.Disenchant and ns.Disenchant.AuctionOpen() then return true end
   local open = ChatFrameUtil and ChatFrameUtil.OpenChat or ChatFrame_OpenChat
   if not open then return false end
   open()                                          -- without text, so an unsent message stays
@@ -149,7 +151,7 @@ local COLS = { -- right-aligned columns, right to left after the action buttons
   { key = "value", width = 70 },
   { key = "ilvl", width = 40, label = "iLvl", sort = "ilvl" },
   { key = "req", width = 40, label = "Req", sort = "lvl" },
-  { key = "type", width = 130, label = "Slot / Type" },
+  { key = "type", width = 130, label = "Slot / Type", align = "LEFT" },
 }
 
 local function setRowButtons(list, row, e)
@@ -218,8 +220,8 @@ local function CreateRow(list, i)
 
   row.cols = {}
   local prev
-  for _, c in ipairs(COLS) do
-    local fs = W.Text(row, "GameFontHighlightSmall", nil, c.key == "type" and "LEFT" or "RIGHT")
+  for _, c in ipairs(list.columns) do
+    local fs = W.Text(row, "GameFontHighlightSmall", nil, c.align or "RIGHT")
     fs:SetWidth(c.width)
     fs:SetWordWrap(false)
     if prev then fs:SetPoint("RIGHT", prev, "LEFT", -8, 0) else fs:SetPoint("RIGHT", row, "RIGHT", -8 - (list.reserve or 0), 0) end
@@ -235,7 +237,8 @@ local function CreateRow(list, i)
 
   row:SetScript("OnEnter", function(self)
     local e = self.entry
-    if e and not e.header then IU.ShowTooltip(self, e.id) end
+    if not e or e.header then return end
+    if list.cfg.onEnter then list.cfg.onEnter(self, e) else IU.ShowTooltip(self, e.id) end
   end)
   row:SetScript("OnLeave", function() GameTooltip:Hide() end)
   row:SetScript("OnClick", function(self, mb)
@@ -280,9 +283,11 @@ local function RefreshHeaders(list)
 end
 
 --- cfg: { onSelect(entry|nil), onSort(key), sortKey(), sortAsc(), valueColumn() -> label, sortKey,
---         valueText(entry) -> string, emptyText() -> string }
+--         valueText(entry) -> string, emptyText() -> string,
+--         columns = like COLS with text(entry) -> string (optional), onEnter(row, entry) (optional tooltip) }
 function RL.Create(parent, cfg)
   local list = W.Panel(parent, "Frame", 0.55)
+  list.columns = cfg.columns or COLS
   list.cfg, list.rows, list.entries, list.offset, list.visible = cfg, {}, {}, 0, 0
 
   -- column headers
@@ -297,7 +302,7 @@ function RL.Create(parent, cfg)
   local function headerButton(def)
     local b = CreateFrame("Button", nil, head)
     b:SetHeight(HEADER_H)
-    b.text = W.Text(b, "GameFontNormalSmall", nil, (def.key == "name" or def.key == "type") and "LEFT" or "RIGHT")
+    b.text = W.Text(b, "GameFontNormalSmall", nil, def.key == "name" and "LEFT" or def.align or "RIGHT")
     b.text:SetAllPoints()
     b:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
     b.def = def
@@ -306,7 +311,7 @@ function RL.Create(parent, cfg)
     return b
   end
   local prev
-  for _, c in ipairs(COLS) do
+  for _, c in ipairs(list.columns) do
     local b = headerButton(c)
     b:SetWidth(c.width)
     if prev then b:SetPoint("RIGHT", prev, "LEFT", -8, 0) else b:SetPoint("RIGHT", head, "RIGHT", -8, 0) end
@@ -376,10 +381,11 @@ function RL.Create(parent, cfg)
     if reserve ~= self.reserve then
       self.reserve = reserve
       for _, row in ipairs(self.rows) do
-        row.cols.value:ClearAllPoints()
-        row.cols.value:SetPoint("RIGHT", row, "RIGHT", -8 - reserve, 0)
+        local last = row.cols[self.columns[1].key]
+        last:ClearAllPoints()
+        last:SetPoint("RIGHT", row, "RIGHT", -8 - reserve, 0)
       end
-      local hv = self.headers.value
+      local hv = self.headers[self.columns[1].key]
       hv:ClearAllPoints()
       hv:SetPoint("RIGHT", hv:GetParent(), "RIGHT", -8 - reserve, 0)
     end
@@ -414,10 +420,14 @@ function RL.Create(parent, cfg)
           row.icon:SetTexture(IU.Icon(e.id))
           row.border:SetVertexColor(r, g, b)
           row.name:SetText(IU.ColorName(item))
-          row.cols.type:SetText("|cffcccccc" .. IU.SlotText(item) .. "|r")
-          row.cols.req:SetText(tostring(item.rl or 0))
-          row.cols.ilvl:SetText(tostring(item.il or 0))
-          row.cols.value:SetText(cfg.valueText and cfg.valueText(e) or "")
+          if cfg.columns then
+            for _, c in ipairs(cfg.columns) do row.cols[c.key]:SetText(c.text(e)) end
+          else
+            row.cols.type:SetText("|cffcccccc" .. IU.SlotText(item) .. "|r")
+            row.cols.req:SetText(tostring(item.rl or 0))
+            row.cols.ilvl:SetText(tostring(item.il or 0))
+            row.cols.value:SetText(cfg.valueText and cfg.valueText(e) or "")
+          end
           row.sel:SetShown(self.selected == e.id)
           row.stripe:SetColorTexture(1, 1, 1, ((i + self.offset) % 2 == 0) and 0.035 or 0)
         end
