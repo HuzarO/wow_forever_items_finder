@@ -6,6 +6,8 @@ New Disenchant tab that finds the cheapest auctions to disenchant for a material
 
 Prices come from ForeverForge Auction, which you need installed and enabled. The tab reads them while you play and updates itself after a scan or a search, without a reload. Shift-click an item to search for it in the ForeverForge auction window, which no longer opens the chat as well.
 
+The Recipes tab now shows what a recipe costs to make. Pick a recipe and each reagent has its auction price, with the total for one craft below the list. If you carry some of the reagents, it also shows what the rest will cost. Reagents without an auction price are named and left out of the total. Prices come from ForeverForge Auction here too and update while the tab is open.
+
 ## v1.2.1
 
 Shift-click now puts a link in the chat from every list in the addon: Search, Best gear, Recipes, Materials, the tracker and the "Where to get it" window. If no chat box is open, it opens one for you. Before, nothing happened in that case. Items your game has not loaded yet are linked as soon as they arrive, and enchants link the recipe item or the spell because they do not make an item.

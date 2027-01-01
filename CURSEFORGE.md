@@ -8,7 +8,7 @@ The Best gear tab does the work for you. Choose a class, spec and level, or just
 
 When you know what you want, Gearscout Forever shows you where to go. It opens the world map at the boss, the mob spawns or the instance entrance and can set a waypoint (TomTom works too). Track an item and it stays in a small list on screen with pins on the map until it drops. Item tooltips everywhere in the game also show where that item comes from.
 
-The Recipes tab lists every profession recipe on Forever by profession and category. Pick one and you see the reagents and how many you already carry, the skill it needs, and where to learn it: the nearest trainer of your faction and the price, or the pattern with the vendor that sells it and the mobs that drop it, all with map pins. It reads the recipes you know from your profession window, so you can hide them or show only what you can learn right now.
+The Recipes tab lists every profession recipe on Forever by profession and category. Pick one and you see the reagents and how many you already carry, the skill it needs, and where to learn it: the nearest trainer of your faction and the price, or the pattern with the vendor that sells it and the mobs that drop it, all with map pins. It reads the recipes you know from your profession window, so you can hide them or show only what you can learn right now. With ForeverForge Auction enabled, it also shows the auction price of each reagent and the total cost of one craft.
 
 The Materials tab covers the reagents. Look up Peacebloom or Mithril Ore and it pins the herb or ore nodes on the map, lists the creatures to skin, the fishing zones, the vendors that sell it and the mobs that drop it most, plus every recipe that needs it.
 

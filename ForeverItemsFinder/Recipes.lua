@@ -564,6 +564,29 @@ function R.Reagents(key)
   return out
 end
 
+--- What the reagents of one craft cost on the auction house, from ForeverForge's price book
+--- (ns.Disenchant.Book). Returns { total=, rest= (only what you do not carry yet), priced= (reagents with
+--- a price), missing= { reagents without one }, oldest= (time the oldest price was seen) } and the
+--- reagent list, where each priced reagent gets each= and cost=.
+function R.Cost(key, book)
+  local list = R.Reagents(key)
+  local out = { total = 0, rest = 0, priced = 0, missing = {} }
+  for _, rg in ipairs(list) do
+    local price = ns.Disenchant.MaterialPrice(book, rg.id)
+    if price then
+      rg.each, rg.cost = price, price * rg.count
+      out.total = out.total + rg.cost
+      out.rest = out.rest + price * math.max(0, rg.count - rg.have)
+      out.priced = out.priced + 1
+      local t = tonumber(book.items[tostring(rg.id)].t)
+      if t and (not out.oldest or t < out.oldest) then out.oldest = t end
+    else
+      out.missing[#out.missing + 1] = rg
+    end
+  end
+  return out, list
+end
+
 -------------------------------------------------------------------------------
 -- filtering
 -------------------------------------------------------------------------------

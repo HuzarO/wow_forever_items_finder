@@ -119,14 +119,19 @@ function D.AuctionOpen()
   return ok and open and true or false
 end
 
---- Call fn() whenever ForeverForge has new prices. Safe to call before it is loaded (returns false).
-local listening = false
+--- Call fn() whenever ForeverForge has new prices. Safe to call again, and before it is loaded
+--- (returns false).
+local listeners, listening = {}, false
+local function pricesChanged()
+  for fn in pairs(listeners) do fn() end
+end
 function D.OnPrices(fn)
+  listeners[fn] = true
   if listening then return true end
   local A = FF()
   if not A or type(A.On) ~= "function" then return false end
   for _, name in ipairs({ "MARKET_UPDATED", "MARKET_SHARED", "BROWSE_UPDATED", "BROWSE_SEEN", "PURCHASE_DONE" }) do
-    pcall(A.On, A, name, fn)
+    pcall(A.On, A, name, pricesChanged)
   end
   listening = true
   return true

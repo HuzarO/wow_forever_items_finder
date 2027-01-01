@@ -376,7 +376,7 @@ end
 local KIND_TEXT_ICON = KIND_ICON
 
 --- Render the detail panel. spec: { icon=, name=, sub=, lines = { {header=} or
---- {text=, icon=, source=, detail=, item=, onClick=, title=} } }; nil spec shows the empty text.
+--- {text=, icon=, source=, detail=, item=, onClick=, title=} }, keepScroll= }; nil spec shows the empty text.
 function T.RenderDetail(d, spec)
   for _, l in ipairs(d.pool) do l:Hide() end
   d.icon:SetShown(spec ~= nil)
@@ -422,7 +422,7 @@ function T.RenderDetail(d, spec)
     y = y + l:GetHeight() + 2
   end
   d.body:SetHeight(math.max(10, y))
-  d.scroll:SetVerticalScroll(0)
+  if not spec.keepScroll then d.scroll:SetVerticalScroll(0) end
 end
 
 --- One "where to get it" line from a source entry (ns.GetSources / RecipeDB.HowToLearn).
@@ -438,7 +438,42 @@ function T.SourceLine(s, title)
     item = s.kind == "recipe" and s.item or nil, title = title }
 end
 
-function T.ShowDetail()
+--- The line under the reagents: what one craft costs at auction house prices.
+local function costLine(cost)
+  local Money, Age = ns.DisenchantTab.Money, ns.DisenchantTab.Age
+  if cost.priced == 0 then
+    return { text = "|cff999999No auction prices for these reagents yet. Scan the auction house with ForeverForge.|r" }
+  end
+  local detail = {}
+  if #cost.missing > 0 then
+    local names = {}
+    for _, rg in ipairs(cost.missing) do names[#names + 1] = rg.count .. "x " .. rg.name end
+    detail[#detail + 1] = "Without " .. table.concat(names, ", ") .. " (no auction price)"
+  end
+  if cost.rest < cost.total then
+    detail[#detail + 1] = cost.rest > 0 and ("What you still need to buy: |cffffffff" .. Money(cost.rest) .. "|r")
+      or "You already have everything that is priced here"
+  end
+  if cost.oldest then
+    local age = Age(math.max(0, time() - cost.oldest))
+    detail[#detail + 1] = "Oldest price seen " .. (age == "now" and "just now" or age .. " ago")
+  end
+  return { text = "|cffffd100Total cost:|r  |cffffffff" .. Money(cost.total) .. "|r"
+    .. (#cost.missing > 0 and " |cffff8080+ missing prices|r" or ""), detail = detail }
+end
+
+--- ForeverForge has new prices: redraw at most every five seconds, and only while the tab is open.
+local queued = false
+function T.PricesChanged()
+  if queued or not (T.panel and T.panel:IsVisible()) then return end
+  queued = true
+  C_Timer.After(5, function()
+    queued = false
+    if T.panel:IsVisible() then T.ShowDetail(true) end
+  end)
+end
+
+function T.ShowDetail(keepScroll)
   local d = T.detail
   if not d then return end
   local key = T.selected
@@ -476,14 +511,19 @@ function T.ShowDetail()
     lines[#lines + 1] = { header = "Effect" }
     lines[#lines + 1] = { text = "|cff999999Not known yet. Open your profession window once and Gearscout reads it from there.|r" }
   end
-  local reagents = RDB().Reagents(key)
+  ns.Disenchant.OnPrices(T.PricesChanged)
+  local book, problem = ns.Disenchant.Book()
+  local reagents, cost
+  if book then cost, reagents = RDB().Cost(key, book) else reagents = RDB().Reagents(key) end
   if #reagents > 0 then
     lines[#lines + 1] = { header = "Reagents (click one to see where to get it)" }
     for _, rg in ipairs(reagents) do
       local enough = rg.have >= rg.count
       local id = rg.id
       lines[#lines + 1] = {
-        text = string.format("%dx %s  |cff%s(you have %d)|r", rg.count, rg.name, enough and "40ff40" or "ff8080", rg.have),
+        text = string.format("%dx %s  |cff%s(you have %d)|r", rg.count, rg.name, enough and "40ff40" or "ff8080", rg.have)
+          .. (rg.cost and ("  " .. ns.DisenchantTab.Money(rg.cost)
+            .. (rg.count > 1 and (" |cff999999(" .. ns.DisenchantTab.Money(rg.each) .. " |cff999999each)|r") or "")) or ""),
         icon = itemIcon(id), item = id,
         onClick = function()
           if IsShiftKeyDown() then
@@ -494,6 +534,11 @@ function T.ShowDetail()
             ns.ShowSourcesWindow(id)
           end
         end }
+    end
+    if cost then
+      lines[#lines + 1] = costLine(cost)
+    elseif problem == "changed" then
+      lines[#lines + 1] = { text = "|cff999999Gearscout cannot read the prices of this ForeverForge Auction version.|r" }
     end
   end
   local extra = {}
@@ -507,7 +552,8 @@ function T.ShowDetail()
   lines[#lines + 1] = { header = "How to learn it" }
   for _, s in ipairs(RDB().HowToLearn(key)) do lines[#lines + 1] = T.SourceLine(s, r.n) end
   T.RenderDetail(d, { icon = recipeIcon(r), name = "|cff" .. qualityColor(r.c) .. r.n .. "|r",
-    sub = table.concat(bits, "   "), lines = lines, title = r.n })
+    sub = table.concat(bits, "   "), lines = lines, title = r.n,
+    keepScroll = keepScroll })
 end
 
 function T.Select(key)

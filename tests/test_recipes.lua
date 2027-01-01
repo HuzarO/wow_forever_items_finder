@@ -297,4 +297,44 @@ check(ForeverItemsFinderDB.tab == "materials" and #Mt.list.keys == 2, "/fif mats
 Mt.catDrop.scripts.OnClick(Mt.catDrop)
 Mt.detail.mapAll.scripts.OnClick(Mt.detail.mapAll)
 Mt.detail.track.scripts.OnClick(Mt.detail.track)
+-- reagent cost at ForeverForge's auction prices
+local function detailText()
+  local out = {}
+  for _, l in ipairs(T.detail.pool) do
+    if l.shown then out[#out + 1] = (rawget(l.text, "text") or "") .. "\n" .. (rawget(l.detail, "text") or "") end
+  end
+  return (table.concat(out, "\n"):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""))
+end
+local function has(s) return detailText():find(s, 1, true) end
+ns.ShowTab("recipes")
+T.Select(502)
+check(not has("Total cost") and not has("ForeverForge"), "no cost without ForeverForge")
+time = function() return 100000 end
+local on, later = {}, {}
+C_Timer.After = function(_, fn) later[#later + 1] = fn end
+local book = { items = { ["300"] = { low = 1250, qty = 9, t = 92000 } } }
+ForeverForgeAuction = { Market = { Book = function() return book end }, On = function(_, name, fn) on[name] = fn end }
+local cost = R.Cost(502, book)
+check(cost.total == 5000 and cost.rest == 0 and cost.priced == 1 and #cost.missing == 1 and cost.oldest == 92000)
+T.Select(502)
+check(has("50s 0c (12s 50c each)"), "reagent shows its price: " .. detailText())
+check(has("Total cost:  50s 0c + missing prices") and has("Without 1x Silkweed (no auction price)"), detailText())
+check(has("You already have everything that is priced here") and has("Oldest price seen 2h ago"))
+-- new prices redraw the open recipe once per burst; the Disenchant tab keeps listening too
+local deRuns = 0
+ns.Disenchant.OnPrices(function() deRuns = deRuns + 1 end)
+book.items["301"] = { low = 20000, qty = 1, t = 99990 }
+bag[300] = 1
+on.MARKET_UPDATED(); on.BROWSE_UPDATED()
+check(#later == 1 and deRuns == 2)
+later[1]()
+check(has("Total cost:  2g 50s") and not has("missing prices"), detailText())
+check(has("What you still need to buy: 2g 37s"), "3 bolts and 1 silkweed: " .. detailText())
+book.items = {}
+T.Select(502)
+check(has("No auction prices for these reagents yet") and not has("Total cost"))
+ForeverForgeAuction.Market.Book = function() error("x") end
+T.Select(502)
+check(has("cannot read the prices") and has("4x Bolt of Silk"))
+ForeverForgeAuction = nil
 print(n .. "/" .. n .. " recipe checks passed")

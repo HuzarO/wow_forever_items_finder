@@ -147,6 +147,10 @@ najbliżsi trenerzy twojej frakcji z ceną nauki, przedmiot-receptura z ceną u 
 (vendor, drop z szansą, quest), questy uczące receptury. Przycisk **Map** przy każdym źródle stawia pinezkę i waypoint,
 **Show on map** pokazuje wszystkie naraz, **Track** śledzi przedmiot-recepturę jak quest.
 
+Z włączonym addonem **ForeverForge Auction** przy każdym składniku jest cena z AH, a pod listą **Total cost**, czyli koszt
+materiałów na jedno wykonanie, oraz koszt samych brakujących sztuk, jeśli część już masz. Składniki bez ceny na AH są
+wymienione i nie wchodzą do sumy. Nie są doliczane ceny od vendora.
+
 Addon czyta znane receptury i poziom profesji, gdy otworzysz okno profesji, a u trenera zapisuje, czego uczy,
 za ile i od jakiego skilla. Zapamiętuje też przedmioty-receptury zobaczone u vendorów i w lootach. Dzięki temu
 nowe receptury z Forever, których nie ma w żadnej otwartej bazie, z czasem dostają trenera albo źródło.
