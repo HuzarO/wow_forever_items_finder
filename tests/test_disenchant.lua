@@ -38,7 +38,8 @@ local function runTimers() local t = timers; timers = {}; for _, fn in ipairs(t)
 
 local ns = {}
 for _, f in ipairs({ "ForeverItemsFinder/Core.lua", "ForeverItemsFinder/UIHooks.lua", "tests/fixtures/Items.lua",
-  "ForeverItemsFinder/Classes.lua", "ForeverItemsFinder/Search.lua", "ForeverItemsFinder/Disenchant.lua" }) do
+  "ForeverItemsFinder/Classes.lua", "ForeverItemsFinder/Search.lua", "ForeverItemsFinder/Disenchant.lua",
+  "ForeverItemsFinder/Sources.lua", "ForeverItemsFinder/Recipes.lua" }) do
   assert(loadfile(f))("ForeverItemsFinder", ns)
 end
 local D = ns.Disenchant
@@ -113,8 +114,47 @@ SlashCmdList.FOREVERITEMSFINDER("de")
 local T = ns.DisenchantTab
 assert(ForeverItemsFinderDB.tab == "disenchant" and #T.list.entries == 2, "tab opens on Nexus Crystal")
 local row = T.list.rows[1]
-assert(row.cols.gives.text == "100% for 1 to 2" and row.cols.each.text:find("26|cff", 1, true))
+assert(row.cols.gives.text == "100% for 1 to 2" and T.list.entries[1].id == 2)
+local function plain(s) return (s:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
+assert(plain(row.cols.each.text) == "20g - 39g", "range for 1 to 2: " .. row.cols.each.text)
+local function each(cost, chance, lo, hi) return T.EachText({ cost = cost, hit = { chance = chance, min = lo, max = hi } }) end
+assert(plain(each(400000, 1, 1, 2)) == "20g - 40g" and plain(each(45000, 1, 1, 1)) == "4g 50s")
+assert(each(400000, 1, 1, 2):find("^|cffffffff") and each(400000, 0.05, 1, 2):find("^|cff999999"), "grey when not certain")
+assert(T.EachText({ cost = 1 }) == "")
 row.scripts.OnEnter(row)
+
+-- crafting: item 1 is cheaper to craft, 7 is craftable and not listed, 8 has a reagent without a price
+item(7, 4, 70); item(8, 4, 70)
+ns.Recipes = { [71] = { n = "One", p = 197, c = 1, r = { 900, 2 } }, [77] = { n = "Seven", p = 197, c = 7, r = { 900, 1, 901, 2 } },
+  [78] = { n = "Eight", p = 197, c = 8, r = { 902, 1 } } }
+ns.VendorPrices = { [901] = 5000 }
+book.items["900"] = { low = 100000, qty = 20, t = NOW - 60 }
+ns.RecipeDB.ResetIndex()
+local function deal(from)
+  local by, n = {}, 0
+  for _, e in ipairs(D.Deals(book, { material = NEXUS, minChance = 0.05, from = from, now = NOW })) do by[e.id] = e; n = n + 1 end
+  return by, n
+end
+local by, count = deal()
+assert(count == 3 and by[1].price == 300000 and by[1].craft == 200000 and by[1].cost == 200000 and by[1].each == 200000)
+assert(by[1].profit == 342000 - 200000, "profit counts the cheaper way")
+assert(by[7].price == nil and by[7].t == nil and by[7].qty == 0 and by[7].craft == 110000 and by[7].profit == 403000)
+assert(by[2].craft == nil and by[2].recipe == nil and not by[8], "no craft cost without every price")
+assert(select(2, deal("ah")) == 2 and deal("ah")[1].craft == nil and deal("ah")[1].cost == 300000)
+assert(select(2, deal("craft")) == 2 and select(2, deal("unlisted")) == 1 and deal("unlisted")[7])
+assert(select(2, deal("known")) == 0)
+for key, asc in pairs({ craft = true, price = true, t = false, qty = false }) do
+  assert(#D.Deals(book, { material = NEXUS, sort = key, asc = asc, now = NOW }) == 4)
+end
+T.Run()
+assert(T.list.entries[1].id == 7)
+local craftRow = T.list.rows[1]
+assert(craftRow.cols.price.text == "" and craftRow.cols.seen.text == "" and craftRow.cols.craft.text:find("11|cff", 1, true))
+assert(craftRow.cols.qty.text:find("none", 1, true))
+craftRow.scripts.OnEnter(craftRow)
+ns.Recipes, ns.VendorPrices = nil, nil
+ns.RecipeDB.ResetIndex()
+T.Run()
 
 -- a new price shows up without a reload, once per burst, and not while the tab is closed
 book.items["1"].low, book.items["1"].t = 100000, NOW

@@ -119,14 +119,19 @@ function D.AuctionOpen()
   return ok and open and true or false
 end
 
---- Call fn() whenever ForeverForge has new prices. Safe to call before it is loaded (returns false).
-local listening = false
+--- Call fn() whenever ForeverForge has new prices. Safe to call again, and before it is loaded
+--- (returns false).
+local listeners, listening = {}, false
+local function pricesChanged()
+  for fn in pairs(listeners) do fn() end
+end
 function D.OnPrices(fn)
+  listeners[fn] = true
   if listening then return true end
   local A = FF()
   if not A or type(A.On) ~= "function" then return false end
   for _, name in ipairs({ "MARKET_UPDATED", "MARKET_SHARED", "BROWSE_UPDATED", "BROWSE_SEEN", "PURCHASE_DONE" }) do
-    pcall(A.On, A, name, fn)
+    pcall(A.On, A, name, pricesChanged)
   end
   listening = true
   return true
@@ -177,9 +182,13 @@ end
 
 --- opts: { material= item id or nil (anything), minChance= 0..1, quality= 2|3|4|nil, kind= 2|4|nil (weapon, armor),
 ---         days= number (prices seen in that many days), "any", or nil (still listed at the last full scan),
----         profitable= bool, sort=, asc= , now= }
---- Returns a list of { id, item, price, qty, t, results, hit (the wanted material's line), each (price per
---- wanted material), value (average sale of what it gives, after the cut), profit }.
+---         profitable= bool, sort=, asc= , now=,
+---         from= nil (auctions and everything that can be crafted), "ah", "craft", "unlisted" (craftable, but
+---         nobody sells it) or "known" (only recipes this character knows) }
+--- Returns a list of { id, item, price, qty, t, recipe, craft (reagents of the cheapest recipe), cost (the
+--- cheaper of price and craft), results, hit (the wanted material's line), each (cost per wanted material),
+--- value (average sale of what it gives, after the cut), profit }.
+--- price and t are nil for items that are only craftable, craft is nil while a reagent has no price.
 --- Random-suffix versions of an item disenchant the same, so only the cheapest one is listed.
 function D.Deals(book, opts)
   local now = opts.now or time()
@@ -206,6 +215,11 @@ function D.Deals(book, opts)
     end
   end
 
+  local from = opts.from
+  local R = from ~= "ah" and ns.RecipeDB
+  local recipes = R and R.Crafts() or {}
+  for id in pairs(recipes) do best[id] = best[id] or { qty = 0 } end
+
   local prices = {}
   for _, group in ipairs(D.MATERIALS) do
     for _, id in ipairs(group.ids) do prices[id] = D.MaterialPrice(book, id) end
@@ -213,7 +227,13 @@ function D.Deals(book, opts)
 
   local out, asks = {}, { n = 0 }
   for id, b in pairs(best) do
-    local item = gear(id, asks)
+    local recipe, craft
+    if recipes[id] then recipe, craft = R.CraftCost(id, book, from == "known") end
+    local cost = math.min(b.price or math.huge, craft or math.huge)
+    local wantedFrom = cost < math.huge
+    if from == "craft" or from == "known" then wantedFrom = craft ~= nil
+    elseif from == "unlisted" then wantedFrom = craft ~= nil and not b.price end
+    local item = wantedFrom and gear(id, asks)
     local results = item and (not opts.quality or item.q == opts.quality) and (not opts.kind or item.c == opts.kind)
       and D.Results(item.q, item.c, item.il)
     if results then
@@ -227,10 +247,11 @@ function D.Deals(book, opts)
           value = value + r.avg * prices[r.id]
         end
         value = value and math.floor(value * (1 - AH_CUT))
-        local profit = value and value - b.price
+        local profit = value and value - cost
         if not opts.profitable or (profit and profit > 0) then
-          out[#out + 1] = { id = id, item = item, price = b.price, qty = b.qty, t = b.t, results = results, hit = hit,
-            each = hit and math.floor(b.price / hit.avg + 0.5) or nil, value = value, profit = profit }
+          out[#out + 1] = { id = id, item = item, price = b.price, qty = b.qty, t = b.t,
+            recipe = recipe, craft = craft, cost = cost, results = results, hit = hit,
+            each = hit and math.floor(cost / hit.avg + 0.5) or nil, value = value, profit = profit }
         end
       end
     end
@@ -240,7 +261,7 @@ function D.Deals(book, opts)
 end
 
 -- Columns where the smallest number is the best one.
-D.LOW_FIRST = { each = true, price = true, name = true }
+D.LOW_FIRST = { each = true, price = true, craft = true, name = true }
 
 function D.Sort(list, key, asc)
   if asc == nil then asc = D.LOW_FIRST[key] or false end
@@ -255,7 +276,7 @@ function D.Sort(list, key, asc)
       if va == nil then return false elseif vb == nil then return true end -- unknown always last
       if asc then return va < vb else return va > vb end
     end
-    if a.price ~= b.price then return a.price < b.price end
+    if a.cost ~= b.cost then return a.cost < b.cost end
     return a.id < b.id
   end)
 end
