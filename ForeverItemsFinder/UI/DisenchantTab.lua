@@ -1,5 +1,5 @@
--- Disenchant tab: the cheapest auctions that disenchant into a chosen material, priced by
--- ForeverForge Auction and refreshed as its prices change.
+-- Disenchant tab: the cheapest items to buy or craft that disenchant into a chosen material,
+-- priced by ForeverForge Auction and refreshed as its prices change.
 local _, ns = ...
 local W, IU = ns.W, ns.ItemUI
 
@@ -59,17 +59,29 @@ local function givesText(e)
   return "|cff" .. matColor(r.id) .. matName(r.id) .. "|r"
 end
 
+--- Price or craft cost: white for the cheaper way to get the item, grey for the other one.
+local function costText(c, e)
+  if c == e.cost then return "|cffffffff" .. Money(c) .. "|r" end
+  return "|cff888888" .. Money(c):gsub("|r", "|cff888888") .. "|r"
+end
+
 local COLS = { -- right to left
-  { key = "seen", width = 40, label = "Seen", sort = "t",
-    text = function(e) return "|cffaaaaaa" .. T.Age(math.max(0, time() - e.t)) .. "|r" end },
-  { key = "qty", width = 40, label = "Listed", sort = "qty", text = function(e) return tostring(e.qty) end },
-  { key = "profit", width = 80, label = "Profit", sort = "profit", text = function(e)
+  { key = "seen", width = 36, label = "Seen", sort = "t",
+    text = function(e) return not e.t and "" or "|cffaaaaaa" .. T.Age(math.max(0, time() - e.t)) .. "|r" end },
+  { key = "qty", width = 40, label = "Listed", sort = "qty", 
+    text = function(e) return e.qty > 0 and tostring(e.qty) or "|cff888888none|r" end },
+  { key = "profit", width = 76, label = "Profit", sort = "profit", text = function(e)
     if not e.profit then return Money(nil) end
     return (e.profit > 0 and "|cff40ff40+|r" or "") .. Money(e.profit)
   end },
   { key = "each", width = 80, label = "Per material", sort = "each",
     text = function(e) return e.each and ("|cffffffff" .. Money(e.each) .. "|r") or "" end },
-  { key = "price", width = 80, label = "Price", sort = "price", text = function(e) return Money(e.price) end },
+  { key = "craft", width = 72, label = "Craft", sort = "craft", text = function(e)
+    if e.craft then return costText(e.craft, e) end
+    return e.recipe and Money(nil) or ""
+  end },
+  { key = "price", width = 72, label = "Price", sort = "price",
+    text = function(e) return e.price and costText(e.price, e) or "" end },
   { key = "gives", width = 130, label = "Gives", align = "LEFT", text = givesText },
   { key = "ilvl", width = 36, label = "iLvl", sort = "ilvl", text = function(e) return tostring(e.item.il or 0) end },
 }
@@ -84,6 +96,23 @@ local function tooltip(owner, e)
       p and (Money(p) .. " each") or "no price", 1, 1, 1, 1, 1, 1)
   end
   GameTooltip:AddDoubleLine("Average sale after the 5% cut", Money(e.value), 1, 0.82, 0, 1, 1, 1)
+  local book = e.recipe and DE().Book()
+  if book then
+    local R = ns.RecipeDB
+    local r, skill = R.Get(e.recipe), R.SkillOf(e.recipe)
+    local cost, reagents = R.Cost(e.recipe, book)
+    GameTooltip:AddLine(" ")
+    GameTooltip:AddLine("Crafted with " .. R.ProfName(r.p) .. (skill and (" " .. skill) or "")
+      .. (R.IsKnown(e.recipe) and "  |cff40ff40known|r" or ""))
+    for _, rg in ipairs(reagents) do
+      GameTooltip:AddDoubleLine(rg.count .. "x " .. rg.name .. (rg.vendor and "  |cff40c0ff(vendor)|r" or ""),
+        rg.cost and Money(rg.cost) or "no price", 1, 1, 1, 1, 1, 1)
+    end
+    if cost.oldest then
+      local age = T.Age(math.max(0, time() - cost.oldest))
+      GameTooltip:AddLine("Oldest auction price seen " .. (age == "now" and "just now" or age .. " ago"), 0.6, 0.6, 0.6)
+    end
+  end
   GameTooltip:Show()
 end
 
@@ -167,7 +196,7 @@ function T.Create(parent)
     return d
   end
 
-  drop(210, "material", "Any material, best profit", materialOptions, { menuWidth = 230, perColumn = 15 })
+  drop(200, "material", "Any material, best profit", materialOptions, { menuWidth = 230, perColumn = 15 })
   local q = {}
   for _, i in ipairs({ 2, 3, 4 }) do
     local name = ns.QUALITY_NAMES[i]
@@ -184,16 +213,22 @@ function T.Create(parent)
   W.Tooltip(seen, "How old a price may be", { "\"Last full scan\" lists what was still on the auction house then or was seen later.",
     "Older prices are often for auctions that have been sold." })
 
+  local from = drop(130, "from", "Buy or craft", { { value = "ah", text = "Auctions only" },
+    { value = "craft", text = "Anything craftable" }, { value = "unlisted", text = "Craftable, not listed" },
+    { value = "known", text = "Recipes I know" } })
+  W.Tooltip(from, "How to get the item", { "\"Craftable, not listed\" shows items that nobody sells right now.",
+    "\"Recipes I know\" needs your profession window opened once on this character." })
+
   T.profitable = W.Check(p, "Profit only", function(self)
     F().profitable = self:GetChecked() and true or nil
     T.Run()
   end)
-  T.profitable:SetPoint("LEFT", prev, "RIGHT", 6, 0)
-  W.Tooltip(T.profitable, "Profit only", { "Only items that cost less than their materials sell for on average, after the 5% cut." })
+  T.profitable:SetPoint("TOPLEFT", 18, -60)
+  W.Tooltip(T.profitable, "Profit only", { "Only items that cost less to buy or craft than their materials sell for on average, after the 5% cut." })
 
   T.count = W.Text(p, "GameFontHighlightSmall")
-  T.count:SetPoint("TOPLEFT", 20, -66)
-  local hint = W.Text(p, "GameFontDisableSmall", "Shift-click searches the open auction house", "RIGHT")
+  T.count:SetPoint("LEFT", T.profitable.label, "RIGHT", 14, 0)
+  local hint = W.Text(p, "GameFontDisableSmall", "Shift-click searches the auction house", "RIGHT")
   hint:SetPoint("TOPRIGHT", -20, -66)
 
   T.list = ns.ResultList.Create(p, {

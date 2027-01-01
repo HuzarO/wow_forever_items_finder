@@ -438,17 +438,17 @@ function T.SourceLine(s, title)
     item = s.kind == "recipe" and s.item or nil, title = title }
 end
 
---- The line under the reagents: what one craft costs at auction house prices.
+--- The line under the reagents: what one craft costs at auction house and vendor prices.
 local function costLine(cost)
   local Money, Age = ns.DisenchantTab.Money, ns.DisenchantTab.Age
   if cost.priced == 0 then
-    return { text = "|cff999999No auction prices for these reagents yet. Scan the auction house with ForeverForge.|r" }
+    return { text = "|cff999999No prices for these reagents yet. Scan the auction house with ForeverForge.|r" }
   end
   local detail = {}
   if #cost.missing > 0 then
     local names = {}
     for _, rg in ipairs(cost.missing) do names[#names + 1] = rg.count .. "x " .. rg.name end
-    detail[#detail + 1] = "Without " .. table.concat(names, ", ") .. " (no auction price)"
+    detail[#detail + 1] = "Without " .. table.concat(names, ", ") .. " (no price)"
   end
   if cost.rest < cost.total then
     detail[#detail + 1] = cost.rest > 0 and ("What you still need to buy: |cffffffff" .. Money(cost.rest) .. "|r")
@@ -456,7 +456,7 @@ local function costLine(cost)
   end
   if cost.oldest then
     local age = Age(math.max(0, time() - cost.oldest))
-    detail[#detail + 1] = "Oldest price seen " .. (age == "now" and "just now" or age .. " ago")
+    detail[#detail + 1] = "Oldest auction price seen " .. (age == "now" and "just now" or age .. " ago")
   end
   return { text = "|cffffd100Total cost:|r  |cffffffff" .. Money(cost.total) .. "|r"
     .. (#cost.missing > 0 and " |cffff8080+ missing prices|r" or ""), detail = detail }
@@ -523,7 +523,8 @@ function T.ShowDetail(keepScroll)
       lines[#lines + 1] = {
         text = string.format("%dx %s  |cff%s(you have %d)|r", rg.count, rg.name, enough and "40ff40" or "ff8080", rg.have)
           .. (rg.cost and ("  " .. ns.DisenchantTab.Money(rg.cost)
-            .. (rg.count > 1 and (" |cff999999(" .. ns.DisenchantTab.Money(rg.each) .. " |cff999999each)|r") or "")) or ""),
+            .. (rg.count > 1 and (" |cff999999(" .. ns.DisenchantTab.Money(rg.each) .. " |cff999999each)|r") or "")
+            .. (rg.vendor and " |cff40c0ff(vendor)|r" or "")) or ""),
         icon = itemIcon(id), item = id,
         onClick = function()
           if IsShiftKeyDown() then

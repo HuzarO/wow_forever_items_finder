@@ -64,7 +64,7 @@ R.Store = store
 -- indexes
 -------------------------------------------------------------------------------
 local byItem, byName, count
-local mats
+local mats, crafts
 local function index()
   if byItem then return end
   byItem, byName, count = {}, {}, 0
@@ -75,7 +75,7 @@ local function index()
     byName[n] = byName[n] or key
   end
 end
-function R.ResetIndex() byItem, byName, mats = nil, nil, nil end
+function R.ResetIndex() byItem, byName, mats, crafts = nil, nil, nil, nil end
 function R.Count() index(); return count end
 
 function R.Get(key) return ns.Recipes and ns.Recipes[key] end
@@ -564,27 +564,72 @@ function R.Reagents(key)
   return out
 end
 
---- What the reagents of one craft cost on the auction house, from ForeverForge's price book
---- (ns.Disenchant.Book). Returns { total=, rest= (only what you do not carry yet), priced= (reagents with
---- a price), missing= { reagents without one }, oldest= (time the oldest price was seen) } and the
---- reagent list, where each priced reagent gets each= and cost=.
+--- Cheapest way to buy one piece of a reagent: the auction house (ForeverForge's price book,
+--- ns.Disenchant.Book) or a vendor with unlimited stock. Returns copper (or nil), true for a vendor.
+function R.UnitPrice(id, book)
+  local ah = ns.Disenchant.MaterialPrice(book, id)
+  local L = ForeverItemsFinderDB and ForeverItemsFinderDB.learned
+  local vendor = (L and L.prices and L.prices[id]) or (ns.VendorPrices and ns.VendorPrices[id])
+  if vendor and (not ah or vendor <= ah) then return vendor, true end
+  return ah, false
+end
+
+--- What the reagents of one craft cost. Returns { total=, rest= (only what you do not carry yet),
+--- priced= (reagents with a price), missing= { reagents without one }, oldest= (time the oldest auction
+--- price was seen) } and the reagent list, where each priced reagent gets each=, cost= and vendor=.
 function R.Cost(key, book)
   local list = R.Reagents(key)
   local out = { total = 0, rest = 0, priced = 0, missing = {} }
   for _, rg in ipairs(list) do
-    local price = ns.Disenchant.MaterialPrice(book, rg.id)
+    local price, vendor = R.UnitPrice(rg.id, book)
     if price then
-      rg.each, rg.cost = price, price * rg.count
+      rg.each, rg.cost, rg.vendor = price, price * rg.count, vendor
       out.total = out.total + rg.cost
       out.rest = out.rest + price * math.max(0, rg.count - rg.have)
       out.priced = out.priced + 1
-      local t = tonumber(book.items[tostring(rg.id)].t)
+      local t = not vendor and tonumber(book.items[tostring(rg.id)].t)
       if t and (not out.oldest or t < out.oldest) then out.oldest = t end
     else
       out.missing[#out.missing + 1] = rg
     end
   end
   return out, list
+end
+
+--- Crafted item id -> list of its recipe keys.
+function R.Crafts()
+  if crafts then return crafts end
+  crafts = {}
+  for key, r in pairs(ns.Recipes or {}) do
+    if r.c then
+      crafts[r.c] = crafts[r.c] or {}
+      table.insert(crafts[r.c], key)
+    end
+  end
+  return crafts
+end
+
+--- Cheapest recipe for an item: recipe key and copper per item made. The copper is nil while a reagent
+--- has no price, and the key is nil when nothing makes it. known: only recipes this character knows.
+function R.CraftCost(itemId, book, known)
+  local bestKey, best
+  for _, key in ipairs(R.Crafts()[itemId] or {}) do
+    local r = R.Get(key)
+    if r and r.r and #r.r > 0 and (not known or R.IsKnown(key)) then
+      local total = 0
+      for i = 1, #r.r, 2 do
+        local each = R.UnitPrice(r.r[i], book)
+        if not each then total = nil break end
+        total = total + each * r.r[i + 1]
+      end
+      if total then
+        local made = type(r.cc) == "table" and (r.cc[1] + r.cc[2]) / 2 or r.cc or 1
+        total = math.floor(total / made + 0.5)
+      end
+      if not bestKey or (total and (not best or total < best)) then bestKey, best = key, total end
+    end
+  end
+  return bestKey, best
 end
 
 -------------------------------------------------------------------------------

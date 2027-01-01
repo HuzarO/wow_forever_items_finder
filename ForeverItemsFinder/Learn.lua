@@ -179,10 +179,28 @@ local function npcFromUnit()
 end
 ns.LearnNpcFromUnit = npcFromUnit
 
+--- What a vendor asks for one piece of a crafting reagent, unless the stock is limited.
+local function rememberPrice(i, itemId)
+  if not (itemId and ns.RecipeDB and ns.RecipeDB.Material(itemId)) then return end
+  local price, stack, available, extended
+  if C_MerchantFrame and C_MerchantFrame.GetItemInfo then
+    local m = C_MerchantFrame.GetItemInfo(i)
+    if m then price, stack, available, extended = m.price, m.stackCount, m.numAvailable, m.hasExtendedCost end
+  elseif GetMerchantItemInfo then
+    local _
+    _, _, price, stack, available, _, _, extended = GetMerchantItemInfo(i)
+  end
+  if not price or price <= 0 or available ~= -1 or extended then return end
+  local L = store()
+  L.prices = L.prices or {}
+  L.prices[itemId] = price / math.max(1, stack or 1)
+end
+
 local function onMerchant()
   local npc
   for i = 1, (GetMerchantNumItems and GetMerchantNumItems() or 0) do
     local itemId = GetMerchantItemID and GetMerchantItemID(i)
+    rememberPrice(i, itemId)
     if wanted(itemId) then
       npc = npc or npcFromUnit()
       if not npc then return end

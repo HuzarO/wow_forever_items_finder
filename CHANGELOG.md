@@ -6,7 +6,9 @@ New Disenchant tab that finds the cheapest auctions to disenchant for a material
 
 Prices come from ForeverForge Auction, which you need installed and enabled. The tab reads them while you play and updates itself after a scan or a search, without a reload. Shift-click an item to search for it in the ForeverForge auction window, which no longer opens the chat as well.
 
-The Recipes tab now shows what a recipe costs to make. Pick a recipe and each reagent has its auction price, with the total for one craft below the list. If you carry some of the reagents, it also shows what the rest will cost. Reagents without an auction price are named and left out of the total. Prices come from ForeverForge Auction here too and update while the tab is open.
+It also shows what it costs to craft the item yourself, next to the auction price, when a recipe makes it. Profit and the cost per material use the cheaper of the two. Items you can craft that nobody is selling are in the list too, so you can make them and disenchant them. The new "Buy or craft" filter narrows the list to auctions, anything craftable, craftable items that are not listed, or only the recipes you know. Hover a row to see its reagents and what each one costs.
+
+The Recipes tab now shows what a recipe costs to make. Pick a recipe and each reagent has its price, with the total for one craft below the list. If you carry some of the reagents, it also shows what the rest will cost. Thread, vials and other reagents that vendors always have are counted at the vendor price when that is cheaper. Those prices start from classic data and are corrected when you open a vendor. Reagents without any price are named and left out of the total. Auction prices come from ForeverForge Auction here too and update while the tab is open.
 
 ## v1.2.1
 

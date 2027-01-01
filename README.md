@@ -147,9 +147,10 @@ najbliżsi trenerzy twojej frakcji z ceną nauki, przedmiot-receptura z ceną u 
 (vendor, drop z szansą, quest), questy uczące receptury. Przycisk **Map** przy każdym źródle stawia pinezkę i waypoint,
 **Show on map** pokazuje wszystkie naraz, **Track** śledzi przedmiot-recepturę jak quest.
 
-Z włączonym addonem **ForeverForge Auction** przy każdym składniku jest cena z AH, a pod listą **Total cost**, czyli koszt
-materiałów na jedno wykonanie, oraz koszt samych brakujących sztuk, jeśli część już masz. Składniki bez ceny na AH są
-wymienione i nie wchodzą do sumy. Nie są doliczane ceny od vendora.
+Z włączonym addonem **ForeverForge Auction** przy każdym składniku jest cena, a pod listą **Total cost**, czyli koszt
+materiałów na jedno wykonanie, oraz koszt samych brakujących sztuk, jeśli część już masz. Składniki, które vendor ma
+zawsze (nici, fiolki, barwniki), liczą się po cenie vendora, jeśli jest niższa niż na AH. Ceny vendorów pochodzą
+z Classic-DB i poprawiają się, gdy otworzysz vendora w grze. Składniki bez ceny są wymienione i nie wchodzą do sumy.
 
 Addon czyta znane receptury i poziom profesji, gdy otworzysz okno profesji, a u trenera zapisuje, czego uczy,
 za ile i od jakiego skilla. Zapamiętuje też przedmioty-receptury zobaczone u vendorów i w lootach. Dzięki temu
@@ -174,6 +175,10 @@ Zakładka **Disenchant** (albo `/fif de`) pokazuje najtańsze przedmioty na AH, 
 materiał, np. Nexus Crystal. Kolumna *Per material* to cena przedmiotu podzielona przez średnią liczbę sztuk materiału,
 *Profit* to średnia wartość wszystkich materiałów po 5% prowizji minus cena. Bez wybranego materiału lista jest
 posortowana po zysku.
+
+Kolumna *Craft* to koszt materiałów na skraftowanie przedmiotu, liczony tak samo jak w zakładce Recipes. Na liście są też
+przedmioty, które można skraftować, a nikt ich nie sprzedaje. *Profit* i *Per material* biorą tańszą z dwóch opcji.
+Filtr *Buy or craft* zostawia tylko aukcje, tylko craftowalne, tylko te, których nie ma na AH, albo tylko znane receptury.
 
 Ceny pochodzą z addonu **ForeverForge Auction** (musi być włączony). Gearscout czyta jego bazę cen z pamięci w trakcie
 gry i odświeża otwartą zakładkę po skanie lub wyszukiwaniu na AH, bez `/reload`. Niczego z niej nie zapisuje.

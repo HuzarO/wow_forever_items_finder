@@ -247,5 +247,16 @@ def build(api_recipes: list[dict], classic: dict, item_tpl: dict, items_json: di
             "recipe_items": recipe_items, "names": names, "sides": trainers, "materials": materials}
 
 
+def vendor_prices(item_tpl: dict, materials: set, vendors: dict) -> dict:
+    """Copper per piece of each reagent that some vendor sells without a stock limit."""
+    out = {}
+    for i in sorted(materials):
+        t = item_tpl.get(i)
+        if t and t["BuyPrice"] and any(not limited for _, limited in vendors.get(i, ())):
+            each = t["BuyPrice"] / (t.get("BuyCount") or 1)
+            out[i] = int(each) if each == int(each) else round(each, 2)
+    return out
+
+
 def recipe_item_prices(item_tpl: dict, recipe_items: set) -> dict[int, int]:
     return {i: item_tpl[i]["BuyPrice"] for i in recipe_items if i in item_tpl and item_tpl[i]["BuyPrice"]}

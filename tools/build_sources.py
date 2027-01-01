@@ -359,6 +359,8 @@ def from_classicdb(path: str, wanted: dict[int, str], extra: dict | None = None,
     for npc, t in ctpl.items():
         for r in vtpl.get(t.get("VendorTemplateId") or 0, []):
             vendors[r["item"]].add((npc, r["maxcount"] or 0))
+    if recipe_data:
+        recipe_data["vendor_prices"] = R.vendor_prices(item_tpl, recipe_data["materials_set"], vendors)
     for item, lst in vendors.items():
         if item not in same:
             continue
@@ -712,6 +714,8 @@ def build_recipes_lua(rd: dict) -> str:
         "ns.RecipeInfo = " + lua_val(rd["info"]),
         "ns.RecipeTrainers = " + lua_val({i + 1: g for i, g in enumerate(rd["groups"])}),
         "ns.RecipeItemPrices = " + lua_val(dict(sorted(rd["prices"].items()))),
+        "-- Copper per piece of reagents that vendors sell without a stock limit.",
+        "ns.VendorPrices = " + lua_val(rd.get("vendor_prices", {})),
         "ns.Recipes = {}",
     ]
     ids = sorted(rd["recipes"])

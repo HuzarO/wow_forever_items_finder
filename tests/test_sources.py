@@ -31,7 +31,7 @@ TABLES = {
     "quest_template": QUEST_COLS,
     "creature_questrelation": ["id", "quest"], "gameobject_questrelation": ["id", "quest"],
     "item_template": ["entry", "name", "class", "subclass", "spellid_1", "spellid_2", "RequiredSkill", "RequiredSkillRank",
-                      "BuyPrice"],
+                      "BuyPrice", "BuyCount"],
     "spell_template": SPELL_COLS,
     "npc_trainer": ["entry", "spell", "spellcost", "reqskill", "reqskillvalue"],
     "npc_trainer_template": ["entry", "spell", "spellcost", "reqskill", "reqskillvalue"],
@@ -198,10 +198,18 @@ class BuildSourcesTest(unittest.TestCase):
         self.assertEqual(self.recipe("R[-82]="), 'R[-82]={n="Silk Hat",p=197,c=4000,r={999001,1},new=1,ic={4,1}}')
         self.assertIn("ns.RecipeTrainers = {[1]={14}}", self.recipes)
         self.assertIn("ns.RecipeItemPrices = {[200]=1500}", self.recipes)
+        self.assertIn("ns.VendorPrices = {", self.recipes)
         # the trainer is in SourceNpcs with its side, the quest and the reagent names in Sources.lua
         self.assertIn('T[14]={n="Tess",l={35,35},t="Tailoring Trainer",f="A",m=0,p={-8900,560}}', self.lua)
         self.assertIn('T[8]={n="Enchanting Lesson",l=20}', self.lua)
         self.assertIn('T[999001]="Forever Thread"', self.lua)
+
+    def test_vendor_prices(self):
+        import recipes
+        tpl = {1: {"BuyPrice": 20, "BuyCount": 5}, 2: {"BuyPrice": 100, "BuyCount": 1}, 3: {"BuyPrice": 7, "BuyCount": 2},
+               4: {"BuyPrice": 9, "BuyCount": 1}}
+        vendors = {1: {(10, 0)}, 2: {(10, 3)}, 3: {(10, 2), (11, 0)}}   # 2: limited stock only, 4: not sold
+        self.assertEqual(recipes.vendor_prices(tpl, {1, 2, 3, 4, 5}, vendors), {1: 4, 3: 3.5})
 
     def test_materials(self):
         # herb node first, with spawn points on both continents

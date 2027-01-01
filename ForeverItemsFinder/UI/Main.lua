@@ -3,7 +3,7 @@ local addonName, ns = ...
 local W = ns.W
 
 local DEFAULT_W, DEFAULT_H = 940, 600
-local MIN_W, MIN_H = 800, 480
+local MIN_W, MIN_H = 860, 480
 local MAX_W, MAX_H = 1600, 1100
 
 local frame
