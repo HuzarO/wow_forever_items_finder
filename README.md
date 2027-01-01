@@ -172,7 +172,8 @@ receptur, które go używają (klik otwiera recepturę). Przycisk **Map** przy �
 ### Disenchant
 
 Zakładka **Disenchant** (albo `/fif de`) pokazuje najtańsze przedmioty na AH, które po disenchancie dają wybrany
-materiał, np. Nexus Crystal. Kolumna *Per material* to cena przedmiotu podzielona przez średnią liczbę sztuk materiału,
+materiał, np. Nexus Crystal. Kolumna *Per material* to koszt jednej sztuki materiału, gdy przedmiot go da: za 40g i 1 do 2 sztuk pokazuje 20g - 40g.
+Szary kolor oznacza, że szansa jest mniejsza niż 100%. Sortowanie używa średniego kosztu z uwzględnieniem szansy (jest w tooltipie).
 *Profit* to średnia wartość wszystkich materiałów po 5% prowizji minus cena. Bez wybranego materiału lista jest
 posortowana po zysku.
 

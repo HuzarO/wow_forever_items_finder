@@ -2,7 +2,7 @@
 
 ## v1.3.0
 
-New Disenchant tab that finds the cheapest auctions to disenchant for a material. Pick Nexus Crystal, or any shard, essence or dust, and it lists the armor and weapons on your auction house that give it, sorted by what one crystal ends up costing you. It also shows the chance, how many are listed, when the price was seen, and what the materials sell for on average after the 5% cut. With no material picked it sorts everything by profit. /fif de opens the tab.
+New Disenchant tab that finds the cheapest auctions to disenchant for a material. Pick Nexus Crystal, or any shard, essence or dust, and it lists the armor and weapons on your auction house that give it, sorted by what one crystal costs you on average. Per material shows the range, so an item for 40g that gives 1 to 2 crystals shows 20g - 40g. It is grey when the item does not always give the material. It also shows the chance, how many are listed, when the price was seen, and what the materials sell for on average after the 5% cut. With no material picked it sorts everything by profit. /fif de opens the tab.
 
 Prices come from ForeverForge Auction, which you need installed and enabled. The tab reads them while you play and updates itself after a scan or a search, without a reload. Shift-click an item to search for it in the ForeverForge auction window, which no longer opens the chat as well.
 

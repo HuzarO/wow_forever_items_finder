@@ -114,7 +114,13 @@ SlashCmdList.FOREVERITEMSFINDER("de")
 local T = ns.DisenchantTab
 assert(ForeverItemsFinderDB.tab == "disenchant" and #T.list.entries == 2, "tab opens on Nexus Crystal")
 local row = T.list.rows[1]
-assert(row.cols.gives.text == "100% for 1 to 2" and row.cols.each.text:find("26|cff", 1, true))
+assert(row.cols.gives.text == "100% for 1 to 2" and T.list.entries[1].id == 2)
+local function plain(s) return (s:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")) end
+assert(plain(row.cols.each.text) == "20g - 39g", "range for 1 to 2: " .. row.cols.each.text)
+local function each(cost, chance, lo, hi) return T.EachText({ cost = cost, hit = { chance = chance, min = lo, max = hi } }) end
+assert(plain(each(400000, 1, 1, 2)) == "20g - 40g" and plain(each(45000, 1, 1, 1)) == "4g 50s")
+assert(each(400000, 1, 1, 2):find("^|cffffffff") and each(400000, 0.05, 1, 2):find("^|cff999999"), "grey when not certain")
+assert(T.EachText({ cost = 1 }) == "")
 row.scripts.OnEnter(row)
 
 -- crafting: item 1 is cheaper to craft, 7 is craftable and not listed, 8 has a reagent without a price

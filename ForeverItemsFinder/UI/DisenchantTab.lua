@@ -65,6 +65,22 @@ local function costText(c, e)
   return "|cff888888" .. Money(c):gsub("|r", "|cff888888") .. "|r"
 end
 
+--- Whole gold from 10g up, so a range fits its column.
+local function shortMoney(c)
+  if c >= 100000 then c = math.floor(c / 10000 + 0.5) * 10000; return (Money(c):gsub(" .*$", "")) end
+  return Money(c)
+end
+
+--- Cost of one wanted material when the item gives it: "20g - 40g" for 1 to 2 from a 40g item.
+--- The chance is left out of these numbers, so they are grey when the material is not certain.
+function T.EachText(e)
+  if not e.hit then return "" end
+  local lo, hi = shortMoney(e.cost / e.hit.max), shortMoney(e.cost / e.hit.min)
+  local text = lo == hi and lo or (lo .. " - " .. hi)
+  local color = "|cff" .. (e.hit.chance < 1 and "999999" or "ffffff")
+  return color .. text:gsub("|r", "|r" .. color) .. "|r"
+end
+
 local COLS = { -- right to left
   { key = "seen", width = 36, label = "Seen", sort = "t",
     text = function(e) return not e.t and "" or "|cffaaaaaa" .. T.Age(math.max(0, time() - e.t)) .. "|r" end },
@@ -74,8 +90,7 @@ local COLS = { -- right to left
     if not e.profit then return Money(nil) end
     return (e.profit > 0 and "|cff40ff40+|r" or "") .. Money(e.profit)
   end },
-  { key = "each", width = 80, label = "Per material", sort = "each",
-    text = function(e) return e.each and ("|cffffffff" .. Money(e.each) .. "|r") or "" end },
+  { key = "each", width = 110, label = "Per material", sort = "each", text = T.EachText },
   { key = "craft", width = 72, label = "Craft", sort = "craft", text = function(e)
     if e.craft then return costText(e.craft, e) end
     return e.recipe and Money(nil) or ""
@@ -96,6 +111,10 @@ local function tooltip(owner, e)
       p and (Money(p) .. " each") or "no price", 1, 1, 1, 1, 1, 1)
   end
   GameTooltip:AddDoubleLine("Average sale after the 5% cut", Money(e.value), 1, 0.82, 0, 1, 1, 1)
+  if e.hit then
+    GameTooltip:AddDoubleLine("Average cost per " .. matName(e.hit.id) .. (e.hit.chance < 1 and ", chance included" or ""),
+      Money(e.each), 1, 0.82, 0, 1, 1, 1)
+  end
   local book = e.recipe and DE().Book()
   if book then
     local R = ns.RecipeDB
